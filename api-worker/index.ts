@@ -19,7 +19,7 @@ function locale(req: Request) {
   return Response.json({country: typeof country === 'string' ? country : null}, {headers: {'Cache-Control': 'private, no-store', Vary: 'Accept-Language'}});
 }
 
-export default {
+const worker = {
   async fetch(req: Request): Promise<Response> {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
     if (path === '/') return Response.json({ok: true, service: 'th-fam-wedding-api'});
@@ -37,3 +37,5 @@ export default {
     }
   },
 };
+
+export default worker;
