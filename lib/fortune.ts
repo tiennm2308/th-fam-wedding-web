@@ -202,3 +202,66 @@ export function getCoupleMatch(date: Birthday): {percent: number; title: Localiz
       : text('Hợp vía ăn ý, cụng ly là vui', 'Easy chemistry, every toast is fun', '乾杯するたび楽しい、いい相性');
   return {percent, title};
 }
+
+export const COUPLE_LEVEL: OmikujiLevel = {
+  id: 'super',
+  kanji: '囍',
+  weight: 0,
+  name: text('Song Hỷ', 'Double Happiness', '双喜（そうき）'),
+  message: text('Ống quẻ nhận ra chủ nhà! Quẻ Song Hỷ chỉ dành cho cô dâu chú rể: hạnh phúc nhân đôi, tiếng cười nhân ba.', 'The fortune box recognises the hosts! Double Happiness is reserved for the couple: twice the joy, three times the laughter.', 'おみくじ箱が主役に気づきました！双喜は新郎新婦だけの特別なおみくじ。幸せは二倍、笑いは三倍。'),
+};
+
+export function isCoupleName(name: string): boolean {
+  const plain = name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  return /\b(tien|han)\b/.test(plain);
+}
+
+export const SHAKE_LINES: Localized[] = [
+  text('Đang hỏi ý kiến ông Tơ bà Nguyệt…', 'Consulting the matchmaker of the moon…', '縁結びの神さまに相談中…'),
+  text('Đang đợi vũ trụ trả lời tin nhắn…', 'Waiting for the universe to text back…', '宇宙からの返信を待っています…'),
+  text('Đang tra bản đồ của số phận…', 'Checking the map of destiny…', '運命の地図を確認中…'),
+  text('Các vì sao đang họp khẩn…', 'The stars are holding an emergency meeting…', '星たちが緊急会議中…'),
+  text('Đang xin chữ ký của thần may mắn…', 'Getting the luck god’s autograph…', '福の神のサインをもらっています…'),
+  text('Lắc nhẹ thôi, quẻ dễ say xe lắm…', 'Gently now, fortunes get carsick…', 'やさしく振ってね、おみくじは酔いやすいの…'),
+];
+
+export function streakMessage(draws: number): Localized | null {
+  if (draws >= 7) return text('🏆 Thánh lắc quẻ! Ống quẻ xin phép đi nghỉ giải lao.', '🏆 Fortune-shaking legend! The box requests a coffee break.', '🏆 おみくじ振りの達人！箱が休憩を希望しています。');
+  if (draws >= 5) return text('😵‍💫 Lắc nhiều quá, ống quẻ bắt đầu chóng mặt rồi đó!', '😵‍💫 So much shaking, the box is getting dizzy!', '😵‍💫 振りすぎて、おみくじ箱が目を回しています！');
+  if (draws >= 3) return text('👀 Vẫn chưa ưng quẻ à? Vũ trụ đang ghi chú lại đó nha.', '👀 Still not happy? The universe is taking notes.', '👀 まだ納得できない？宇宙がメモしていますよ。');
+  return null;
+}
+
+export type ShareSummary = {
+  locale: Locale; stick: number; kanji: string; levelName: string;
+  zodiacSymbol: string; zodiacName: string; lifeNumber: number;
+  mission: string; match: number; url: string; name?: string;
+};
+
+export function shareCaption(s: ShareSummary): string {
+  const who = s.name?.trim();
+  if (s.locale === 'ja') return [
+    `⛩ ${who ? who + 'さんは' : ''}TiếnとHânの結婚式で「${s.kanji}（${s.levelName}）」を引きました！`,
+    `${s.zodiacSymbol} ${s.zodiacName} · 運命数 ${s.lifeNumber}`,
+    `🎯 ミッション：${s.mission}`,
+    `💞 新郎新婦との相性：${s.match}%`,
+    `あなたも引いてみて 👉 ${s.url}`,
+    '#TienHanWedding #おみくじ',
+  ].join('\n');
+  if (s.locale === 'en') return [
+    `⛩ ${who ? who + ' just' : 'I just'} drew “${s.kanji} · ${s.levelName}” at Tiến & Hân’s wedding!`,
+    `${s.zodiacSymbol} ${s.zodiacName} · Life path ${s.lifeNumber}`,
+    `🎯 Mission: ${s.mission}`,
+    `💞 Vibe match with the couple: ${s.match}%`,
+    `Draw yours 👉 ${s.url}`,
+    '#TienHanWedding #omikuji',
+  ].join('\n');
+  return [
+    `⛩ ${who || 'Mình'} vừa rút được quẻ ${s.kanji} · ${s.levelName} ở đám cưới Tiến & Hân!`,
+    `${s.zodiacSymbol} ${s.zodiacName} · Số chủ đạo ${s.lifeNumber}`,
+    `🎯 Nhiệm vụ: ${s.mission}`,
+    `💞 Độ hợp vía với cô dâu chú rể: ${s.match}%`,
+    `Gieo quẻ của bạn tại đây 👉 ${s.url}`,
+    '#TienHanWedding #GieoQue',
+  ].join('\n');
+}

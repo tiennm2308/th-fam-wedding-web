@@ -1519,10 +1519,6 @@
     "en": "Your birthday is only used on your own device for this reading. It is never saved or sent anywhere.",
     "ja": "生年月日はこの端末の中で占うためだけに使い、保存も送信もしません。"
   },
-  "Đang lắc ống quẻ… thành tâm nghĩ về một điều thật vui nhé!": {
-    "en": "Shaking the box… think of something happy!",
-    "ja": "おみくじを振っています…楽しいことを思い浮かべてね！"
-  },
   "đã rơi ra!": {
     "en": "has dropped out!",
     "ja": "が出ました！"
@@ -1575,14 +1571,6 @@
     "en": "Shake again",
     "ja": "もう一度引く"
   },
-  "Đã chép quẻ ✓": {
-    "en": "Fortune copied ✓",
-    "ja": "コピーしました ✓"
-  },
-  "Chép quẻ để khoe": {
-    "en": "Copy to show off",
-    "ja": "おみくじをコピーして自慢する"
-  },
   "Đổi ngày sinh": {
     "en": "Change birthday",
     "ja": "生年月日を変える"
@@ -1606,5 +1594,73 @@
   "Bạn sẽ được chuyển sang trang đăng nhập của Google. Đăng nhập xong, trang sẽ tự quay lại đây để bạn sửa hoặc xóa lời chúc.": {
     "en": "You will be taken to Google’s sign-in page. After signing in, you’ll come straight back here to edit or delete the message.",
     "ja": "Googleのログインページへ移動します。ログイン後は自動でこのページに戻り、メッセージを編集・削除できます。"
+  },
+  "Tắt âm thanh": {
+    "en": "Mute sounds",
+    "ja": "音を消す"
+  },
+  "Bật âm thanh": {
+    "en": "Turn sounds on",
+    "ja": "音を出す"
+  },
+  "📱 Mẹo: nhập ngày sinh xong, lắc mạnh điện thoại cũng gieo được quẻ!": {
+    "en": "📱 Tip: once your birthday is in, give your phone a good shake to draw!",
+    "ja": "📱 ヒント：生年月日を入れたら、スマホを振っても引けます！"
+  },
+  "📱 Lắc điện thoại để gieo quẻ khác!": {
+    "en": "📱 Shake your phone to draw another!",
+    "ja": "📱 スマホを振ってもう一度引こう！"
+  },
+  "KHOE QUẺ VỚI BẠN BÈ": {
+    "en": "SHOW OFF YOUR FORTUNE",
+    "ja": "おみくじをシェア"
+  },
+  "Ứng dụng khác": {
+    "en": "Other apps",
+    "ja": "ほかのアプリ"
+  },
+  "Chép lời quẻ": {
+    "en": "Copy text",
+    "ja": "テキストをコピー"
+  },
+  "Lưu ảnh quẻ": {
+    "en": "Save image",
+    "ja": "画像を保存"
+  },
+  "Lời quẻ để dán": {
+    "en": "Text to paste",
+    "ja": "貼り付け用テキスト"
+  },
+  "Đã chép lời quẻ. Dán vào bài đăng Facebook nhé!": {
+    "en": "Text copied. Paste it into your Facebook post!",
+    "ja": "テキストをコピーしました。Facebookの投稿に貼り付けてね！"
+  },
+  "Facebook đã mở. Bạn chép lời quẻ ở ô bên dưới nhé.": {
+    "en": "Facebook is open. Copy the text from the box below.",
+    "ja": "Facebookを開きました。下の枠からテキストをコピーしてね。"
+  },
+  "Chọn TikTok trong bảng chia sẻ, lời quẻ đã được chép sẵn để dán.": {
+    "en": "Pick TikTok in the share sheet; the text is already copied for you to paste.",
+    "ja": "共有メニューでTikTokを選んでね。テキストはコピー済みです。"
+  },
+  "Đã lưu ảnh quẻ và chép lời quẻ. Tải ảnh lên TikTok rồi dán lời nhé!": {
+    "en": "Image saved and text copied. Upload the image to TikTok and paste the text!",
+    "ja": "画像を保存し、テキストをコピーしました。TikTokに画像をアップして貼り付けてね！"
+  },
+  "Đã chép lời quẻ. Ảnh quẻ đang được chuẩn bị, bạn bấm “Lưu ảnh quẻ” sau giây lát nhé.": {
+    "en": "Text copied. The image is still being prepared; tap “Save image” in a moment.",
+    "ja": "テキストをコピーしました。画像を準備中なので、少ししてから「画像を保存」を押してね。"
+  },
+  "Đã chép lời quẻ ✓": {
+    "en": "Text copied ✓",
+    "ja": "コピーしました ✓"
+  },
+  "Chưa chép được. Bạn chọn chữ trong ô rồi chép tay nhé.": {
+    "en": "Couldn’t copy. Select the text in the box and copy it manually.",
+    "ja": "コピーできませんでした。枠の文字を選んで手動でコピーしてね。"
+  },
+  "Đã lưu ảnh quẻ ✓": {
+    "en": "Image saved ✓",
+    "ja": "画像を保存しました ✓"
   }
 }

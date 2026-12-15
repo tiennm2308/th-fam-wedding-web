@@ -75,3 +75,12 @@ for(const c of LUCKY_COLORS){assert.match(c.hex,/^#[0-9a-f]{6}$/);localized(c.na
 LUCKY_ITEMS.forEach(localized);LUCKY_DIRECTIONS.forEach(localized);
 for(let year=1900;year<=2026;year+=7)for(let month=1;month<=12;month++){const m=getCoupleMatch({day:month*2,month,year});assert.ok(m.percent>=88&&m.percent<=99);localized(m.title);}
 console.log('Omikuji: weighted levels, twist rate, seeded determinism and three-language copy passed.');
+
+const {isCoupleName,COUPLE_LEVEL,SHAKE_LINES,streakMessage,shareCaption}=await import('../../lib/fortune.ts');
+for(const n of ['Tiến','Minh Tiến','Ngọc Hân','HÂN','tien']) assert.equal(isCoupleName(n),true,n);
+for(const n of ['','Tiên Tri','Hằng','Thân','Khánh']) assert.equal(isCoupleName(n),n==='Tiên Tri',n);
+localized(COUPLE_LEVEL.name);localized(COUPLE_LEVEL.message);SHAKE_LINES.forEach(localized);
+assert.equal(streakMessage(2),null);for(const n of [3,5,7,20])localized(streakMessage(n));
+for(const locale of ['vi','en','ja']){const c=shareCaption({locale,stick:7,kanji:'大吉',levelName:'x',zodiacSymbol:'♌',zodiacName:'Leo',lifeNumber:5,mission:'m',match:97,url:'https://e.x/#funnygame',name:'An'});
+ assert.ok(c.includes('大吉')&&c.includes('97%')&&c.includes('https://e.x/#funnygame')&&c.includes('An'));assert.equal(c.split('\n').length,6);}
+console.log('Fortune extras: couple easter egg, shake lines, streaks and share captions passed.');

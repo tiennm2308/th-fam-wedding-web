@@ -1,7 +1,10 @@
 'use client';
-import {useEffect,useRef,useState,type CSSProperties,type FormEvent,type ReactNode} from 'react';
+import {useEffect,useEffectEvent,useRef,useState,type CSSProperties,type FormEvent,type ReactNode} from 'react';
 import {useLanguage} from './Language';
-import {validateBirthday,getBirthdayReading,drawOmikuji,getCoupleMatch,OMIKUJI_TWIST_MESSAGE,type Birthday,type OmikujiDraw} from '../../lib/fortune';
+import {Volume2,VolumeX} from 'lucide-react';
+import FortuneShare from './FortuneShare';
+import {playFortuneSound} from '../../lib/fortune-sound';
+import {validateBirthday,getBirthdayReading,drawOmikuji,getCoupleMatch,isCoupleName,shareCaption,streakMessage,COUPLE_LEVEL,OMIKUJI_TWIST_MESSAGE,SHAKE_LINES,type Birthday,type OmikujiDraw} from '../../lib/fortune';
 
 type Phase='form'|'shaking'|'stick'|'reveal';
 const ERRORS={
@@ -11,6 +14,9 @@ const ERRORS={
 } as const;
 const SHAKE_MS=2100,STICK_MS=1300,TWIST_MS=2000;
 const CONFETTI_COLORS=['#9c4f50','#efb8c2','#e2c68f','#b4a4d6','#a8c4a2','#f4b48f','#fffaf0'];
+const PARTY_EMOJI=['🎉','💖','🌸','✨','🥂','💐'];
+const SOUND_KEY='wedding-fortune-sound';
+type MotionPermission={requestPermission?:()=>Promise<'granted'|'denied'>};
 
 function cryptoRandom(){const value=new Uint32Array(1);crypto.getRandomValues(value);return value[0]/4294967296}
 const digitsOnly=(value:string,max:number)=>value.replace(/\D/g,'').slice(0,max);
@@ -24,7 +30,10 @@ export default function FortuneTeller({motion}:{motion:boolean}){
  const [draw,setDraw]=useState<OmikujiDraw|null>(null);
  const [twistDone,setTwistDone]=useState(true);
  const [meter,setMeter]=useState(0);
- const [copied,setCopied]=useState(false);
+ const [sound,setSound]=useState(true);
+ const [draws,setDraws]=useState(0);
+ const [shakeLine,setShakeLine]=useState(0);
+ const [canShakePhone,setCanShakePhone]=useState(false);
  const timers=useRef<ReturnType<typeof setTimeout>[]>([]);
  const frame=useRef(0);
  const canvas=useRef<HTMLCanvasElement>(null);
@@ -35,6 +44,36 @@ export default function FortuneTeller({motion}:{motion:boolean}){
  const clearTimers=()=>{timers.current.forEach(clearTimeout);timers.current=[]};
  const later=(run:()=>void,ms:number)=>{timers.current.push(setTimeout(run,ms))};
  useEffect(()=>()=>{clearTimers();cancelAnimationFrame(frame.current)},[]);
+ useEffect(()=>{const timer=setTimeout(()=>{try{setSound(localStorage.getItem(SOUND_KEY)!=='off')}catch{}setCanShakePhone('DeviceMotionEvent' in window&&window.matchMedia('(pointer: coarse)').matches)},0);return()=>clearTimeout(timer)},[]);
+ const sfx=(kind:Parameters<typeof playFortuneSound>[0])=>{if(sound)try{playFortuneSound(kind)}catch{}};
+ function toggleSound(){const next=!sound;setSound(next);try{localStorage.setItem(SOUND_KEY,next?'on':'off')}catch{}if(next)playFortuneSound('chime')}
+
+ useEffect(()=>{
+  if(phase!=='shaking')return;
+  const timer=setInterval(()=>setShakeLine(value=>(value+1)%SHAKE_LINES.length),650);
+  return()=>clearInterval(timer);
+ },[phase]);
+
+ const onPhoneShake=useEffectEvent(()=>{
+  if(phase==='reveal'&&twistDone&&birthday)shake(birthday);
+  else if(phase==='form'){const result=validateBirthday(day,month,year);if(result.ok){setError(null);shake(result.date)}}
+ });
+ useEffect(()=>{
+  if(!canShakePhone||(phase!=='form'&&phase!=='reveal'))return;
+  let last=0;
+  const listen=(event:DeviceMotionEvent)=>{
+   const a=event.accelerationIncludingGravity;if(!a)return;
+   const force=Math.hypot(a.x??0,a.y??0,a.z??0);
+   const now=Date.now();
+   if(force>24&&now-last>1800){last=now;onPhoneShake()}
+  };
+  window.addEventListener('devicemotion',listen);
+  return()=>window.removeEventListener('devicemotion',listen);
+ },[canShakePhone,phase]);
+ function askMotionPermission(){
+  const request=(window.DeviceMotionEvent as unknown as MotionPermission|undefined)?.requestPermission;
+  if(canShakePhone&&request)void request().catch(()=>{});
+ }
 
  const reading=birthday?getBirthdayReading(birthday):null;
  const match=birthday?getCoupleMatch(birthday):null;
@@ -51,7 +90,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
 
  useEffect(()=>{if(phase==='reveal')heading.current?.focus({preventScroll:true})},[phase]);
 
- function burst(count:number){
+ function burst(count:number,party=false){
   const el=canvas.current;if(!el||!animated())return;
   const box=el.getBoundingClientRect(),ratio=Math.min(2,window.devicePixelRatio||1);
   el.width=box.width*ratio;el.height=box.height*ratio;
@@ -61,7 +100,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
   const bits=Array.from({length:count},()=>{
    const angle=-Math.PI/2+(Math.random()-0.5)*Math.PI*1.1,speed=6+Math.random()*9;
    return {x:box.width/2+(Math.random()-0.5)*80,y:originY,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,spin:(Math.random()-0.5)*0.35,rot:Math.random()*6,size:5+Math.random()*7,
-    color:CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)],shape:Math.floor(Math.random()*4)};
+    color:CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)],shape:Math.floor(Math.random()*(party?5:4)),emoji:PARTY_EMOJI[Math.floor(Math.random()*PARTY_EMOJI.length)]};
   });
   cancelAnimationFrame(frame.current);
   let start=0;
@@ -75,7 +114,8 @@ export default function FortuneTeller({motion}:{motion:boolean}){
     if(b.shape===0)ctx.fillRect(-b.size/2,-b.size/4,b.size,b.size/2);
     else if(b.shape===1){ctx.beginPath();ctx.arc(0,0,b.size/2.6,0,Math.PI*2);ctx.fill()}
     else if(b.shape===2){ctx.beginPath();ctx.ellipse(0,0,b.size/2.2,b.size/1.1,0,0,Math.PI*2);ctx.fill()}
-    else{ctx.font=`${b.size*2}px serif`;ctx.textAlign='center';ctx.fillText('♡',0,b.size/2)}
+    else if(b.shape===3){ctx.font=`${b.size*2}px serif`;ctx.textAlign='center';ctx.fillText('♡',0,b.size/2)}
+    else{ctx.font=`${b.size*3}px serif`;ctx.textAlign='center';ctx.fillText(b.emoji,0,b.size)}
     ctx.restore();
    }
    if(age<3100)frame.current=requestAnimationFrame(tick);else ctx.clearRect(0,0,box.width,box.height);
@@ -84,19 +124,23 @@ export default function FortuneTeller({motion}:{motion:boolean}){
  }
 
  function shake(date:Birthday){
-  clearTimers();setCopied(false);setMeter(0);
-  const next=drawOmikuji(cryptoRandom);
-  setBirthday(date);setDraw(next);
-  if(!animated()){setTwistDone(true);setPhase('reveal');return}
-  setTwistDone(!next.twist);setPhase('shaking');
-  later(()=>setPhase('stick'),SHAKE_MS);
-  later(()=>{setPhase('reveal');burst(next.level.id==='super'?260:next.twist?40:170)},SHAKE_MS+STICK_MS);
-  if(next.twist)later(()=>{setTwistDone(true);burst(230)},SHAKE_MS+STICK_MS+TWIST_MS);
+  clearTimers();setMeter(0);setShakeLine(Math.floor(Math.random()*SHAKE_LINES.length));
+  let next=drawOmikuji(cryptoRandom);
+  const couple=isCoupleName(name);
+  if(couple)next={...next,level:COUPLE_LEVEL,twist:false};
+  const special=next.level.id==='super';
+  setBirthday(date);setDraw(next);setDraws(value=>value+1);
+  if(!animated()){setTwistDone(true);setPhase('reveal');sfx(special?'fanfare':'chime');return}
+  setTwistDone(!next.twist);setPhase('shaking');sfx('rattle');
+  later(()=>{setPhase('stick');sfx('pop')},SHAKE_MS);
+  later(()=>{setPhase('reveal');sfx('stamp');burst(special?280:next.twist?40:170,special);if(!next.twist)later(()=>sfx(special?'fanfare':'chime'),350)},SHAKE_MS+STICK_MS);
+  if(next.twist){later(()=>sfx('wobble'),SHAKE_MS+STICK_MS+1100);later(()=>{setTwistDone(true);sfx('stamp');burst(240,true);later(()=>sfx('fanfare'),300)},SHAKE_MS+STICK_MS+TWIST_MS)}
   document.querySelector('.fortune-teller')?.scrollIntoView({behavior:'smooth',block:'start'});
  }
 
  function submit(event:FormEvent){
   event.preventDefault();
+  askMotionPermission();
   const result=validateBirthday(day,month,year);
   if(!result.ok){setError(result.error);return}
   setError(null);shake(result.date);
@@ -108,21 +152,9 @@ export default function FortuneTeller({motion}:{motion:boolean}){
  const who=name.trim();
  const greeting=locale==='ja'?(who?`${who}さんのおみくじ`:'あなたのおみくじ'):locale==='en'?(who?`${who}, here is your fortune`:'Here is your fortune'):(who?`${who} ơi, quẻ của bạn đây!`:'Quẻ của bạn đây!');
 
- async function share(){
-  if(!draw||!reading)return;
-  const lines=[
-   `⛩ ${stickLabel(draw.number)}: ${draw.level.kanji} · ${draw.level.name[locale]}`,
-   `${reading.zodiac.symbol} ${reading.zodiac.name[locale]} · ${t('Số chủ đạo')} ${reading.number.value}`,
-   `${draw.quest.icon} ${draw.quest.mission[locale]}`,
-   `${t('Độ hợp vía với Tiến & Hân')}: ${match?.percent}%`,
-   window.location.href,
-  ].join('\n');
-  try{
-   if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:lines});return}
-   await navigator.clipboard.writeText(lines);setCopied(true);later(()=>setCopied(false),2500);
-  }catch{ }
- }
 
+ const pageUrl=typeof window==='undefined'?'':window.location.origin+window.location.pathname+'#funnygame';
+ const streak=streakMessage(draws);
  const dateFields:Record<'day'|'month'|'year',ReactNode>={
   day:<label key="day"><span>{t('Ngày')}</span><input ref={locale==='ja'?undefined:firstInput} inputMode="numeric" autoComplete="bday-day" placeholder={locale==='ja'?'日':'DD'} value={day} onChange={e=>setDay(digitsOnly(e.target.value,2))} aria-invalid={!!error}/></label>,
   month:<label key="month"><span>{t('Tháng')}</span><input inputMode="numeric" autoComplete="bday-month" placeholder={locale==='ja'?'月':'MM'} value={month} onChange={e=>setMonth(digitsOnly(e.target.value,2))} aria-invalid={!!error}/></label>,
@@ -131,8 +163,9 @@ export default function FortuneTeller({motion}:{motion:boolean}){
  const order:('day'|'month'|'year')[]=locale==='ja'?['year','month','day']:['day','month','year'];
  const showBad=!!draw?.twist&&!twistDone;
 
- return <section className={`fortune-teller phase-${phase}${draw?' level-'+draw.level.id:''}${showBad?' is-twisting':''}`}>
+ return <section className={`fortune-teller phase-${phase}${draw?' level-'+draw.level.id:''}${draw?.level===COUPLE_LEVEL?' is-couple':''}${showBad?' is-twisting':''}${draws>=5?' is-dizzy':''}`}>
   <canvas ref={canvas} className="fortune-confetti" aria-hidden="true"/>
+  <button type="button" className="fortune-sound-toggle" onClick={toggleSound} aria-pressed={sound} aria-label={t(sound?'Tắt âm thanh':'Bật âm thanh')} title={t(sound?'Tắt âm thanh':'Bật âm thanh')}>{sound?<Volume2 size={18}/>:<VolumeX size={18}/>}</button>
   {phase==='reveal'&&<div className="fortune-sakura" aria-hidden="true">{Array.from({length:16},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${-(i*0.9)%7}s`,animationDuration:`${6+(i%5)}s`}}/>)}</div>}
 
   {phase==='form'&&<form className="fortune-form" onSubmit={submit} noValidate>
@@ -144,6 +177,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
    <fieldset className="fortune-date"><legend>{t('Ngày sinh')}</legend>{order.map(key=>dateFields[key])}</fieldset>
    {error&&<p className="fortune-error" role="alert">{t(ERRORS[error])}</p>}
    <button className="button fortune-go">{t('Lắc ống quẻ')} <span aria-hidden="true">⛩</span></button>
+   {canShakePhone&&<p className="fortune-phone-hint">{t('📱 Mẹo: nhập ngày sinh xong, lắc mạnh điện thoại cũng gieo được quẻ!')}</p>}
    <small className="fortune-privacy">{t('Ngày sinh chỉ dùng để bói ngay trên máy của bạn: không lưu lại, không gửi đi đâu cả.')}</small>
   </form>}
 
@@ -153,7 +187,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
     <span className="omikuji-body"><span lang="ja">御神籤</span></span>
    </div>
    <span className="omikuji-sound s1" aria-hidden="true">カラ</span><span className="omikuji-sound s2" aria-hidden="true">カラ</span><span className="omikuji-sound s3" aria-hidden="true">✦</span>
-   <p>{phase==='shaking'?t('Đang lắc ống quẻ… thành tâm nghĩ về một điều thật vui nhé!'):<><b>{stickLabel(draw.number)}</b> {t('đã rơi ra!')}</>}</p>
+   <p>{phase==='shaking'?<span key={shakeLine} className="omikuji-joke">{SHAKE_LINES[shakeLine][locale]}</span>:<><b>{stickLabel(draw.number)}</b> {t('đã rơi ra!')}</>}</p>
   </div>}
 
   {phase==='reveal'&&draw&&reading&&match&&<div className="fortune-result">
@@ -187,9 +221,17 @@ export default function FortuneTeller({motion}:{motion:boolean}){
     </div>
     <div className="fortune-actions">
      <button type="button" className="button" onClick={()=>birthday&&shake(birthday)}>{t('Lắc thêm quẻ nữa')} <span aria-hidden="true">↻</span></button>
-     <button type="button" className="text-link" onClick={share}>{copied?t('Đã chép quẻ ✓'):t('Chép quẻ để khoe')}</button>
      <button type="button" className="text-link" onClick={reset}>{t('Đổi ngày sinh')}</button>
     </div>
+    {streak&&<p className="fortune-streak" key={draws}>{streak[locale]}</p>}
+    {canShakePhone&&<p className="fortune-phone-hint">{t('📱 Lắc điện thoại để gieo quẻ khác!')}</p>}
+    <FortuneShare
+     caption={shareCaption({locale,stick:draw.number,kanji:draw.level.kanji,levelName:draw.level.name[locale],zodiacSymbol:reading.zodiac.symbol,zodiacName:reading.zodiac.name[locale],lifeNumber:reading.number.value,mission:draw.quest.mission[locale],match:match.percent,url:pageUrl,name:who})}
+     url={pageUrl}
+     fileName={`que-${draw.number}-${draw.level.id}.png`}
+     card={{stickLabel:stickLabel(draw.number),kanji:draw.level.kanji,levelName:draw.level.name[locale],greeting,message:draw.twist?OMIKUJI_TWIST_MESSAGE[locale]:draw.level.message[locale],
+      zodiac:`${reading.zodiac.symbol} ${reading.zodiac.name[locale]}`,number:`${t('Số chủ đạo')} ${reading.number.value} · ${reading.number.title[locale]}`,
+      mission:`${draw.quest.icon} ${draw.quest.mission[locale]}`,matchLabel:t('Độ hợp vía với Tiến & Hân'),match:match.percent,footer:'Tiến & Hân · Lời Hẹn',url:pageUrl}}/>
    </>}
   </div>}
   <p className="gift-demo-note">{t('Trò chơi cho vui, không phải lời tiên tri thật. Ở đám cưới thì quẻ nào cũng là quẻ tốt!')}</p>
