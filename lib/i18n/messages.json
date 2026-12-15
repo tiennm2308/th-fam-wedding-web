@@ -1662,5 +1662,21 @@
   "Đã lưu ảnh quẻ ✓": {
     "en": "Image saved ✓",
     "ja": "画像を保存しました ✓"
+  },
+  "Tạm dừng nhạc": {
+    "en": "Pause music",
+    "ja": "音楽を一時停止"
+  },
+  "Phát nhạc": {
+    "en": "Play music",
+    "ja": "音楽を再生"
+  },
+  "Thu nhỏ video": {
+    "en": "Minimise video",
+    "ja": "動画を小さくする"
+  },
+  "Xem video bài hát": {
+    "en": "Watch the music video",
+    "ja": "曲の動画を見る"
   }
 }

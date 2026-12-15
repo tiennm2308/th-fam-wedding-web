@@ -1,19 +1,39 @@
-.wedding-music{position:fixed;left:17px;bottom:17px;z-index:38;max-width:calc(100vw - 180px);color:var(--wine)}
-.wedding-music-launch{display:flex;align-items:center;gap:10px;min-height:54px;padding:9px 16px 9px 10px;border:1px solid #cbbba3;border-radius:32px;background:#fffbf2f5;box-shadow:0 7px 25px #493d3318;text-align:left;color:var(--wine);font:14px/1.35 var(--sans);backdrop-filter:blur(12px)}
+.wedding-music{position:fixed;left:17px;bottom:17px;z-index:38;max-width:calc(100vw - 180px);color:var(--wine);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.wedding-music-bar{display:flex;align-items:center;gap:8px;max-width:100%}
+.wedding-music-launch{display:flex;align-items:center;gap:10px;min-height:54px;max-width:100%;padding:9px 16px 9px 10px;border:1px solid #cbbba3;border-radius:32px;background:#fffbf2f5;box-shadow:0 7px 25px #493d3318;text-align:left;color:var(--wine);font:14px/1.35 var(--sans);backdrop-filter:blur(12px);cursor:pointer}
 .wedding-music-launch small{display:block;font-size:12px;color:#786655;margin-top:2px}
+.wedding-music-text{min-width:0}
 .wedding-music-disc{display:grid;place-items:center;flex-shrink:0;width:35px;height:35px;border:1px solid #bd8d79;border-radius:50%;background:#f3e3d2}
-.wedding-music-launch:hover{background:#f7eadb}.wedding-music button:focus-visible,.wedding-music a:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
-.wedding-music-panel{position:absolute;bottom:calc(100% + 12px);left:0;width:min(390px,calc(100vw - 34px));border:1px solid #cfbba4;border-radius:16px;padding:17px;background:#fff9ed;box-shadow:0 14px 50px #49322930;animation:wedding-music-open .25s ease-out}
-.wedding-music-heading{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:13px}
-.wedding-music-heading>div>span{font-size:12px;letter-spacing:.3px;color:#84705b}.wedding-music-heading h2{font:27px/1.25 var(--serif);margin:5px 0;color:var(--wine)}
-.wedding-music-heading p{font-size:13px;line-height:1.45;color:#786655}
-.wedding-music-heading button{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;min-width:36px;border:1px solid #d6c1a8;border-radius:50%;background:#f9efdf;color:var(--wine)}
-.wedding-music-status{font-size:14px;line-height:1.5;color:#6c594a;margin:12px 0 10px;min-height:21px}
-@keyframes wedding-music-open{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@media(max-width:700px){.wedding-music{left:8px;bottom:10px;max-width:calc(100vw - 165px)}.wedding-music-launch{padding:8px 11px 8px 8px;gap:7px;font-size:13px;min-height:52px}.wedding-music-launch small{font-size:12px}.wedding-music-disc{width:28px;height:28px}.wedding-music-disc svg{width:17px}.wedding-music-panel{width:min(390px,calc(100vw - 16px));padding:15px;border-radius:13px}.wedding-music-heading h2{font-size:25px}.wedding-music-screen{height:210px}.wedding-music-foot{gap:8px}.wedding-music-foot a{font-size:13px}}
-@media(max-height:600px){.wedding-music-panel{padding:10px;bottom:calc(100% + 6px)}.wedding-music-heading{margin-bottom:7px}.wedding-music-heading>div>span,.wedding-music-heading p,.wedding-music-foot small{display:none}.wedding-music-heading h2{font-size:23px;margin:4px 0}.wedding-music-screen{height:200px}.wedding-music-status{margin:7px 0;font-size:13px}.wedding-music-foot{padding-top:7px}.wedding-music-panel{max-height:calc(100dvh - 85px);overflow-y:auto}}
-@media(prefers-reduced-motion:reduce){.wedding-music-panel{animation:none}}
-.motion-paused .wedding-music-panel{animation:none}
+.is-playing .wedding-music-disc{background:#80505a;border-color:#80505a;color:#fff9ee;box-shadow:0 0 0 4px #80505a22;animation:wedding-music-pulse 1.8s ease-in-out infinite}
+.wedding-music-launch:hover{background:#f7eadb}
+.wedding-music button:focus-visible,.wedding-music a:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.wedding-music-eq{display:none;align-items:flex-end;gap:2px;height:16px;margin-left:2px}
+.is-playing .wedding-music-eq{display:flex}
+.wedding-music-eq i{display:block;width:3px;height:100%;border-radius:2px;background:#9c4f50;transform-origin:bottom;animation:wedding-music-eq 1s ease-in-out infinite}
+.wedding-music-eq i:nth-child(2){animation-delay:-.4s}.wedding-music-eq i:nth-child(3){animation-delay:-.7s}.wedding-music-eq i:nth-child(4){animation-delay:-.2s}
+.wedding-music-video-toggle{display:grid;place-items:center;width:42px;height:42px;border:1px solid #cbbba3;border-radius:50%;background:#fffbf2f5;color:var(--wine);box-shadow:0 7px 25px #493d3318;cursor:pointer}
+.wedding-music-video-toggle:hover{background:#f7eadb}
+.wedding-music-player{display:none;overflow:hidden;border:1px solid #cfbba4;border-radius:12px;background:#1c1412;box-shadow:0 14px 40px #49322930;transition:width .3s ease}
+.is-started .wedding-music-player{display:block;width:168px}
+.wedding-music-video{aspect-ratio:16/9;width:100%}
+.wedding-music-video iframe{display:block;width:100%;height:100%;border:0}
+.wedding-music-caption{display:none;padding:9px 12px;background:#fff9ed;color:var(--ink);font-size:13px;line-height:1.4}
+.wedding-music-caption b{display:block;font:600 17px var(--serif);color:var(--wine)}
+.wedding-music-caption span{color:#786655;font-size:12px}
+.show-video .wedding-music-player{width:min(360px,calc(100vw - 34px))}
+.show-video .wedding-music-caption{display:block}
+.wedding-music-fallback{display:inline-block;padding:8px 14px;border-radius:999px;background:#80505a;color:#fff9ee;font-size:13px}
+@keyframes wedding-music-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes wedding-music-pulse{0%,100%{box-shadow:0 0 0 3px #80505a22}50%{box-shadow:0 0 0 7px #80505a14}}
+@media(max-width:700px){
+ .wedding-music{left:8px;bottom:10px;max-width:calc(100vw - 165px)}
+ .wedding-music-launch{padding:8px 11px 8px 8px;gap:7px;font-size:13px;min-height:52px}
+ .wedding-music-disc{width:28px;height:28px}.wedding-music-disc svg{width:16px}
+ .wedding-music-video-toggle{width:38px;height:38px}
+ .is-started .wedding-music-player{width:128px}
+ .wedding-music.show-video{max-width:calc(100vw - 16px)}
+ .show-video .wedding-music-player{width:calc(100vw - 16px)}
+}
+@media(prefers-reduced-motion:reduce){.wedding-music *{animation:none!important}}
+.motion-paused .wedding-music *{animation:none!important}
 @media print{.wedding-music{display:none!important}}
-
-.wedding-music-listen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:12px 16px;border:1px solid #8b545c;border-radius:8px;background:#80505a;color:#fff9ee;font-size:14px;line-height:1.5;margin-top:16px}.wedding-music-listen span{font-size:12px;opacity:.85}.wedding-music-listen:hover{background:#663943}.wedding-music-launch{max-width:100%}.wedding-music-launch>span:last-child{min-width:0}

@@ -226,7 +226,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
     {streak&&<p className="fortune-streak" key={draws}>{streak[locale]}</p>}
     {canShakePhone&&<p className="fortune-phone-hint">{t('📱 Lắc điện thoại để gieo quẻ khác!')}</p>}
     <FortuneShare
-     caption={shareCaption({locale,stick:draw.number,kanji:draw.level.kanji,levelName:draw.level.name[locale],zodiacSymbol:reading.zodiac.symbol,zodiacName:reading.zodiac.name[locale],lifeNumber:reading.number.value,mission:draw.quest.mission[locale],match:match.percent,url:pageUrl,name:who})}
+     caption={shareCaption({locale,stick:draw.number,kanji:draw.level.kanji,levelName:draw.level.name[locale],levelId:draw.level.id,twist:draw.twist,couple:draw.level===COUPLE_LEVEL,loveLine:draw.lines.find(line=>line.category.id==='love')?.text[locale],zodiacSymbol:reading.zodiac.symbol,zodiacName:reading.zodiac.name[locale],lifeNumber:reading.number.value,mission:draw.quest.mission[locale],match:match.percent,url:pageUrl,name:who})}
      url={pageUrl}
      fileName={`que-${draw.number}-${draw.level.id}.png`}
      card={{stickLabel:stickLabel(draw.number),kanji:draw.level.kanji,levelName:draw.level.name[locale],greeting,message:draw.twist?OMIKUJI_TWIST_MESSAGE[locale]:draw.level.message[locale],

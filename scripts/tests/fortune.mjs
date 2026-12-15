@@ -81,6 +81,9 @@ for(const n of ['Tiến','Minh Tiến','Ngọc Hân','HÂN','tien']) assert.equa
 for(const n of ['','Tiên Tri','Hằng','Thân','Khánh']) assert.equal(isCoupleName(n),n==='Tiên Tri',n);
 localized(COUPLE_LEVEL.name);localized(COUPLE_LEVEL.message);SHAKE_LINES.forEach(localized);
 assert.equal(streakMessage(2),null);for(const n of [3,5,7,20])localized(streakMessage(n));
-for(const locale of ['vi','en','ja']){const c=shareCaption({locale,stick:7,kanji:'大吉',levelName:'x',zodiacSymbol:'♌',zodiacName:'Leo',lifeNumber:5,mission:'m',match:97,url:'https://e.x/#funnygame',name:'An'});
- assert.ok(c.includes('大吉')&&c.includes('97%')&&c.includes('https://e.x/#funnygame')&&c.includes('An'));assert.equal(c.split('\n').length,6);}
+for(const locale of ['vi','en','ja'])for(let stick=1;stick<=6;stick++)for(const extra of [{},{twist:true},{couple:true}]){
+ const c=shareCaption({locale,stick,kanji:'大吉',levelName:'Đại Cát',levelId:'daikichi',zodiacSymbol:'♌',zodiacName:'Sư Tử',lifeNumber:5,mission:'Chào một người bạn chưa trò chuyện hôm nay.',match:97,url:'https://e.x/#funnygame',name:'An',loveLine:'Tim bạn đang mở cửa.',...extra});
+ assert.ok(c.includes('https://e.x/#funnygame'),c);assert.ok(c.includes('#TienHanWedding')&&c.includes('#LoiHen'),c);
+ assert.ok(!/undefined|null|\.\./.test(c),c);assert.ok(c.split('\n').length>=3&&c.length<420,c);}
+assert.notEqual(shareCaption({locale:'vi',stick:1,kanji:'吉',levelName:'Cát',levelId:'kichi',zodiacSymbol:'♈',zodiacName:'Bạch Dương',lifeNumber:1,mission:'M.',match:90,url:'u'}),shareCaption({locale:'vi',stick:2,kanji:'吉',levelName:'Cát',levelId:'kichi',zodiacSymbol:'♈',zodiacName:'Bạch Dương',lifeNumber:1,mission:'M.',match:90,url:'u'}));
 console.log('Fortune extras: couple easter egg, shake lines, streaks and share captions passed.');
