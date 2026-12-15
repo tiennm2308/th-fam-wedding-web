@@ -28,7 +28,7 @@ jobs:
       - run: npm run build:pages
         env:
           NEXT_PUBLIC_SITE_BASE_PATH: /th-fam-wedding-web/
-          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || 'https://tien-han-wedding-new-start.tamerowan2.chatgpt.site' }}
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || 'https://th-fam-wedding-api.tiennm2308.workers.dev' }}
           NEXT_PUBLIC_MEDIA_BASE_URL: ${{ vars.NEXT_PUBLIC_MEDIA_BASE_URL || 'https://tien-han-wedding-new-start.tamerowan2.chatgpt.site' }}
       - uses: actions/upload-pages-artifact@v4
         with:
