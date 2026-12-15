@@ -3,7 +3,7 @@ export type Localized = {vi: string; en: string; ja: string};
 export type Birthday = {day: number; month: number; year: number};
 export type BirthdayValidation = {ok: true; date: Birthday} | {ok: false; error: 'required' | 'invalid' | 'future'};
 type Zodiac = {id: string; symbol: string; name: Localized; trait: Localized};
-type NumberReading = {value: number; title: Localized; description: Localized};
+type NumberReading = {value: number; label: string; title: Localized; description: Localized};
 export type Fortune = {id: string; icon: string; title: Localized; message: Localized; mission: Localized};
 const text = (vi: string, en: string, ja: string): Localized => ({vi, en, ja});
 
@@ -39,7 +39,6 @@ const ZODIAC: Zodiac[] = [
 ];
 
 const NUMBER_COPY: Record<number, {title: Localized; description: Localized}> = {
-  1: {title: text('Người mở lối', 'The first step', 'はじめの一歩'), description: text('Thử chủ động mở lời trước nhé. Một lời chào nhỏ cũng có thể mở ra một câu chuyện vui.', 'Try saying hello first. A tiny greeting can open a lovely conversation.', '今日は自分から「こんにちは」。小さなあいさつが、楽しい会話の入口に。')},
   2: {title: text('Bạn đồng hành', 'The companion', 'すてきな相棒'), description: text('Rủ một người cùng làm điều gì đó nho nhỏ. Niềm vui chia đôi thường lại thành gấp đôi.', 'Invite someone to share a small moment. Joy has a way of growing when shared.', '小さな楽しみに誰かを誘ってみて。分け合う喜びは、いつの間にか大きくなる。')},
   3: {title: text('Người thắp tiếng cười', 'The smile maker', '笑顔を咲かせる人'), description: text('Cho phép mình hơi ngố một chút. Một kiểu tạo dáng vui cũng đủ để lưu một kỷ niệm.', 'Let yourself be a little silly. A playful pose is already a memory worth keeping.', '少しおちゃめになってみよう。楽しいポーズひとつで、残したい思い出になる。')},
   4: {title: text('Người xây tổ ấm', 'The cozy builder', 'ぬくもりをつくる人'), description: text('Gom những điều nhỏ mà bạn trân trọng. Sự quan tâm được xây nên từ những việc rất đời thường.', 'Collect the little things you cherish. Care is built from ordinary, thoughtful gestures.', '大切にしたい小さなことを集めて。思いやりは、日々のささやかな行動から。')},
@@ -48,24 +47,24 @@ const NUMBER_COPY: Record<number, {title: Localized; description: Localized}> = 
   7: {title: text('Người lắng nghe', 'The gentle listener', 'やさしい聞き手'), description: text('Để một câu chuyện được kể hết trước khi đáp lời. Lắng nghe cũng là một cách cùng lớn lên.', 'Let someone finish their story before you reply. Listening is one way to grow together.', '返事をする前に、話を最後まで聞いてみて。耳を傾けることも、一緒に育つ一歩。')},
   8: {title: text('Người biến ý tưởng thành việc', 'The idea starter', 'アイデアを形に'), description: text('Chọn một việc nhỏ có thể làm ngay cho người bạn quý. Không cần hoành tráng để trở nên đáng nhớ.', 'Choose one small thing you can do for someone you appreciate. Memorable need not mean grand.', '大切な人のために、今できる小さなことをひとつ。特別な思い出に、大げさな準備はいらない。')},
   9: {title: text('Người trao điều tốt', 'The kindness sharer', 'やさしさのおすそ分け'), description: text('Chia sẻ một lời khen không cần dịp đặc biệt. Những điều tốt lành cũng thích được chuyền tay.', 'Share a compliment without waiting for an occasion. Good things enjoy being passed along.', '特別な日でなくても、素敵だと思ったことを伝えて。やさしさは、おすそ分けできる。')},
+  10: {title: text('Người thích nghi linh hoạt', 'The flexible adapter', '柔軟なチャレンジャー'), description: text('Đổi kế hoạch phút chót cũng không sao, bạn xoay được hết. Hôm nay thử nhận lời một lời rủ rê bất ngờ xem.', 'Last-minute changes? You roll with them. Today, say yes to one unexpected invitation.', '急な予定変更もへっちゃら。今日は思いがけないお誘いにひとつ乗ってみて。')},
   11: {title: text('Đốm sáng truyền cảm hứng', 'A little spark', 'ひらめきの光'), description: text('Viết lại một ý tưởng khiến bạn mỉm cười. Biết đâu đó là khởi đầu cho một hoạt động chung thật vui.', 'Write down an idea that makes you smile. It could become a lovely shared activity.', '思わず笑顔になるアイデアをメモしてみて。一緒に楽しむきっかけになるかも。')},
   22: {title: text('Người dệt giấc mơ', 'The dream weaver', '夢を編む人'), description: text('Một mong muốn chung, một bước nhỏ đầu tiên. Rủ người thương cùng thử và cùng điều chỉnh nhé.', 'Take one small step toward a shared wish. Invite someone you love to try and learn with you.', '一緒の願いへ、小さな一歩。大切な人を誘って、試しながら育てていこう。')},
-  33: {title: text('Người gieo dịu dàng', 'The gentleness grower', 'やさしさを育てる人'), description: text('Dành một khoảng nghỉ dễ chịu cho mình và một lời động viên cho ai đó. Dịu dàng với nhau là đủ đẹp.', 'Give yourself a gentle pause and someone else a kind word. Tenderness is already something beautiful.', '自分にはほっとする時間を、誰かには励ましを。お互いへのやさしさだけで、十分すてき。')},
 };
 
 export function getBirthdayReading(date: Birthday): {zodiac: Zodiac; number: NumberReading; calculation: string} {
   if (!Number.isInteger(date.year) || date.year < 1900 || date.year > 9999 || !Number.isInteger(date.month) || date.month < 1 || date.month > 12 || !Number.isInteger(date.day) || date.day < 1 || date.day > daysInMonth(date.month, date.year)) throw new RangeError('Invalid birthday');
   const boundary = [20, 19, 21, 20, 21, 21, 23, 23, 23, 23, 22, 22];
   const index = date.day < boundary[date.month - 1] ? date.month - 1 : date.month % 12;
-  const digits = `${date.year}${String(date.month).padStart(2, '0')}${String(date.day).padStart(2, '0')}`.split('').map(Number);
+  const digits = `${String(date.day).padStart(2, '0')}${String(date.month).padStart(2, '0')}${date.year}`.split('').map(Number);
   let value = digits.reduce((sum, digit) => sum + digit, 0);
   let calculation = `${digits.join(' + ')} = ${value}`;
-  while (value > 9 && ![11, 22, 33].includes(value)) {
+  while (value > 11 && value !== 22) {
     const nextDigits = String(value).split('').map(Number);
     value = nextDigits.reduce((sum, digit) => sum + digit, 0);
     calculation += ` → ${nextDigits.join(' + ')} = ${value}`;
   }
-  return {zodiac: ZODIAC[index], number: {value, ...NUMBER_COPY[value]}, calculation};
+  return {zodiac: ZODIAC[index], number: {value, label: value === 22 ? '22/4' : String(value), ...NUMBER_COPY[value]}, calculation};
 }
 
 export const FORTUNES: Fortune[] = [
@@ -235,7 +234,7 @@ export function streakMessage(draws: number): Localized | null {
 export type ShareSummary = {
   locale: Locale; stick: number; kanji: string; levelName: string; levelId: OmikujiLevelId;
   twist?: boolean; couple?: boolean; loveLine?: string;
-  zodiacSymbol: string; zodiacName: string; lifeNumber: number;
+  zodiacSymbol: string; zodiacName: string; lifeNumber: number | string;
   mission: string; match: number; url: string; name?: string;
 };
 
@@ -287,16 +286,16 @@ export function shareCaption(s: ShareSummary): string {
   const love = s.loveLine?.split(/(?<=[.!?。！？])\s*/)[0]?.replace(/[.。]$/, '');
   const pickFrom = <T,>(list: T[]) => list[s.stick % list.length];
   if (s.locale === 'ja') return pickFrom([
-    `TiếnとHânの結婚式でおみくじを引いたら「${s.kanji}」でした。${reaction}\n${s.zodiacName}の今日のミッションは『${s.mission.replace(/。$/, '')}』だそうです。\n新郎新婦との相性は${s.match}%！あなたも引いてみて👇\n${s.url}\n${tags}`,
+    `TiếnとHânの結婚式でおみくじを引いたら「${s.kanji}」でした。${reaction}\n${s.zodiacName}・運命数${s.lifeNumber}の今日のミッションは『${s.mission.replace(/。$/, '')}』だそうです。\n新郎新婦との相性は${s.match}%！あなたも引いてみて👇\n${s.url}\n${tags}`,
     `${who ? who + 'の' : ''}おみくじ結果：第${s.stick}番「${s.kanji}」${s.zodiacSymbol}\n${love ? `恋愛運には「${love}」って。` : ''}${reaction}\n誕生日を入れるだけで引けます👇\n${s.url}\n${tags}`,
   ]);
   if (s.locale === 'en') return pickFrom([
-    `Drew a fortune at Tiến & Hân’s wedding and got ${s.kanji} (${s.levelName}), and honestly, ${reaction}\nAs a ${s.zodiacName}, my mission today is to ${lowerFirst(s.mission)}.\nApparently I’m a ${s.match}% vibe match with the couple. Try yours 👇\n${s.url}\n${tags}`,
+    `Drew a fortune at Tiến & Hân’s wedding and got ${s.kanji} (${s.levelName}), and honestly, ${reaction}\nAs a ${s.zodiacName} with life path number ${s.lifeNumber}, my mission today is to ${lowerFirst(s.mission)}.\nApparently I’m a ${s.match}% vibe match with the couple. Try yours 👇\n${s.url}\n${tags}`,
     `${who ? who + '’s' : 'My'} wedding fortune: stick No. ${s.stick}, ${s.kanji} ${s.zodiacSymbol}\n${love ? `The love section says: “${love}.” ` : ''}Verdict: ${reaction}\nIt takes ten seconds, just pop in your birthday 👇\n${s.url}\n${tags}`,
   ]);
   if (s.couple) return `Tự gieo quẻ ở đám cưới của chính mình và… ra ${s.kanji} ${s.levelName}, ${reaction}\nCả nhà vào gieo thử một quẻ lấy hên với tụi mình nha 👇\n${s.url}\n${tags}`;
   return pickFrom([
-    `Đi ăn cưới Tiến & Hân mà được ống quẻ phán ${s.kanji} ${s.levelName}, ${reaction}\nCung ${s.zodiacName} như mình thì nhiệm vụ hôm nay là ${lowerFirst(s.mission)}.\nAi chưa gieo thì vào thử đi, vui lắm 👇\n${s.url}\n${tags}`,
+    `Đi ăn cưới Tiến & Hân mà được ống quẻ phán ${s.kanji} ${s.levelName}, ${reaction}\nCung ${s.zodiacName}, số chủ đạo ${s.lifeNumber} theo thần số học như mình thì nhiệm vụ hôm nay là ${lowerFirst(s.mission)}.\nAi chưa gieo thì vào thử đi, vui lắm 👇\n${s.url}\n${tags}`,
     `Ủa ai cho mình quẻ ${s.levelName} vậy trời 🤭 Ống quẻ nhà Tiến & Hân bảo mình hợp vía với cô dâu chú rể tới ${s.match}%${love ? `, còn dặn thêm: “${love}.”` : '.'}\nNhập ngày sinh là gieo được liền nè 👇\n${s.url}\n${tags}`,
     `${who ? who + ' vừa' : 'Vừa'} lắc ra quẻ số ${s.stick}: ${s.kanji} ${s.levelName} ${s.zodiacSymbol} Nói chung là ${reaction}\nNhiệm vụ được giao: ${lowerFirst(s.mission)}. Chắc phải làm thật quá 😂\nGieo một quẻ lấy hên cùng tụi mình nhé 👇\n${s.url}\n${tags}`,
   ]);

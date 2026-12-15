@@ -205,7 +205,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
    {twistDone&&<>
     <div className="fortune-cards">
      <article className="fortune-card" style={{'--i':0} as CSSProperties}><span className="fortune-card-icon" aria-hidden="true">{reading.zodiac.symbol}</span><span className="eyebrow">{t('CUNG HOÀNG ĐẠO')}</span><h3>{reading.zodiac.name[locale]}</h3><p>{reading.zodiac.trait[locale]}</p></article>
-     <article className="fortune-card" style={{'--i':1} as CSSProperties}><span className="fortune-card-icon fortune-number" aria-hidden="true">{reading.number.value}</span><span className="eyebrow">{t('SỐ CHỦ ĐẠO')} · {reading.number.value}</span><h3>{reading.number.title[locale]}</h3><p>{reading.number.description[locale]}</p><small className="fortune-calc">{reading.calculation}</small></article>
+     <article className="fortune-card" style={{'--i':1} as CSSProperties}><span className={`fortune-card-icon fortune-number${reading.number.label.length>2?' is-long':''}`} aria-hidden="true">{reading.number.label}</span><span className="eyebrow">{t('SỐ CHỦ ĐẠO · THẦN SỐ HỌC')}</span><h3>{reading.number.title[locale]}</h3><p>{reading.number.description[locale]}</p><small className="fortune-calc">{reading.calculation}</small></article>
      <article className="fortune-card" style={{'--i':2} as CSSProperties}><span className="fortune-card-icon" aria-hidden="true">🧧</span><span className="eyebrow">{t('BÙA MAY MẮN HÔM NAY')}</span><ul className="fortune-lucky">
       <li><span className="fortune-swatch" style={{background:draw.lucky.color.hex}} aria-hidden="true"/><small>{t('Màu')}</small>{draw.lucky.color.name[locale]}</li>
       <li><small>{t('Vật')}</small>{draw.lucky.item[locale]}</li>
@@ -226,11 +226,11 @@ export default function FortuneTeller({motion}:{motion:boolean}){
     {streak&&<p className="fortune-streak" key={draws}>{streak[locale]}</p>}
     {canShakePhone&&<p className="fortune-phone-hint">{t('📱 Lắc điện thoại để gieo quẻ khác!')}</p>}
     <FortuneShare
-     caption={shareCaption({locale,stick:draw.number,kanji:draw.level.kanji,levelName:draw.level.name[locale],levelId:draw.level.id,twist:draw.twist,couple:draw.level===COUPLE_LEVEL,loveLine:draw.lines.find(line=>line.category.id==='love')?.text[locale],zodiacSymbol:reading.zodiac.symbol,zodiacName:reading.zodiac.name[locale],lifeNumber:reading.number.value,mission:draw.quest.mission[locale],match:match.percent,url:pageUrl,name:who})}
+     caption={shareCaption({locale,stick:draw.number,kanji:draw.level.kanji,levelName:draw.level.name[locale],levelId:draw.level.id,twist:draw.twist,couple:draw.level===COUPLE_LEVEL,loveLine:draw.lines.find(line=>line.category.id==='love')?.text[locale],zodiacSymbol:reading.zodiac.symbol,zodiacName:reading.zodiac.name[locale],lifeNumber:reading.number.label,mission:draw.quest.mission[locale],match:match.percent,url:pageUrl,name:who})}
      url={pageUrl}
      fileName={`que-${draw.number}-${draw.level.id}.png`}
      card={{stickLabel:stickLabel(draw.number),kanji:draw.level.kanji,levelName:draw.level.name[locale],greeting,message:draw.twist?OMIKUJI_TWIST_MESSAGE[locale]:draw.level.message[locale],
-      zodiac:`${reading.zodiac.symbol} ${reading.zodiac.name[locale]}`,number:`${t('Số chủ đạo')} ${reading.number.value} · ${reading.number.title[locale]}`,
+      zodiac:`${reading.zodiac.symbol} ${reading.zodiac.name[locale]}`,number:`${t('Số chủ đạo')} ${reading.number.label} · ${reading.number.title[locale]}`,
       mission:`${draw.quest.icon} ${draw.quest.mission[locale]}`,matchLabel:t('Độ hợp vía với Tiến & Hân'),match:match.percent,footer:'Tiến & Hân · Lời Hẹn',url:pageUrl}}/>
    </>}
   </div>}

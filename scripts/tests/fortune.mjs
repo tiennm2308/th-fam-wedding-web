@@ -27,12 +27,19 @@ for(const [month,day,id] of boundaries) assert.equal(getBirthdayReading({day,mon
 
 const reading = (day, month, year) => getBirthdayReading({day,month,year});
 assert.equal(reading(23,8,1990).number.value,5);
-assert.equal(reading(23,8,1990).calculation,'1 + 9 + 9 + 0 + 0 + 8 + 2 + 3 = 32 → 3 + 2 = 5');
+assert.equal(reading(23,8,1990).calculation,'2 + 3 + 0 + 8 + 1 + 9 + 9 + 0 = 32 → 3 + 2 = 5');
 assert.equal(reading(8,1,2000).number.value,11);
 assert.equal(reading(29,9,2000).number.value,22);
-assert.equal(reading(4,1,1999).number.value,33);
+assert.equal(reading(4,1,1999).number.value,6);
+assert.equal(reading(4,1,1999).calculation,'0 + 4 + 0 + 1 + 1 + 9 + 9 + 9 = 33 → 3 + 3 = 6');
 assert.equal(reading(9,1,1999).number.value,11);
-assert.equal(reading(12,8,1979).number.value,1);
+assert.equal(reading(12,8,1979).number.value,10);
+assert.equal(reading(15,7,1995).number.value,10);
+assert.equal(reading(10,3,1980).number.value,22);
+assert.equal(reading(10,3,1980).number.label,'22/4');
+assert.equal(reading(15,2,2001).number.value,11);
+assert.equal(reading(3,1,2002).number.value,8);
+assert.equal(reading(28,5,2001).number.value,9);
 assert.throws(()=>reading(30,2,2000),RangeError);
 assert.throws(()=>reading(1,13,2000),RangeError);
 assert.throws(()=>reading(1,1,NaN),RangeError);
@@ -44,11 +51,11 @@ const allNumbers = new Set();
 const allSigns = new Set();
 for(let year=1900;year<=2026;year++) for(let month=1;month<=12;month++) {
   const result=reading(1,month,year);
-  assert.ok([1,2,3,4,5,6,7,8,9,11,22,33].includes(result.number.value));
+  assert.ok([2,3,4,5,6,7,8,9,10,11,22].includes(result.number.value));
   allNumbers.add(result.number.value);allSigns.add(result.zodiac.id);
   localized(result.zodiac.name);localized(result.zodiac.trait);localized(result.number.title);localized(result.number.description);
 }
-assert.equal(allNumbers.size,12);assert.equal(allSigns.size,12);
+assert.equal(allNumbers.size,11);assert.equal(allSigns.size,12);
 assert.ok(FORTUNES.length>=12);assert.equal(new Set(FORTUNES.map(item=>item.id)).size,FORTUNES.length);
 for(const item of FORTUNES){assert.ok(item.icon);localized(item.title);localized(item.message);localized(item.mission);}
 console.log('Birthday fortune: calendar/leap-day validation, local-date future checks, all zodiac boundaries, master-number reduction and three-language content passed.');

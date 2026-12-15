@@ -58,7 +58,7 @@
 .fortune-card{position:relative;padding:22px 22px 20px;background:#fffbf4;border:1px solid #e0d0bb;border-radius:6px;box-shadow:0 8px 20px #6e483310;animation:fortune-card-in .6s calc(1.4s + var(--i)*.15s) cubic-bezier(.2,1.2,.4,1) both;transition:transform .25s,box-shadow .25s}
 .fortune-card:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 14px 28px #6e48331d}
 .fortune-card-icon{position:absolute;right:16px;top:12px;font-size:38px;line-height:1;color:var(--chapter-deep,#8b7caa);opacity:.85}
-.fortune-number{font:600 44px var(--serif);color:var(--shrine)}
+.fortune-number{font:600 44px var(--serif);color:var(--shrine)}.fortune-number.is-long{font-size:32px}
 .fortune-card h3{font-size:25px;margin:8px 50px 8px 0}.fortune-card p{font-size:14px;margin:0;color:#5f4f42}
 .fortune-calc{display:block;margin-top:10px;font-size:11px;color:var(--muted);font-family:ui-monospace,monospace;overflow-wrap:anywhere}
 .fortune-quest strong{display:block;margin-top:12px;padding:10px 12px;background:#f3ecf8;border-left:3px solid var(--chapter-deep,#8b7caa);font-size:14px;font-weight:500}
