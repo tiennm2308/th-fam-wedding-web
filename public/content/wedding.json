@@ -1,0 +1,191 @@
+{
+  "revision": "2026-11-29.together-go-grow",
+  "demo": true,
+  "bride": "Trần Thị Ngọc Hân",
+  "groom": "Nguyễn Minh Tiến",
+  "date": null,
+  "venue": "Địa điểm sẽ được cập nhật",
+  "address": "Chúng mình sẽ gửi địa chỉ cụ thể trong thiệp chính thức.",
+  "mapUrl": "",
+  "hero": "/media/home/together-walk.jpg",
+  "photos": [
+    {
+      "id": "sample-1",
+      "url": "/media/gallery/sample-01.jpg",
+      "caption": "Một ngày để nhớ",
+      "category": "Ngày chung đôi"
+    },
+    {
+      "id": "sample-2",
+      "url": "/media/gallery/sample-02.jpg",
+      "caption": "Bữa tiệc của yêu thương",
+      "category": "Chi tiết nhỏ"
+    },
+    {
+      "id": "sample-3",
+      "url": "/media/gallery/sample-03.jpg",
+      "caption": "Giữ một chút thương",
+      "category": "Khoảnh khắc"
+    },
+    {
+      "id": "sample-4",
+      "url": "/media/gallery/sample-04.jpg",
+      "caption": "Nắm tay nhau nhé",
+      "category": "Ngày chung đôi"
+    },
+    {
+      "id": "sample-5",
+      "url": "/media/gallery/sample-05.jpg",
+      "caption": "Chạm vào hạnh phúc",
+      "category": "Chi tiết nhỏ"
+    },
+    {
+      "id": "sample-6",
+      "url": "/media/gallery/sample-06.jpg",
+      "caption": "Một lời hẹn xanh",
+      "category": "Khoảnh khắc"
+    },
+    {
+      "id": "sample-7",
+      "url": "/media/gallery/sample-07.jpg",
+      "caption": "Cùng nhau rực rỡ",
+      "category": "Ngày chung đôi"
+    },
+    {
+      "id": "sample-8",
+      "url": "/media/gallery/sample-08.jpg",
+      "caption": "Ngày nắng dịu dàng",
+      "category": "Chi tiết nhỏ"
+    },
+    {
+      "id": "sample-9",
+      "url": "/media/gallery/sample-09.jpg",
+      "caption": "Một trời kỷ niệm",
+      "category": "Khoảnh khắc"
+    },
+    {
+      "id": "sample-10",
+      "url": "/media/gallery/sample-10.jpg",
+      "caption": "Mình có nhau",
+      "category": "Ngày chung đôi"
+    }
+  ],
+  "videos": [
+    {
+      "id": "romantic-prewedding",
+      "url": "/media/prewedding/romantic-sample-40s.mp4",
+      "poster": "/media/prewedding/romantic-poster.jpg",
+      "title": "Bình yên là có nhau",
+      "category": "ROMANTIC PREWEDDING",
+      "description": "Phim tham khảo 40 giây · cảnh quay chuyển động · ba phong cách trang phục. Tư liệu stock gồm các cặp đôi minh họa; nhạc không lời nguyên bản mang màu sắc Việt, chưa dùng ca khúc Việt thương mại.",
+      "chapters": [
+        {
+          "start": 0,
+          "label": "Những ngày có nhau",
+          "outfit": "Đồ thường ngày · tự nhiên, tinh nghịch",
+          "image": "/media/prewedding/romantic-chapter-01.jpg"
+        },
+        {
+          "start": 13,
+          "label": "Hẹn nhau dưới hoàng hôn",
+          "outfit": "Trang phục dạo biển · nhẹ nhàng, lãng mạn",
+          "image": "/media/prewedding/romantic-chapter-02.jpg"
+        },
+        {
+          "start": 26,
+          "label": "Lời hẹn một đời",
+          "outfit": "Váy cưới & suit · thanh lịch, rạng rỡ",
+          "image": "/media/prewedding/romantic-chapter-03.jpg"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-prewedding",
+      "url": "/media/prewedding/cinematic-sample-40s.mp4",
+      "poster": "/media/prewedding/cinematic-poster.jpg",
+      "title": "Khởi đầu của mãi mãi",
+      "category": "CINEMATIC PREWEDDING",
+      "description": "Phim mẫu 40 giây · 1080p · khung hình điện ảnh · nhạc piano nguyên bản. Dựng từ ảnh minh họa, chưa phải hình ảnh thật của Tiến & Hân."
+    }
+  ],
+  "story": [
+    {
+      "title": "Lần đầu gặp gỡ",
+      "shortTitle": "Gặp gỡ",
+      "text": "Có những cuộc gặp đi qua rất nhẹ, nhưng để lại trong lòng một điều thật lâu. Giữa bao nhiêu gương mặt và những nhịp sống riêng, Tiến và Hân tìm thấy ở nhau một cảm giác gần gũi khó gọi tên. Chưa cần biết câu chuyện sẽ đi đến đâu, chỉ thấy một ngày bình thường bỗng có thêm điều để nhớ.",
+      "paragraphs": [
+        "Điều đẹp nhất của một khởi đầu có lẽ là sự tự nhiên. Một nụ cười được đáp lại, một câu chuyện chưa muốn kết thúc, một chút tò mò về người đang ở trước mặt. Tình yêu chưa vội lên tiếng; nó chỉ khẽ đặt một dấu chấm nhỏ, để từ đó, trang đời của hai người bắt đầu có nhau."
+      ],
+      "quote": "Từ một lần gặp gỡ, thành một người để nhớ.",
+      "date": "Chương 01"
+    },
+    {
+      "title": "Từ người lạ thành người thương",
+      "shortTitle": "Gần nhau",
+      "text": "Rồi những điều nhỏ bắt đầu có chỗ trong một ngày: một lời hỏi han, một câu chuyện muốn kể, một người khiến mình mỉm cười khi nghĩ đến. Chẳng cần điều gì thật đặc biệt, chỉ cần biết rằng ở phía bên kia, có người cũng đang dành cho mình sự quan tâm dịu dàng như thế.",
+      "paragraphs": [
+        "Từ một người còn nhiều điều chưa biết, đối phương dần trở thành người mình muốn chia sẻ trước tiên. Những khoảng lặng cũng bớt ngại ngùng, những câu chuyện cũng dài hơn một chút. Chúng mình cứ thế bước gần nhau, không bằng những lời thật lớn, mà bằng cảm giác được lắng nghe và được là chính mình."
+      ],
+      "quote": "Có một người, càng hiểu lại càng muốn gần.",
+      "date": "Chương 02"
+    },
+    {
+      "title": "Bình yên trong những điều nhỏ",
+      "shortTitle": "Bình yên",
+      "text": "Tình yêu không chỉ ở những khoảnh khắc khiến tim đập nhanh. Nó còn ở một ngày chẳng có gì để kể, nhưng vẫn muốn ngồi cạnh nhau; ở những điều rất nhỏ được nhớ giúp; ở sự có mặt đúng lúc, không cần nhiều lời. Bình yên hóa ra có thể giản dị đến vậy: mình ở đây, cùng một người.",
+      "paragraphs": [
+        "Chúng mình muốn giữ cả những ngày không hoàn hảo trong cuốn album này. Bởi một đời thương nhau đâu chỉ gồm những bức hình đẹp, mà còn có sự chăm sóc, nhường nhịn và những tiếng cười rất thật. Khi có nhau, những điều quen thuộc cũng trở nên đáng quý, như một góc nhỏ luôn chờ mình trở về."
+      ],
+      "quote": "Điều bình thường nhất, khi có nhau, cũng thành đáng nhớ.",
+      "date": "Chương 03"
+    },
+    {
+      "title": "Cùng nhau qua những mùa",
+      "shortTitle": "Đồng hành",
+      "text": "Không phải ngày nào cũng rực rỡ như một tấm ảnh đầy nắng. Sẽ có lúc mỗi người mang theo những mệt mỏi riêng, có điều chưa nói thành lời, có những khác biệt cần thời gian để hiểu. Nhưng yêu thương cho chúng mình một lý do để chậm lại, nghe nhau thêm một chút và đừng vội buông tay.",
+      "paragraphs": [
+        "Đi cùng nhau không có nghĩa là lúc nào cũng bước thật đều. Có khi một người cần được chờ, người kia cần được động viên. Chúng mình mong sẽ luôn dành cho nhau khoảng rộng để trưởng thành, và một vòng tay đủ ấm để trở về. Qua mỗi mùa, điều muốn giữ vẫn là sự dịu dàng dành cho nhau."
+      ],
+      "quote": "Thương nhau là cùng lớn lên, vẫn chọn đứng cạnh nhau.",
+      "date": "Chương 04"
+    },
+    {
+      "title": "Và mình chọn một đời",
+      "shortTitle": "Lời hẹn",
+      "text": "Giữa rất nhiều điều có thể đổi thay, chúng mình muốn có một điều được chọn bằng cả sự chân thành: tiếp tục có nhau. Không phải vì đã biết hết về ngày mai, mà vì muốn cùng người này đón lấy nó. Một tương lai còn để ngỏ cũng trở nên ấm áp khi trong câu chuyện ấy luôn có chữ “mình”.",
+      "paragraphs": [
+        "Lời hẹn một đời không chỉ dành cho một ngày thật đẹp. Đó còn là lời nhắc để sau này, giữa bao bộn bề, chúng mình vẫn nhớ hỏi han, vẫn biết cảm ơn và vẫn dành thời gian cho nhau. Tiến và Hân muốn bắt đầu bằng một lời đồng ý, rồi tiếp tục bằng những lựa chọn nhỏ, mỗi ngày."
+      ],
+      "quote": "Một lời đồng ý, và thật nhiều ngày chọn nhau.",
+      "date": "Chương 05"
+    },
+    {
+      "title": "Chương mới mang tên chúng mình",
+      "shortTitle": "Chương mới",
+      "text": "Từ hai câu chuyện riêng, chúng mình đang mở ra một trang chung. Trang ấy có chỗ cho những ước mơ chưa thành hình, những điều muốn cùng nhau thử, và cả những ngày chỉ cần được sống chậm bên nhau. Một mái nhà trong tưởng tượng bắt đầu từ đó: không cần hoàn hảo, chỉ cần đủ yêu thương để cả hai thấy mình thuộc về.",
+      "paragraphs": [
+        "Và nếu bạn đang đọc đến những dòng này, cảm ơn vì đã ở đây cùng chúng mình. Câu chuyện của Tiến và Hân sẽ còn được viết tiếp bằng những kỷ niệm thật, những khung hình mới và những lời thương từ người thân yêu. Mong rằng mỗi lần mở lại trang này, chúng mình đều nhớ: ngày đẹp nhất vẫn đang ở phía trước."
+      ],
+      "quote": "Câu chuyện còn dài. Mình cùng viết tiếp nhé.",
+      "date": "Chương 06"
+    }
+  ],
+  "storyImage": "/media/story/story-cover.jpg",
+  "heroImages": [
+    {
+      "url": "/media/home/together-walk.jpg",
+      "alt": "Ảnh minh họa: hai người nắm tay cùng bước giữa núi đồi",
+      "position": "50% 65%"
+    },
+    {
+      "url": "/media/home/together-close.jpg",
+      "alt": "Ảnh minh họa: đôi uyên ương ôm nhau dưới khăn voan",
+      "position": "50% 35%"
+    },
+    {
+      "url": "/media/home/together-portrait.jpg",
+      "alt": "Ảnh minh họa: đôi uyên ương giữa khu vườn ngập nắng",
+      "position": "50% 35%"
+    }
+  ]
+}

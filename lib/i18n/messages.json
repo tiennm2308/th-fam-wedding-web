@@ -1,0 +1,1454 @@
+{
+  "Mở video gốc": {
+    "en": "Open original video",
+    "ja": "元の動画を開く"
+  },
+  "Trang chủ": {
+    "en": "Home",
+    "ja": "ホーム"
+  },
+  "Chuyện chúng mình": {
+    "en": "Our story",
+    "ja": "ふたりの物語"
+  },
+  "Album ảnh": {
+    "en": "Photo album",
+    "ja": "フォトアルバム"
+  },
+  "Thước phim": {
+    "en": "Films",
+    "ja": "ムービー"
+  },
+  "Thiệp mời": {
+    "en": "Invitation",
+    "ja": "招待状"
+  },
+  "Lời chúc": {
+    "en": "Wishes",
+    "ja": "お祝いメッセージ"
+  },
+  "Quà tặng": {
+    "en": "Gifts",
+    "ja": "ギフト"
+  },
+  "Xác nhận tham dự ↗": {
+    "en": "RSVP ↗",
+    "ja": "出欠のご回答 ↗"
+  },
+  "Mở menu": {
+    "en": "Open menu",
+    "ja": "メニューを開く"
+  },
+  "Lời Hẹn - Trang chủ": {
+    "en": "Lời Hẹn - Home",
+    "ja": "Lời Hẹn - ホーム"
+  },
+  "Chưa thể tải trang. Vui lòng kiểm tra kết nối rồi tải lại.": {
+    "en": "Unable to load. Please check your connection and reload.",
+    "ja": "読み込めませんでした。接続を確認して再読み込みしてください。"
+  },
+  "Đang mở một trang yêu thương…": {
+    "en": "Opening a page of love…",
+    "ja": "ふたりの物語を開いています…"
+  },
+  "Ngày lành đang được chọn": {
+    "en": "Our date will be announced soon",
+    "ja": "挙式日は後日お知らせします"
+  },
+  "Địa điểm sẽ được cập nhật": {
+    "en": "Venue to be announced",
+    "ja": "会場は後日お知らせします"
+  },
+  "Chúng mình sẽ gửi địa chỉ cụ thể trong thiệp chính thức.": {
+    "en": "The full address will be shared with our formal invitation.",
+    "ja": "詳しい住所は正式な招待状でご案内します。"
+  },
+  "HẸN BẠN NGÀY CHUNG ĐÔI": {
+    "en": "JOIN OUR CELEBRATION",
+    "ja": "大切な一日をご一緒に"
+  },
+  "Bạn sẽ đến chứ?": {
+    "en": "Will you join us?",
+    "ja": "ご出席いただけますか？"
+  },
+  "Sự hiện diện của bạn là món quà quý nhất dành cho chúng mình.": {
+    "en": "Your presence is the most precious gift to us.",
+    "ja": "皆さまと過ごせることが、私たちにとって何よりの贈り物です。"
+  },
+  "Họ và tên": {
+    "en": "Full name",
+    "ja": "お名前"
+  },
+  "Tên của bạn": {
+    "en": "Your name",
+    "ja": "お名前"
+  },
+  "Email hoặc số điện thoại": {
+    "en": "Email or phone number",
+    "ja": "メールアドレスまたは電話番号"
+  },
+  "Để chúng mình tiện liên hệ": {
+    "en": "So we can reach you",
+    "ja": "ご連絡先をご入力ください"
+  },
+  "Bạn có thể tham dự?": {
+    "en": "Can you attend?",
+    "ja": "ご出欠"
+  },
+  "Mình sẽ đến chung vui": {
+    "en": "Joyfully attending",
+    "ja": "出席します"
+  },
+  "Tiếc quá, mình không thể đến": {
+    "en": "Sadly, unable to attend",
+    "ja": "残念ながら欠席します"
+  },
+  "Số người": {
+    "en": "Number of guests",
+    "ja": "ご出席人数"
+  },
+  "Nhắn thêm cho chúng mình": {
+    "en": "A note for us",
+    "ja": "私たちへのメッセージ"
+  },
+  "Món chay, dị ứng thực phẩm, hoặc điều bạn muốn nhắn…": {
+    "en": "Dietary needs, allergies, or anything you would like us to know…",
+    "ja": "食事のご希望、アレルギー、その他のご連絡など…"
+  },
+  "Thông tin liên hệ chỉ dùng để sắp xếp tiệc cưới, không hiển thị công khai.": {
+    "en": "Your contact details are used only for wedding arrangements and are not public.",
+    "ja": "ご連絡先は結婚式の準備にのみ使用し、公開しません。"
+  },
+  "Đang gửi…": {
+    "en": "Sending…",
+    "ja": "送信中…"
+  },
+  "Gửi phản hồi": {
+    "en": "Send RSVP",
+    "ja": "回答を送信"
+  },
+  "MỘT NGÀY. MỘT ĐỜI. MỘT NGƯỜI.": {
+    "en": "ONE DAY. ONE LIFETIME. ONE LOVE.",
+    "ja": "特別な一日。一生の約束。かけがえのない人。"
+  },
+  "“Giữa muôn vàn điều đổi thay,": {
+    "en": "“Through all of life's changes,",
+    "ja": "「移りゆく日々の中で、"
+  },
+  "mình chọn có nhau, mỗi ngày.”": {
+    "en": "we choose each other, every day.”",
+    "ja": "毎日、あなたといることを選びたい。」"
+  },
+  "Mở thiệp của chúng mình": {
+    "en": "Open our invitation",
+    "ja": "招待状を開く"
+  },
+  "Đọc câu chuyện tình yêu": {
+    "en": "Read our love story",
+    "ja": "ふたりの物語を読む"
+  },
+  "Không gian tiệc cưới — ảnh mẫu": {
+    "en": "Wedding setting — sample photo",
+    "ja": "結婚式のイメージ写真"
+  },
+  "Khoảnh khắc cưới — ảnh mẫu": {
+    "en": "Wedding moment — sample photo",
+    "ja": "ウェディングのイメージ写真"
+  },
+  "Chọn ảnh bìa": {
+    "en": "Choose cover photo",
+    "ja": "カバー写真を選択"
+  },
+  "Ảnh bìa ": {
+    "en": "Cover photo ",
+    "ja": "カバー写真 "
+  },
+  "MỘT LỜI HẸN": {
+    "en": "ONE PROMISE",
+    "ja": "ひとつの約束"
+  },
+  "MỘT HÀNH TRÌNH": {
+    "en": "ONE JOURNEY",
+    "ja": "ふたりの歩み"
+  },
+  "MỘT ĐỜI THƯƠNG NHAU": {
+    "en": "A LIFETIME OF LOVE",
+    "ja": "一生の愛"
+  },
+  "THƯ GỬI NGƯỜI THƯƠNG MẾN": {
+    "en": "TO OUR DEAREST ONES",
+    "ja": "大切な皆さまへ"
+  },
+  "Ngày vui sẽ trọn vẹn hơn": {
+    "en": "Our day will be brighter",
+    "ja": "この幸せな日を、"
+  },
+  "khi có bạn ở đây.": {
+    "en": "with you here.",
+    "ja": "皆さまと一緒に。"
+  },
+  "Chúng mình dành góc nhỏ này để lưu giữ những điều đẹp đẽ, kể một câu chuyện yêu thương và mời bạn cùng viết tiếp chương hạnh phúc.": {
+    "en": "A little space for treasured memories, our love story, and an invitation to share our next happy chapter.",
+    "ja": "大切な思い出とふたりの物語を、この小さな場所に。幸せな次の章を、皆さまと一緒につづっていけますように。"
+  },
+  "Thương, trong từng khung hình.": {
+    "en": "Love in every frame.",
+    "ja": "一枚一枚に、愛をこめて。"
+  },
+  "Mở cuốn album ⟶": {
+    "en": "Open the album ⟶",
+    "ja": "アルバムを開く ⟶"
+  },
+  "Những khung hình minh họa cho cuốn album sắp tới.": {
+    "en": "Sample images for the album to come.",
+    "ja": "これから完成するアルバムのイメージ写真です。"
+  },
+  "Một chuyện tình": {
+    "en": "A love story",
+    "ja": "ふたりの物語"
+  },
+  "Từ cuộc gặp đầu tiên đến lời hẹn một đời.": {
+    "en": "From our first meeting to a lifelong promise.",
+    "ja": "初めての出会いから、一生の約束まで。"
+  },
+  "Những khung hình": {
+    "en": "Our moments",
+    "ja": "思い出の写真"
+  },
+  "Gói ghém những khoảnh khắc thật dịu dàng.": {
+    "en": "Keeping our tender moments close.",
+    "ja": "やさしい瞬間を、大切に残して。"
+  },
+  "Một lời thương": {
+    "en": "A loving wish",
+    "ja": "お祝いの言葉"
+  },
+  "Để lại đôi dòng cho ngày chung đôi.": {
+    "en": "Leave a few words for our wedding day.",
+    "ja": "ふたりの門出に、ひと言をお寄せください。"
+  },
+  "CHƯƠNG": {
+    "en": "CHAPTER",
+    "ja": "第"
+  },
+  "Khám phá ⟶": {
+    "en": "Explore ⟶",
+    "ja": "もっと見る ⟶"
+  },
+  "Một ngày thật đẹp đang đến.": {
+    "en": "A beautiful day is on its way.",
+    "ja": "素敵な一日が、もうすぐ。"
+  },
+  "Ngày hạnh phúc đã đến.": {
+    "en": "Our happy day has arrived.",
+    "ja": "幸せな日を迎えました。"
+  },
+  "Mình sẽ đến chung vui ↗": {
+    "en": "I'll be there ↗",
+    "ja": "出席します ↗"
+  },
+  "NHỮNG TRANG THƯƠNG NHỚ": {
+    "en": "PAGES TO TREASURE",
+    "ja": "大切な思い出のページ"
+  },
+  "Có những cuộc gặp, là khởi đầu của cả một đời.": {
+    "en": "Some meetings are the beginning of a lifetime.",
+    "ja": "ある出会いが、一生の始まりになる。"
+  },
+  "Không gian cưới minh họa": {
+    "en": "Wedding inspiration image",
+    "ja": "結婚式のイメージ写真"
+  },
+  "Nội dung câu chuyện mẫu — chờ những kỷ niệm thật của Tiến & Hân.": {
+    "en": "Sample story — waiting for Tiến & Hân's own memories.",
+    "ja": "サンプルの物語です。Tiến & Hânの実際の思い出を後日掲載します。"
+  },
+  "Những khung hình thương": {
+    "en": "Moments of love",
+    "ja": "愛おしい瞬間"
+  },
+  "Một chút nắng, một chút tình, một đời để nhớ.": {
+    "en": "A little sunshine, a little love, a lifetime to remember.",
+    "ja": "少しの陽だまり、たくさんの愛。一生の思い出に。"
+  },
+  "Tất cả": {
+    "en": "All",
+    "ja": "すべて"
+  },
+  "Phóng to ": {
+    "en": "Enlarge ",
+    "ja": "拡大："
+  },
+  "Ảnh minh họa cho phong cách — sẽ được thay bằng album của hai bạn.": {
+    "en": "Style inspiration photos — to be replaced with our own album.",
+    "ja": "雰囲気をお伝えするイメージ写真です。後日ふたりの写真に差し替えます。"
+  },
+  "Những khoảnh khắc của chúng mình.": {
+    "en": "Our moments together.",
+    "ja": "ふたりの大切な瞬間。"
+  },
+  "Những thước phim": {
+    "en": "Our films",
+    "ja": "ふたりのムービー"
+  },
+  "Để một khoảnh khắc có thể sống lại, nhiều lần.": {
+    "en": "Relive a moment, again and again.",
+    "ja": "何度でも、あの日の瞬間に。"
+  },
+  "Trình duyệt chưa hỗ trợ video.": {
+    "en": "Your browser does not support video.",
+    "ja": "お使いのブラウザーは動画に対応していません。"
+  },
+  "Thước phim của chúng mình.": {
+    "en": "Our wedding film.",
+    "ja": "ふたりのウェディングムービー。"
+  },
+  "Một bộ phim mang tên chúng mình.": {
+    "en": "A film of our own.",
+    "ja": "ふたりが主役の映画。"
+  },
+  "Những thước phim đầu tiên sẽ xuất hiện tại đây": {
+    "en": "Our first films will appear here",
+    "ja": "最初のムービーは、"
+  },
+  "ngay khi Tiến & Hân sẵn sàng chia sẻ.": {
+    "en": "as soon as Tiến & Hân are ready to share.",
+    "ja": "Tiến & Hânの準備が整い次第、こちらで公開します。"
+  },
+  "Trong lúc chờ, ghé xem album ⟶": {
+    "en": "Meanwhile, explore our album ⟶",
+    "ja": "それまで、アルバムをどうぞ ⟶"
+  },
+  "MỘT LỜI MỜI CHÂN THÀNH": {
+    "en": "A HEARTFELT INVITATION",
+    "ja": "心をこめたご招待"
+  },
+  "Gửi bạn, tấm thiệp nhỏ": {
+    "en": "A little invitation, for you",
+    "ja": "あなたへ、小さな招待状"
+  },
+  "Trân trọng mời bạn đến chung vui cùng chúng mình.": {
+    "en": "We warmly invite you to celebrate with us.",
+    "ja": "私たちの門出を、皆さまとご一緒にお祝いできれば幸いです。"
+  },
+  "Tên người nhận trên thiệp": {
+    "en": "Guest name on invitation",
+    "ja": "招待状の宛名"
+  },
+  "Ví dụ: Anh Nam & Chị Lan": {
+    "en": "e.g. Alex & Jamie",
+    "ja": "例：山田 太郎・花子"
+  },
+  "Thiệp sẽ ghi:": {
+    "en": "Your invitation will read:",
+    "ja": "招待状の宛名："
+  },
+  ". Tên này được giữ khi in hoặc lưu PDF.": {
+    "en": ". This name will appear in print or PDF.",
+    "ja": "。このお名前が印刷・PDFにも反映されます。"
+  },
+  "KÍNH GỬI": {
+    "en": "DEAR",
+    "ja": "大切なあなたへ"
+  },
+  "Chạm để mở lời mời": {
+    "en": "Tap to open your invitation",
+    "ja": "タップして招待状を開く"
+  },
+  "TRÂN TRỌNG KÍNH MỜI": {
+    "en": "YOU ARE CORDIALLY INVITED",
+    "ja": "謹んでご招待申し上げます"
+  },
+  "Đến dự lễ thành hôn của": {
+    "en": "To celebrate the wedding of",
+    "ja": "結婚式のご案内"
+  },
+  "＋ Lưu vào lịch": {
+    "en": "＋ Add to calendar",
+    "ja": "＋ カレンダーに追加"
+  },
+  "Xem bản đồ ↗": {
+    "en": "View map ↗",
+    "ja": "地図を見る ↗"
+  },
+  "Bạn nhập tên người nhận phía trên trước khi in nhé.": {
+    "en": "Please enter the guest name above before printing.",
+    "ja": "印刷する前に、上の欄に宛名をご入力ください。"
+  },
+  "In / Lưu thiệp PDF": {
+    "en": "Print / Save PDF",
+    "ja": "印刷 / PDFで保存"
+  },
+  "Đã sao chép liên kết thiệp.": {
+    "en": "Invitation link copied.",
+    "ja": "招待状のリンクをコピーしました。"
+  },
+  "Không thể sao chép tự động. Bạn có thể thêm ?guest=Tên trước #invitation vào liên kết.": {
+    "en": "Unable to copy automatically. Add ?guest=Name before #invitation in the URL.",
+    "ja": "自動コピーできませんでした。URLの#invitationの前に?guest=お名前を追加できます。"
+  },
+  "Sao chép liên kết thiệp riêng ↗": {
+    "en": "Copy personal invitation link ↗",
+    "ja": "宛名入り招待状のリンクをコピー ↗"
+  },
+  "Hẹn gặp bạn ở đó": {
+    "en": "See you there",
+    "ja": "お会いできるのを楽しみに"
+  },
+  "Một chiếc ghế, một lời chào, một niềm vui có bạn.": {
+    "en": "A seat, a warm welcome, and the joy of having you.",
+    "ja": "あなたのお席と、心からの歓迎をご用意して。"
+  },
+  "NGÀY CHUNG ĐÔI": {
+    "en": "OUR WEDDING DAY",
+    "ja": "ふたりの門出"
+  },
+  "Lưu vào lịch ⟶": {
+    "en": "Add to calendar ⟶",
+    "ja": "カレンダーに追加 ⟶"
+  },
+  "Đôi dòng yêu thương": {
+    "en": "Words of love",
+    "ja": "心をこめたメッセージ"
+  },
+  "Một lời chúc nhỏ, một kỷ niệm giữ mãi.": {
+    "en": "A little wish, a memory to keep forever.",
+    "ja": "ひと言のお祝いが、ずっと大切な思い出に。"
+  },
+  "GỬI TIẾN & HÂN": {
+    "en": "TO TIẾN & HÂN",
+    "ja": "TIẾN & HÂNへ"
+  },
+  "Viết lời chúc của bạn": {
+    "en": "Write your wishes",
+    "ja": "お祝いメッセージを書く"
+  },
+  "Người gửi yêu thương": {
+    "en": "Your name here",
+    "ja": "お名前をご入力ください"
+  },
+  "Chúc hai bạn…": {
+    "en": "Wishing you both…",
+    "ja": "ご結婚おめでとうございます…"
+  },
+  "Lời chúc và tên của bạn sẽ xuất hiện trong sổ lưu bút.": {
+    "en": "Your name and message will appear in the guestbook.",
+    "ja": "お名前とメッセージはゲストブックに公開されます。"
+  },
+  "Gửi một lời thương": {
+    "en": "Send your wishes",
+    "ja": "メッセージを送信"
+  },
+  "Trang đầu còn để ngỏ.": {
+    "en": "The first page awaits.",
+    "ja": "最初のページは、まだ空白。"
+  },
+  "Hãy là người đầu tiên gửi một lời chúc đến Tiến & Hân.": {
+    "en": "Be the first to send your wishes to Tiến & Hân.",
+    "ja": "Tiến & Hânに、最初のお祝いメッセージを届けませんか。"
+  },
+  "Quà tặng may mắn": {
+    "en": "Lucky gifts",
+    "ja": "ラッキーギフト"
+  },
+  "Một món quà nhỏ để mang niềm vui về nhà.": {
+    "en": "A little gift to take the joy home.",
+    "ja": "楽しい思い出と、小さな贈り物をお持ち帰りください。"
+  },
+  "Trang này chưa có.": {
+    "en": "This page does not exist.",
+    "ja": "このページは見つかりません。"
+  },
+  "Về trang chủ": {
+    "en": "Back to home",
+    "ja": "ホームに戻る"
+  },
+  "Minh Tiến & Ngọc Hân · Một đời thương nhau.": {
+    "en": "Minh Tiến & Ngọc Hân · A lifetime of love.",
+    "ja": "Minh Tiến & Ngọc Hân · 一生の愛を。"
+  },
+  "Tạm dừng hiệu ứng chuyển động": {
+    "en": "Pause animations",
+    "ja": "アニメーションを停止"
+  },
+  "Bật hiệu ứng chuyển động": {
+    "en": "Enable animations",
+    "ja": "アニメーションを再生"
+  },
+  "Dừng hiệu ứng": {
+    "en": "Pause motion",
+    "ja": "動きを停止"
+  },
+  "Bật hiệu ứng": {
+    "en": "Enable motion",
+    "ja": "動きを再生"
+  },
+  "Kết nối đang gián đoạn. Nội dung mới sẽ tải lại khi có mạng.": {
+    "en": "Connection interrupted. Updates will load when you are back online.",
+    "ja": "接続が途切れました。オンラインに戻ると最新の内容を読み込みます。"
+  },
+  "Đóng ảnh": {
+    "en": "Close photo",
+    "ja": "写真を閉じる"
+  },
+  "Âm nhạc đám cưới": {
+    "en": "Wedding music",
+    "ja": "ウェディングミュージック"
+  },
+  "Đang tải nhạc…": {
+    "en": "Loading music…",
+    "ja": "音楽を読み込み中…"
+  },
+  "Tắt nhạc nền": {
+    "en": "Pause music",
+    "ja": "音楽を停止"
+  },
+  "Bật nhạc đám cưới": {
+    "en": "Play wedding music",
+    "ja": "音楽を再生"
+  },
+  "Tùy chỉnh âm thanh": {
+    "en": "Audio settings",
+    "ja": "音声設定"
+  },
+  "Âm lượng": {
+    "en": "Volume",
+    "ja": "音量"
+  },
+  "Tắt âm hiệu menu": {
+    "en": "Turn menu sounds off",
+    "ja": "メニュー効果音をオフ"
+  },
+  "Bật âm hiệu menu": {
+    "en": "Turn menu sounds on",
+    "ja": "メニュー効果音をオン"
+  },
+  "Nhạc không lời, giai điệu riêng cho website. Tự tạm dừng khi xem video.": {
+    "en": "Original instrumental music. Pauses automatically during videos.",
+    "ja": "サイト専用のインストゥルメンタル曲です。動画再生中は自動で停止します。"
+  },
+  "Âm hiệu chưa phát được. Bạn bật lại âm hiệu nhé.": {
+    "en": "Sound unavailable. Please enable it again.",
+    "ja": "効果音を再度オンにしてください。"
+  },
+  "Nhấn bật nhạc để tiếp tục nghe.": {
+    "en": "Press play to resume the music.",
+    "ja": "再生ボタンを押して音楽を再開してください。"
+  },
+  "Chưa thể phát nhạc. Bạn thử bấm lại sau nhé.": {
+    "en": "Unable to play music. Please try again.",
+    "ja": "音楽を再生できませんでした。もう一度お試しください。"
+  },
+  "Chưa tải được nhạc nền.": {
+    "en": "Unable to load background music.",
+    "ja": "音楽を読み込めませんでした。"
+  },
+  "Chưa phát được âm hiệu.": {
+    "en": "Unable to play the sound.",
+    "ja": "効果音を再生できませんでした。"
+  },
+  "Chưa tải được kết quả. Vui lòng thử lại.": {
+    "en": "Unable to load results. Please try again.",
+    "ja": "結果を読み込めませんでした。もう一度お試しください。"
+  },
+  "Ai sẽ là người may mắn?": {
+    "en": "Who will be the lucky one?",
+    "ja": "幸運を手にするのは誰でしょう？"
+  },
+  "Một chút may mắn, một món quà.": {
+    "en": "A little luck, a little gift.",
+    "ja": "小さな幸運、小さな贈り物。"
+  },
+  "Cùng chờ những món quà bất ngờ từ Tiến & Hân trong ngày chung vui.": {
+    "en": "Look forward to surprise gifts from Tiến & Hân on our special day.",
+    "ja": "当日はTiến & Hânからのサプライズギフトをお楽しみに。"
+  },
+  "NHỮNG VỊ KHÁCH MAY MẮN": {
+    "en": "OUR LUCKY GUESTS",
+    "ja": "幸運なゲストの皆さま"
+  },
+  "Chưa có lượt quay. Kết quả sẽ xuất hiện ở đây khi ban tổ chức bốc thăm.": {
+    "en": "No draws yet. Results will appear here when the hosts draw the winners.",
+    "ja": "抽選はまだ始まっていません。主催者が抽選を行うと、こちらに結果が表示されます。"
+  },
+  "Chưa tải được sổ lời chúc. Vui lòng thử lại sau.": {
+    "en": "Unable to load the guestbook. Please try again later.",
+    "ja": "ゲストブックを読み込めませんでした。しばらくしてからお試しください。"
+  },
+  "Chưa gửi được. Bạn thử lại nhé.": {
+    "en": "Unable to send. Please try again.",
+    "ja": "送信できませんでした。もう一度お試しください。"
+  },
+  "Lời chúc của bạn đã được gửi. Cảm ơn bạn thật nhiều!": {
+    "en": "Your wishes have been sent. Thank you so much!",
+    "ja": "メッセージを送信しました。ありがとうございます！"
+  },
+  "Chúng mình đã nhận được phản hồi của bạn. Cảm ơn bạn!": {
+    "en": "We have received your RSVP. Thank you!",
+    "ja": "ご回答を受け付けました。ありがとうございます！"
+  },
+  "Kết nối gián đoạn. Bạn thử lại nhé.": {
+    "en": "Connection interrupted. Please try again.",
+    "ja": "接続が途切れました。もう一度お試しください。"
+  },
+  "Vui lòng kiểm tra tên, liên hệ và số người (1–10).": {
+    "en": "Please check your name, contact details and guest count (1–10).",
+    "ja": "お名前、ご連絡先、人数（1〜10名）をご確認ください。"
+  },
+  "Chưa lưu được phản hồi. Bạn thử lại nhé.": {
+    "en": "Unable to save your RSVP. Please try again.",
+    "ja": "ご回答を保存できませんでした。もう一度お試しください。"
+  },
+  "Vui lòng nhập tên và lời chúc từ 5 đến 1.000 ký tự.": {
+    "en": "Please enter your name and a message of 5–1,000 characters.",
+    "ja": "お名前と5〜1,000文字のメッセージをご入力ください。"
+  },
+  "Chưa gửi được lời chúc. Bạn thử lại nhé.": {
+    "en": "Unable to send your wishes. Please try again.",
+    "ja": "メッセージを送信できませんでした。もう一度お試しください。"
+  },
+  "Một ngày để nhớ": {
+    "en": "A day to remember",
+    "ja": "忘れられない一日"
+  },
+  "Ngày chung đôi": {
+    "en": "Wedding day",
+    "ja": "結婚式"
+  },
+  "Bữa tiệc của yêu thương": {
+    "en": "A celebration of love",
+    "ja": "愛にあふれる祝宴"
+  },
+  "Chi tiết nhỏ": {
+    "en": "Little details",
+    "ja": "小さなこだわり"
+  },
+  "Giữ một chút thương": {
+    "en": "Holding on to love",
+    "ja": "愛をそっと残して"
+  },
+  "Khoảnh khắc": {
+    "en": "Moments",
+    "ja": "瞬間"
+  },
+  "Nắm tay nhau nhé": {
+    "en": "Hold my hand",
+    "ja": "手をつないで"
+  },
+  "Chạm vào hạnh phúc": {
+    "en": "A touch of happiness",
+    "ja": "幸せにふれて"
+  },
+  "Một lời hẹn xanh": {
+    "en": "A promise in green",
+    "ja": "緑に包まれた約束"
+  },
+  "Cùng nhau rực rỡ": {
+    "en": "Shining together",
+    "ja": "ふたりで輝いて"
+  },
+  "Ngày nắng dịu dàng": {
+    "en": "A soft sunny day",
+    "ja": "やさしい陽だまり"
+  },
+  "Một trời kỷ niệm": {
+    "en": "A world of memories",
+    "ja": "たくさんの思い出"
+  },
+  "Mình có nhau": {
+    "en": "We have each other",
+    "ja": "ふたりがいるから"
+  },
+  "Trước ngày mình chung đôi": {
+    "en": "Before our forever begins",
+    "ja": "永遠が始まる、その前に"
+  },
+  "Prewedding mẫu 40 giây, dựng từ ảnh stock với chuyển cảnh và zoom nhẹ; không phải video thật của hai bạn, không âm thanh.": {
+    "en": "40-second prewedding sample made from stock photos with gentle transitions and zooms; not footage of the couple. Silent.",
+    "ja": "ストック写真をつないだ40秒のプレウェディング見本です。ふたりの実際の映像ではありません。音声はありません。"
+  },
+  "Một đời, một người — phim mẫu": {
+    "en": "One life, one love — sample film",
+    "ja": "一生、ひとりの人と — サンプルムービー"
+  },
+  "Phim mẫu 40 giây · montage ảnh minh họa · không âm thanh.": {
+    "en": "40-second sample film · stock photo montage · silent.",
+    "ja": "40秒のサンプルムービー・イメージ写真のスライドショー・音声なし。"
+  },
+  "Lần đầu gặp gỡ": {
+    "en": "When we first met",
+    "ja": "初めての出会い"
+  },
+  "Chương 01": {
+    "en": "Chapter 01",
+    "ja": "第1章"
+  },
+  "Chương 02": {
+    "en": "Chapter 02",
+    "ja": "第2章"
+  },
+  "Chương 03": {
+    "en": "Chapter 03",
+    "ja": "第3章"
+  },
+  "Mỗi tình yêu đều bắt đầu từ một cuộc gặp. Hãy viết lại khoảnh khắc đầu tiên của hai bạn ở đây.": {
+    "en": "Every love begins with a meeting. Our first memories will be shared here.",
+    "ja": "恋は出会いから始まります。ふたりの最初の思い出を、ここにつづっていきます。"
+  },
+  "Những ngày bên nhau": {
+    "en": "Days spent together",
+    "ja": "一緒に過ごす日々"
+  },
+  "Những chuyến đi, những bữa cơm và cả những điều bình thường đã trở thành kỷ niệm.": {
+    "en": "Journeys, shared meals, and ordinary days have become treasured memories.",
+    "ja": "旅も、一緒の食事も、何気ない日々も、大切な思い出になりました。"
+  },
+  "Và mình chọn một đời": {
+    "en": "And we choose a lifetime",
+    "ja": "そして、一生をともに"
+  },
+  "Thêm câu chuyện về lời cầu hôn và quyết định cùng nhau bước sang một chương mới.": {
+    "en": "Our proposal story and the decision to begin a new chapter together will be shared here.",
+    "ja": "プロポーズ、そして新しい章へ進む決意。その物語を後日ご紹介します。"
+  },
+  "Lễ cưới Minh Tiến & Ngọc Hân": {
+    "en": "Minh Tiến & Ngọc Hân's wedding",
+    "ja": "Minh Tiến & Ngọc Hânの結婚式"
+  },
+  "Khép lời chúc": {
+    "en": "Close this letter",
+    "ja": "手紙を閉じる"
+  },
+  "Đang mở thư…": {
+    "en": "Opening your letter…",
+    "ja": "手紙を開いています…"
+  },
+  "Chạm để đọc lời chúc": {
+    "en": "Tap to read this wish",
+    "ja": "タップしてメッセージを読む"
+  },
+  "Xem lại hiệu ứng mở thiệp": {
+    "en": "Replay the invitation opening",
+    "ja": "招待状をもう一度開く"
+  },
+  "TRẢI NGHIỆM MẪU": {
+    "en": "DEMO EXPERIENCE",
+    "ja": "体験デモ"
+  },
+  "Một hộp quà, một bất ngờ.": {
+    "en": "A little box, a lovely surprise.",
+    "ja": "小さな箱に、素敵なサプライズ。"
+  },
+  "Chạm vào hộp để khám phá một món quà nhỏ từ Tiến & Hân.": {
+    "en": "Tap the box to discover a little gift from Tiến & Hân.",
+    "ja": "箱をタップして、Tiến & Hânからの小さなギフトを見つけてね。"
+  },
+  "Mở hộp quà bất ngờ": {
+    "en": "Open your surprise gift",
+    "ja": "サプライズギフトを開く"
+  },
+  "MÓN QUÀ MẪU CỦA BẠN": {
+    "en": "YOUR SAMPLE GIFT",
+    "ja": "あなたのサンプルギフト"
+  },
+  "Chưa tải được danh sách quà. Vui lòng tải lại trang.": {
+    "en": "Unable to load gifts. Please reload the page.",
+    "ja": "ギフトを読み込めませんでした。ページを再読み込みしてください。"
+  },
+  "Một chút may mắn đang đến…": {
+    "en": "A little luck is on its way…",
+    "ja": "小さな幸運がやってきます…"
+  },
+  "Đang chuẩn bị hộp quà…": {
+    "en": "Preparing your gift box…",
+    "ja": "ギフトボックスを準備中…"
+  },
+  "Nhấn vào hộp quà để mở": {
+    "en": "Tap the gift box to open",
+    "ja": "箱をタップして開けてね"
+  },
+  "Thử một hộp khác": {
+    "en": "Try another box",
+    "ja": "別の箱も試してみる"
+  },
+  "Quà minh họa để trải nghiệm. Chưa phải kết quả nhận quà thật; danh sách chính thức sẽ được cập nhật sau.": {
+    "en": "Demo gifts only, not actual prize awards. The official gift list will be added later.",
+    "ja": "体験用のサンプルです。実際の当選・引き換えではありません。正式なギフト一覧は後日更新します。"
+  },
+  "Bật nhạc nền": {
+    "en": "Play music",
+    "ja": "BGMを再生"
+  },
+  "Nhạc nền · Tiến & Hân": {
+    "en": "Background music · Tiến & Hân",
+    "ja": "BGM · Tiến & Hân"
+  },
+  "Tắt hoạt ảnh trang trí": {
+    "en": "Turn decorative animations off",
+    "ja": "装飾アニメーションをオフ"
+  },
+  "Bật hoạt ảnh trang trí": {
+    "en": "Turn decorative animations on",
+    "ja": "装飾アニメーションをオン"
+  },
+  "Hiệu ứng: bật": {
+    "en": "Motion: on",
+    "ja": "動き：オン"
+  },
+  "Hiệu ứng: tắt": {
+    "en": "Motion: off",
+    "ja": "動き：オフ"
+  },
+  "Tải phim mẫu để tham khảo": {
+    "en": "Download the sample film",
+    "ja": "サンプルムービーをダウンロード"
+  },
+  "Khởi đầu của mãi mãi": {
+    "en": "The beginning of forever",
+    "ja": "永遠のはじまり"
+  },
+  "Phim mẫu 40 giây · 1080p · khung hình điện ảnh · nhạc piano nguyên bản. Dựng từ ảnh minh họa, chưa phải hình ảnh thật của Tiến & Hân.": {
+    "en": "40-second sample film · 1080p · cinematic framing · original piano music. Made with illustrative photos, not actual images of Tiến & Hân.",
+    "ja": "40秒のサンプル映像・1080p・シネマティックな画角・オリジナルのピアノ曲。イメージ写真を使用しており、Tiến & Hân本人の映像ではありません。"
+  },
+  "Một chuyện tình, ba sắc thái.": {
+    "en": "One love story, three moods.",
+    "ja": "ひとつの恋、3つの表情。"
+  },
+  "Chạm vào một khung hình để xem chương bạn thích.": {
+    "en": "Tap a frame to watch your favourite chapter.",
+    "ja": "好きなシーンをタップして、その章から再生。"
+  },
+  "Xem chương": {
+    "en": "Watch chapter",
+    "ja": "この章を再生"
+  },
+  "Nhấn nút phát trên video để bắt đầu nhé.": {
+    "en": "Press play on the video to begin.",
+    "ja": "動画の再生ボタンを押してください。"
+  },
+  "Chưa tải được phim. Bạn thử tải lại trang nhé.": {
+    "en": "The film could not load. Please refresh the page.",
+    "ja": "動画を読み込めませんでした。ページを再読み込みしてください。"
+  },
+  "Những ngày có nhau": {
+    "en": "Everyday, together",
+    "ja": "ふたりの日常"
+  },
+  "Đồ thường ngày · tự nhiên, tinh nghịch": {
+    "en": "Casual looks · playful and natural",
+    "ja": "カジュアル · 自然体のふたり"
+  },
+  "Hẹn nhau dưới hoàng hôn": {
+    "en": "Meet me at sunset",
+    "ja": "夕暮れの待ち合わせ"
+  },
+  "Trang phục dạo biển · nhẹ nhàng, lãng mạn": {
+    "en": "Beach looks · soft and romantic",
+    "ja": "ビーチスタイル · やさしくロマンチックに"
+  },
+  "Lời hẹn một đời": {
+    "en": "A promise for a lifetime",
+    "ja": "一生の約束"
+  },
+  "Váy cưới & suit · thanh lịch, rạng rỡ": {
+    "en": "Wedding dress & suit · elegant and radiant",
+    "ja": "ドレス＆スーツ · 晴れやかな装い"
+  },
+  "Mình cùng viết một khởi đầu": {
+    "en": "Our beginning, together",
+    "ja": "ふたりで綴る、はじまり"
+  },
+  "Phim tham khảo 40 giây · cảnh quay chuyển động · ba phong cách trang phục. Tư liệu stock gồm các cặp đôi minh họa; nhạc không lời nguyên bản mang màu sắc Việt, chưa dùng ca khúc Việt thương mại.": {
+    "en": "A 40-second reference film with moving footage and three outfit moods. Stock footage features different couples; the original instrumental score has a Vietnamese-inspired feel and uses no commercial Vietnamese song.",
+    "ja": "動きのある映像と3つの装いをまとめた40秒の参考ムービー。複数のカップルの素材映像を使用しています。音楽はベトナムの雰囲気を取り入れたオリジナルのインストゥルメンタルで、市販の楽曲は使用していません。"
+  },
+  "Hành trình cùng nhau": {
+    "en": "Our journey together",
+    "ja": "ふたりの歩み"
+  },
+  "Chạm vào ảnh để mở kỷ niệm": {
+    "en": "Tap a photo to open a memory",
+    "ja": "写真をタップして思い出をひらく"
+  },
+  "Ảnh trước": {
+    "en": "Previous photo",
+    "ja": "前の写真"
+  },
+  "Ảnh tiếp theo": {
+    "en": "Next photo",
+    "ja": "次の写真"
+  },
+  "Ảnh minh họa": {
+    "en": "Illustrative photo",
+    "ja": "イメージ写真"
+  },
+  "Ảnh minh họa: đôi uyên ương giữa khu vườn ngập nắng": {
+    "en": "Illustrative photo: a wedding couple in a sunlit garden",
+    "ja": "イメージ写真：日差しが降り注ぐ庭園の新郎新婦"
+  },
+  "Ảnh minh họa: bó hoa cưới dưới bầu trời xanh": {
+    "en": "Illustrative photo: a wedding bouquet beneath a blue sky",
+    "ja": "イメージ写真：青空の下のウェディングブーケ"
+  },
+  "Ảnh minh họa: đôi uyên ương cùng bước đi giữa núi đồi": {
+    "en": "Illustrative photo: a wedding couple walking through the hills",
+    "ja": "イメージ写真：丘を一緒に歩く新郎新婦"
+  },
+  "Ảnh minh họa: đôi uyên ương và bó hoa trong nắng chiều": {
+    "en": "Illustrative photo: a wedding couple and their bouquet in the afternoon sun",
+    "ja": "イメージ写真：午後の日差しの中の新郎新婦とブーケ"
+  },
+  "Ảnh minh họa: đôi uyên ương ôm nhau dưới khăn voan": {
+    "en": "Illustrative photo: a wedding couple embracing beneath a veil",
+    "ja": "イメージ写真：ベールの下で抱き合う新郎新婦"
+  },
+  "Ảnh minh họa: cô dâu chú rể thả bóng bay trong lễ cưới": {
+    "en": "Illustrative photo: a bride and groom releasing balloons at their wedding",
+    "ja": "イメージ写真：結婚式で風船を飛ばす新郎新婦"
+  },
+  "Bình yên là có nhau": {
+    "en": "Home is being together",
+    "ja": "ふたりでいる、それが幸せ"
+  },
+  "Gặp gỡ": {
+    "en": "First meeting",
+    "ja": "出会い"
+  },
+  "Có những cuộc gặp đi qua rất nhẹ, nhưng để lại trong lòng một điều thật lâu. Giữa bao nhiêu gương mặt và những nhịp sống riêng, Tiến và Hân tìm thấy ở nhau một cảm giác gần gũi khó gọi tên. Chưa cần biết câu chuyện sẽ đi đến đâu, chỉ thấy một ngày bình thường bỗng có thêm điều để nhớ.": {
+    "en": "Some encounters arrive quietly, yet stay with us for a long time. Among so many faces and lives moving at their own pace, Tiến and Hân found a familiar warmth in each other that was hard to name. We did not need to know where the story would lead. An ordinary day had simply become something worth remembering.",
+    "ja": "静かに訪れた出会いが、心に長く残ることがあります。たくさんの人がそれぞれの日々を送る中で、TiếnとHânは、お互いに言葉にしにくい親しみを感じました。この物語がどこへ続くのかは、まだ知らなくていい。ただ、いつもの一日が、ふと思い出したくなる一日に変わっていました。"
+  },
+  "Điều đẹp nhất của một khởi đầu có lẽ là sự tự nhiên. Một nụ cười được đáp lại, một câu chuyện chưa muốn kết thúc, một chút tò mò về người đang ở trước mặt. Tình yêu chưa vội lên tiếng; nó chỉ khẽ đặt một dấu chấm nhỏ, để từ đó, trang đời của hai người bắt đầu có nhau.": {
+    "en": "Perhaps the loveliest beginnings are the ones that feel natural: a smile returned, a conversation we are not ready to end, a little curiosity about the person in front of us. Love does not announce itself just yet. It leaves a small mark on the page, and from there, two separate stories begin to meet.",
+    "ja": "始まりのいちばん素敵なところは、きっと、その自然さ。返してくれた笑顔、まだ終わらせたくない会話、目の前の人をもう少し知りたい気持ち。恋はまだ大きな声では語りません。そっと小さな印を残し、そこから、別々だったふたりのページが重なり始めます。"
+  },
+  "Từ một lần gặp gỡ, thành một người để nhớ.": {
+    "en": "One meeting, someone to remember.",
+    "ja": "ひとつの出会いが、忘れられない人に。"
+  },
+  "Từ người lạ thành người thương": {
+    "en": "From strangers to something more",
+    "ja": "知らない人から、大切な人へ"
+  },
+  "Gần nhau": {
+    "en": "Growing closer",
+    "ja": "近づく心"
+  },
+  "Rồi những điều nhỏ bắt đầu có chỗ trong một ngày: một lời hỏi han, một câu chuyện muốn kể, một người khiến mình mỉm cười khi nghĩ đến. Chẳng cần điều gì thật đặc biệt, chỉ cần biết rằng ở phía bên kia, có người cũng đang dành cho mình sự quan tâm dịu dàng như thế.": {
+    "en": "Soon, little things begin to find a place in the day: a thoughtful hello, a story we want to share, someone who makes us smile just by coming to mind. Nothing extraordinary is needed. It is enough to know that, on the other side, someone is offering us the same quiet care.",
+    "ja": "やがて、一日の中に小さな楽しみが増えていきます。気にかけてくれるひと言、伝えたくなる話、思い浮かべるだけで笑顔になる人。特別な出来事がなくても大丈夫。その向こうにも、同じようにやさしい気持ちを向けてくれる人がいる。それだけで十分でした。"
+  },
+  "Từ một người còn nhiều điều chưa biết, đối phương dần trở thành người mình muốn chia sẻ trước tiên. Những khoảng lặng cũng bớt ngại ngùng, những câu chuyện cũng dài hơn một chút. Chúng mình cứ thế bước gần nhau, không bằng những lời thật lớn, mà bằng cảm giác được lắng nghe và được là chính mình.": {
+    "en": "Someone we are still getting to know gradually becomes the first person we want to tell things to. Silences feel easier, and conversations linger a little longer. We grow closer through no grand declaration, but through the simple feeling of being heard and being able to be ourselves.",
+    "ja": "まだ知らないことの多い相手が、いつの間にか、何かあったとき真っ先に話したい人になっていきます。沈黙も気まずくなくなり、会話は少しずつ長くなる。大げさな言葉ではなく、話を聞いてもらえる安心と、ありのままでいられる心地よさが、ふたりの距離を縮めてくれました。"
+  },
+  "Có một người, càng hiểu lại càng muốn gần.": {
+    "en": "The more we know, the closer we want to be.",
+    "ja": "知るほどに、そばにいたくなる人。"
+  },
+  "Bình yên trong những điều nhỏ": {
+    "en": "The beauty of ordinary days",
+    "ja": "小さなことの中にある幸せ"
+  },
+  "Bình yên": {
+    "en": "Everyday joy",
+    "ja": "穏やかな日々"
+  },
+  "Tình yêu không chỉ ở những khoảnh khắc khiến tim đập nhanh. Nó còn ở một ngày chẳng có gì để kể, nhưng vẫn muốn ngồi cạnh nhau; ở những điều rất nhỏ được nhớ giúp; ở sự có mặt đúng lúc, không cần nhiều lời. Bình yên hóa ra có thể giản dị đến vậy: mình ở đây, cùng một người.": {
+    "en": "Love is not only found in the moments that make our hearts race. It is also a day with nothing much to report, when we still want to sit beside each other; a small detail remembered for us; a quiet presence when it matters. Peace can be that simple: being here, together.",
+    "ja": "恋は、胸が高鳴る瞬間だけにあるものではありません。話すほどの出来事がない日にも、隣に座っていたいこと。小さなことを覚えていてくれること。多くを言わず、必要なときにそばにいてくれること。心の安らぎは、こんなにもささやかでした。今、ここに、一緒にいること。"
+  },
+  "Chúng mình muốn giữ cả những ngày không hoàn hảo trong cuốn album này. Bởi một đời thương nhau đâu chỉ gồm những bức hình đẹp, mà còn có sự chăm sóc, nhường nhịn và những tiếng cười rất thật. Khi có nhau, những điều quen thuộc cũng trở nên đáng quý, như một góc nhỏ luôn chờ mình trở về.": {
+    "en": "We want this album to hold the imperfect days, too. A lifetime of love is made of more than beautiful photographs. It also holds care, patience and laughter that needs no posing. Together, familiar things become precious, like a little corner of the world that is always waiting to welcome us home.",
+    "ja": "このアルバムには、完璧ではない日々も残しておきたいと思います。一生の愛をつくるのは、きれいな写真だけではないから。思いやりや譲り合い、飾らない笑い声も、その大切な一部です。一緒にいると、見慣れたものまで愛おしくなる。いつでも帰りを待ってくれる、小さな居場所のように。"
+  },
+  "Điều bình thường nhất, khi có nhau, cũng thành đáng nhớ.": {
+    "en": "Together, even ordinary moments are worth keeping.",
+    "ja": "一緒なら、何気ない瞬間も宝物に。"
+  },
+  "Chương 04": {
+    "en": "Chapter 04",
+    "ja": "第4章"
+  },
+  "Cùng nhau qua những mùa": {
+    "en": "Through every season, together",
+    "ja": "どんな季節も、一緒に"
+  },
+  "Đồng hành": {
+    "en": "Side by side",
+    "ja": "寄り添って"
+  },
+  "Không phải ngày nào cũng rực rỡ như một tấm ảnh đầy nắng. Sẽ có lúc mỗi người mang theo những mệt mỏi riêng, có điều chưa nói thành lời, có những khác biệt cần thời gian để hiểu. Nhưng yêu thương cho chúng mình một lý do để chậm lại, nghe nhau thêm một chút và đừng vội buông tay.": {
+    "en": "Not every day is as bright as a sunlit photograph. There will be tired moments, feelings that are difficult to put into words, and differences that take time to understand. Love gives us a reason to slow down, listen a little longer, and keep reaching for each other.",
+    "ja": "毎日が、日差しに満ちた写真のように輝いているわけではありません。それぞれの疲れを抱える日も、うまく言葉にできない気持ちも、理解するまでに時間のかかる違いもあります。それでも、愛する気持ちが、少し立ち止まり、もう少し耳を傾け、手を離さずにいる理由をくれます。"
+  },
+  "Đi cùng nhau không có nghĩa là lúc nào cũng bước thật đều. Có khi một người cần được chờ, người kia cần được động viên. Chúng mình mong sẽ luôn dành cho nhau khoảng rộng để trưởng thành, và một vòng tay đủ ấm để trở về. Qua mỗi mùa, điều muốn giữ vẫn là sự dịu dàng dành cho nhau.": {
+    "en": "Walking together does not mean always moving at the same pace. Sometimes one person needs time, and the other needs encouragement. We hope to give each other room to grow, and a warm embrace to return to. Through every season, what we want to keep is our tenderness towards each other.",
+    "ja": "一緒に歩くことは、いつも同じ速さで進むことではありません。待ってほしいときも、背中を押してほしいときもある。お互いが成長できる余白と、帰ってこられるあたたかな腕を、いつまでも大切にしたい。季節が巡っても、ふたりの間に残したいのは、相手を思うやさしさです。"
+  },
+  "Thương nhau là cùng lớn lên, vẫn chọn đứng cạnh nhau.": {
+    "en": "Love is growing, and still choosing each other.",
+    "ja": "ともに育ち、それでも隣を選び続ける。"
+  },
+  "Chương 05": {
+    "en": "Chapter 05",
+    "ja": "第5章"
+  },
+  "Lời hẹn": {
+    "en": "The promise",
+    "ja": "約束"
+  },
+  "Giữa rất nhiều điều có thể đổi thay, chúng mình muốn có một điều được chọn bằng cả sự chân thành: tiếp tục có nhau. Không phải vì đã biết hết về ngày mai, mà vì muốn cùng người này đón lấy nó. Một tương lai còn để ngỏ cũng trở nên ấm áp khi trong câu chuyện ấy luôn có chữ “mình”.": {
+    "en": "Among all the things that may change, there is one choice we want to make wholeheartedly: to keep sharing our lives. Not because we know everything tomorrow will bring, but because this is the person we want to meet it with. Even an unwritten future feels warmer when its story begins with “we”.",
+    "ja": "変わっていくものがたくさんある中で、心から選びたいことがひとつあります。これからも、一緒にいること。明日のすべてを知っているからではなく、この人と一緒に明日を迎えたいから。まだ何も書かれていない未来も、そこに「ふたり」という言葉があるだけで、あたたかく感じられます。"
+  },
+  "Lời hẹn một đời không chỉ dành cho một ngày thật đẹp. Đó còn là lời nhắc để sau này, giữa bao bộn bề, chúng mình vẫn nhớ hỏi han, vẫn biết cảm ơn và vẫn dành thời gian cho nhau. Tiến và Hân muốn bắt đầu bằng một lời đồng ý, rồi tiếp tục bằng những lựa chọn nhỏ, mỗi ngày.": {
+    "en": "A lifetime promise belongs to more than one beautiful day. It is a reminder that, even when life becomes busy, we can still ask how the other is doing, say thank you, and make time for each other. Tiến and Hân want to begin with a yes, then keep choosing love in small ways, every day.",
+    "ja": "一生の約束は、晴れの日だけのものではありません。忙しい日々の中でも、相手を気にかけ、ありがとうを伝え、ふたりの時間をつくるための約束です。TiếnとHânは、ひとつの「はい」から始めて、その先を、毎日の小さな選択でつないでいきたいと思っています。"
+  },
+  "Một lời đồng ý, và thật nhiều ngày chọn nhau.": {
+    "en": "One yes, and a lifetime of choosing each other.",
+    "ja": "ひとつの「はい」と、何度でも選び合う日々。"
+  },
+  "Chương 06": {
+    "en": "Chapter 06",
+    "ja": "第6章"
+  },
+  "Chương mới mang tên chúng mình": {
+    "en": "Our next chapter, together",
+    "ja": "ふたりで綴る、新しい章"
+  },
+  "Chương mới": {
+    "en": "A new chapter",
+    "ja": "新しい章"
+  },
+  "Từ hai câu chuyện riêng, chúng mình đang mở ra một trang chung. Trang ấy có chỗ cho những ước mơ chưa thành hình, những điều muốn cùng nhau thử, và cả những ngày chỉ cần được sống chậm bên nhau. Một mái nhà trong tưởng tượng bắt đầu từ đó: không cần hoàn hảo, chỉ cần đủ yêu thương để cả hai thấy mình thuộc về.": {
+    "en": "From two separate stories, we are opening a shared page. There is room for dreams not yet fully formed, things we want to try together, and days when simply slowing down beside each other is enough. That is where the idea of home begins: not perfect, just full of enough love for both of us to belong.",
+    "ja": "別々だったふたりの物語に、これから一緒のページが増えていきます。まだ形になっていない夢、一緒に試してみたいこと、ただ隣でゆっくり過ごしたい日。そのすべてを迎えられる場所が、ふたりの思い描く家の始まりです。完璧でなくていい。ここにいていいと思える、十分な愛があれば。"
+  },
+  "Và nếu bạn đang đọc đến những dòng này, cảm ơn vì đã ở đây cùng chúng mình. Câu chuyện của Tiến và Hân sẽ còn được viết tiếp bằng những kỷ niệm thật, những khung hình mới và những lời thương từ người thân yêu. Mong rằng mỗi lần mở lại trang này, chúng mình đều nhớ: ngày đẹp nhất vẫn đang ở phía trước.": {
+    "en": "And if you have read this far, thank you for being here with us. The story of Tiến and Hân will keep growing through real memories, new photographs and the kind words of the people we love. Whenever we return to these pages, we hope to remember that there are still beautiful days waiting ahead.",
+    "ja": "ここまで読んでくださったあなたへ、一緒にいてくれてありがとうございます。TiếnとHânの物語は、これからの本当の思い出、新しい写真、大切な人たちのあたたかな言葉で、続いていきます。このページを開くたび、思い出せますように。素敵な日は、まだこの先にも待っているということを。"
+  },
+  "Câu chuyện còn dài. Mình cùng viết tiếp nhé.": {
+    "en": "There is so much more to our story. Let us keep writing it.",
+    "ja": "物語は、まだこれから。一緒に続きを綴ろう。"
+  },
+  "MỘT CHUYỆN TÌNH, NHIỀU TRANG THƯƠNG": {
+    "en": "ONE LOVE STORY, SO MANY TENDER PAGES",
+    "ja": "ひとつの恋、愛おしいページの数々"
+  },
+  "Có nhau, những ngày bình thường cũng hóa dịu dàng.": {
+    "en": "Together, even ordinary days feel a little softer.",
+    "ja": "ふたりでいると、何気ない日もやさしくなる。"
+  },
+  "Mời bạn đi chậm một chút, cùng lật những trang nhỏ trong hành trình của chúng mình.": {
+    "en": "Take a quiet moment with us and turn the pages of our journey together.",
+    "ja": "少しだけ足を止めて、ふたりの歩みを一緒にめくってみてください。"
+  },
+  "Bản kể mẫu · đang chờ những kỷ niệm thật của Tiến & Hân.": {
+    "en": "Sample story · waiting for Tiến & Hân’s own memories.",
+    "ja": "サンプルストーリー · Tiến & Hânの本当の思い出を待っています。"
+  },
+  "Chọn một chương để đọc": {
+    "en": "Choose a chapter to read",
+    "ja": "読みたい章を選ぶ"
+  },
+  "Đọc chương": {
+    "en": "Read chapter",
+    "ja": "章を読む"
+  },
+  "Thương nhau, từ những điều rất nhỏ.": {
+    "en": "Love grows in the smallest things.",
+    "ja": "小さなことから、愛は育っていく。"
+  },
+  "Có những lời hẹn không cần nói thật lớn, chỉ cần được giữ gìn mỗi ngày.": {
+    "en": "Some promises need no grand words, only a little care each day.",
+    "ja": "大きな言葉はいらない。ただ毎日、大切に守りたい約束がある。"
+  },
+  "VÀ CÂU CHUYỆN VẪN TIẾP TỤC": {
+    "en": "AND OUR STORY GOES ON",
+    "ja": "そして、物語は続いていく"
+  },
+  "Chương đẹp nhất là chương mình cùng viết.": {
+    "en": "The loveliest chapter is the one we write together.",
+    "ja": "いちばん素敵な章は、ふたりで綴る章。"
+  },
+  "Một mái nhà, những ngày có nhau và thật nhiều điều bé xíu để thương. Chúng mình mong bạn sẽ có mặt trong trang đầu của hành trình mới.": {
+    "en": "A home, days spent together, and so many little things to cherish. We hope you will join us on the first page of this new journey.",
+    "ja": "ひとつの家、ともに過ごす日々、そして愛おしい小さなことがたくさん。新しい歩みの最初のページに、あなたにもいていただけたらうれしいです。"
+  },
+  "Mở lời mời của chúng mình": {
+    "en": "Open our invitation",
+    "ja": "ふたりの招待状を開く"
+  },
+  "Ảnh minh họa: bàn tiệc cưới với hoa và ánh nến": {
+    "en": "Illustrative photo: a wedding table with flowers and candlelight",
+    "ja": "イメージ写真：花とキャンドルで彩られた披露宴のテーブル"
+  },
+  "Ảnh minh họa: một khoảnh khắc lãng mạn trong ngày cưới": {
+    "en": "Illustrative photo: a romantic moment on a wedding day",
+    "ja": "イメージ写真：結婚式でのロマンチックなひととき"
+  },
+  "Ảnh minh họa: không gian chung vui trong ngày cưới": {
+    "en": "Illustrative photo: a welcoming wedding celebration space",
+    "ja": "イメージ写真：喜びを分かち合う結婚式の会場"
+  },
+  "Ảnh minh họa: ánh sáng dịu dàng trên bàn tiệc": {
+    "en": "Illustrative photo: soft light across a celebration table",
+    "ja": "イメージ写真：宴のテーブルに差し込むやわらかな光"
+  },
+  "Ảnh minh họa: đôi uyên ương bên bờ biển": {
+    "en": "Illustrative photo: a couple by the sea",
+    "ja": "イメージ写真：海辺にたたずむふたり"
+  },
+  "Ảnh minh họa: đôi uyên ương trong lễ cưới": {
+    "en": "Illustrative photo: a couple at their wedding",
+    "ja": "イメージ写真：結婚式でのふたり"
+  },
+  "Nghe nhạc": {
+    "en": "Listen",
+    "ja": "音楽を聴く"
+  },
+  "Đóng trình phát nhạc": {
+    "en": "Close music player",
+    "ja": "プレーヤーを閉じる"
+  },
+  "MV chính thức trên YouTube": {
+    "en": "Official music video on YouTube",
+    "ja": "YouTube公式ミュージックビデオ"
+  },
+  "Mở trên YouTube": {
+    "en": "Open on YouTube",
+    "ja": "YouTubeで開く"
+  },
+  "Đang mở bài hát…": {
+    "en": "Loading the song…",
+    "ja": "曲を読み込み中…"
+  },
+  "Nhấn Play trong khung để nghe nhạc.": {
+    "en": "Press Play in the player to listen.",
+    "ja": "プレーヤーの再生ボタンを押してお聴きください。"
+  },
+  "Đang phát · bạn có thể tiếp tục xem website.": {
+    "en": "Playing · keep exploring the website.",
+    "ja": "再生中 · このままサイトをご覧いただけます。"
+  },
+  "Đã tạm dừng. Nhấn Play để nghe tiếp.": {
+    "en": "Paused. Press Play to continue listening.",
+    "ja": "一時停止中。再生ボタンで再開できます。"
+  },
+  "Nhạc tạm dừng khi bạn xem video.": {
+    "en": "Music pauses while you watch a video.",
+    "ja": "動画の視聴中は音楽が一時停止します。"
+  },
+  "Chưa mở được bài hát. Bạn có thể nghe trên YouTube.": {
+    "en": "The song could not load. You can listen on YouTube.",
+    "ja": "曲を読み込めませんでした。YouTubeでお聴きいただけます。"
+  },
+  "Đóng khung sẽ dừng nhạc.": {
+    "en": "Closing the player stops the music.",
+    "ja": "プレーヤーを閉じると音楽が止まります。"
+  },
+  "Bản nhạc chính thức trên YouTube": {
+    "en": "Official audio on YouTube",
+    "ja": "YouTube公式音源"
+  },
+  "Bài hát của chúng mình": {
+    "en": "Our song",
+    "ja": "ふたりの曲"
+  },
+  "Đóng thông tin bài hát": {
+    "en": "Close song details",
+    "ja": "曲の情報を閉じる"
+  },
+  "Bản nhạc này chưa phát trực tiếp trên website. Mời bạn nghe tại YouTube.": {
+    "en": "This song is not playing directly on the website yet. Listen to the official recording on YouTube.",
+    "ja": "この曲は現在サイト内では再生できません。YouTubeの公式音源をお楽しみください。"
+  },
+  "Nghe trên YouTube": {
+    "en": "Listen on YouTube",
+    "ja": "YouTubeで聴く"
+  },
+  "Mở trong tab mới": {
+    "en": "Opens in a new tab",
+    "ja": "新しいタブで開きます"
+  },
+  "CÙNG NHAU, QUA NHỮNG MÙA THƯƠNG": {
+    "en": "TOGETHER, THROUGH EVERY SEASON",
+    "ja": "ふたりで、愛を育む季節を重ねて"
+  },
+  "Cùng nhau đi, cùng nhau lớn lên.": {
+    "en": "Together we go, together we grow.",
+    "ja": "ともに歩み、ともに育んでいこう。"
+  },
+  "Mỗi bước chung đường, thêm một mùa thương.": {
+    "en": "With every shared step, another season of love.",
+    "ja": "ともに歩むたび、愛を育む季節が増えていく。"
+  },
+  "CÙNG BƯỚC ĐI": {
+    "en": "WALK TOGETHER",
+    "ja": "ともに歩む"
+  },
+  "CÙNG LẮNG NGHE": {
+    "en": "LISTEN TOGETHER",
+    "ja": "互いの声に耳を傾ける"
+  },
+  "CÙNG LỚN LÊN": {
+    "en": "GROW TOGETHER",
+    "ja": "ともに成長する"
+  },
+  "Có nhau trên mỗi chặng đường, học cách lắng nghe và lớn lên từng ngày. Chúng mình dành góc nhỏ này để giữ những mùa thương, và mời bạn cùng đón chương mới của Tiến & Hân.": {
+    "en": "Sharing each step, learning to listen and growing a little every day. This is our place to keep those seasons of love, and to invite you into the next chapter of Tiến & Hân.",
+    "ja": "どんな道も一緒に歩き、互いに耳を傾けながら、少しずつ成長していく。この小さな場所に愛の季節を残し、TiếnとHânの新しい章を、皆さまと迎えたいと思います。"
+  },
+  "NHỮNG NGÀY CÙNG NHAU": {
+    "en": "DAYS WE SHARE",
+    "ja": "ふたりで過ごす日々"
+  },
+  "Từ những bước đầu cùng nhau, đến học cách yêu thương qua từng mùa.": {
+    "en": "From our first shared steps to learning how to love through every season.",
+    "ja": "一緒に踏み出した最初の一歩から、季節を重ねて愛を育むまで。"
+  },
+  "Mời bạn chứng kiến lời hẹn cùng đi, cùng lớn lên của Tiến & Hân.": {
+    "en": "Join Tiến & Hân as we promise to walk and grow together.",
+    "ja": "ともに歩み、ともに成長するTiếnとHânの誓いを、どうぞ見守ってください。"
+  },
+  "Gửi đôi lời thương cho những chặng đường và những mùa phía trước.": {
+    "en": "Leave a little love for the paths and seasons still to come.",
+    "ja": "これから歩む道と重ねる季節へ、あたたかな言葉をお寄せください。"
+  },
+  "Chúc Tiến & Hân trên chặng đường mới…": {
+    "en": "Wishing Tiến & Hân, on this new journey…",
+    "ja": "新しい道を歩むTiếnとHânへ…"
+  },
+  "Minh Tiến & Ngọc Hân · Cùng đi, cùng lớn lên.": {
+    "en": "Minh Tiến & Ngọc Hân · Together we go, together we grow.",
+    "ja": "Minh Tiến & Ngọc Hân · ともに歩み、ともに育む。"
+  },
+  "Cùng đi một đoạn đường. Cùng lớn lên một chút.": {
+    "en": "Another stretch of road. A little more growing together.",
+    "ja": "一緒に道を歩くたび、ふたりは少しずつ成長する。"
+  },
+  "Hành trình đẹp không chỉ ở nơi mình đến, mà ở cách mình học lắng nghe, chờ nhau và cùng trưởng thành.": {
+    "en": "The beauty of the journey is in learning to listen, wait for each other and grow along the way.",
+    "ja": "旅の美しさは、行き先だけではなく、耳を傾け、待ち合い、ともに成長していく日々の中に。"
+  },
+  "Ảnh minh họa: hai người nắm tay cùng bước giữa núi đồi": {
+    "en": "Sample photograph: a couple walking hand in hand through the hills",
+    "ja": "イメージ写真：丘の中を手をつないで歩くふたり"
+  },
+  "Cùng nhau đi.": {
+    "en": "Together we go.",
+    "ja": "ともに歩もう。"
+  },
+  "Cùng nhau lớn lên.": {
+    "en": "Together we grow.",
+    "ja": "ともに成長しよう。"
+  },
+  "Cùng bước về phía những điều mới, từ một chuyến đi xa đến những ngày bình thường.": {
+    "en": "Stepping into what comes next, from faraway adventures to ordinary days.",
+    "ja": "遠くへの旅も、何気ない毎日も。新しい日々へ、一緒に歩んでいこう。"
+  },
+  "Cùng học cách lắng nghe, sẻ chia và dành cho nhau khoảng rộng để lớn lên.": {
+    "en": "Learning to listen, to share and to give each other room to grow.",
+    "ja": "耳を傾け、分かち合い、お互いが成長できる余白を大切にしていこう。"
+  },
+  "Lời chúc của bạn": {
+    "en": "Your wish",
+    "ja": "あなたのメッセージ"
+  },
+  "Sửa lời chúc của": {
+    "en": "Edit wish from",
+    "ja": "メッセージを編集："
+  },
+  "Xóa lời chúc của": {
+    "en": "Delete wish from",
+    "ja": "メッセージを削除："
+  },
+  "Sửa": {
+    "en": "Edit",
+    "ja": "編集"
+  },
+  "Xóa": {
+    "en": "Delete",
+    "ja": "削除"
+  },
+  "Bạn không có quyền sửa hoặc xóa lời chúc của người khác.": {
+    "en": "You do not have permission to edit or delete someone else’s wish.",
+    "ja": "ほかの方のメッセージを編集・削除する権限がありません。"
+  },
+  "Google chưa tải được. Vui lòng thử lại.": {
+    "en": "Google could not load. Please try again.",
+    "ja": "Googleを読み込めませんでした。もう一度お試しください。"
+  },
+  "Chưa thực hiện được. Bạn thử lại nhé.": {
+    "en": "Unable to complete this. Please try again.",
+    "ja": "操作を完了できませんでした。もう一度お試しください。"
+  },
+  "Chưa kiểm tra được quyền truy cập. Bạn thử lại nhé.": {
+    "en": "Unable to check your access. Please try again.",
+    "ja": "権限を確認できませんでした。もう一度お試しください。"
+  },
+  "Đã đăng nhập quản trị. Bạn có thể quản lý mọi lời chúc.": {
+    "en": "Signed in as administrator. You can manage all wishes.",
+    "ja": "管理者としてログインしました。すべてのメッセージを管理できます。"
+  },
+  "Đã đăng nhập. Bạn chỉ có thể quản lý lời chúc của mình.": {
+    "en": "Signed in. You can manage your own wishes.",
+    "ja": "ログインしました。ご自身のメッセージを管理できます。"
+  },
+  "Đăng nhập chưa thành công. Vui lòng thử lại.": {
+    "en": "Sign-in did not complete. Please try again.",
+    "ja": "ログインできませんでした。もう一度お試しください。"
+  },
+  "Đã đăng xuất Google.": {
+    "en": "Signed out of Google on this website.",
+    "ja": "このサイトからGoogleアカウントをログアウトしました。"
+  },
+  "Đã lưu lời chúc của bạn.": {
+    "en": "Your wish has been saved.",
+    "ja": "メッセージを保存しました。"
+  },
+  "Đã lưu lời chúc.": {
+    "en": "The wish has been saved.",
+    "ja": "メッセージを保存しました。"
+  },
+  "Đã xóa lời chúc.": {
+    "en": "The wish has been deleted.",
+    "ja": "メッセージを削除しました。"
+  },
+  "Quản trị lời chúc": {
+    "en": "Guestbook administrator",
+    "ja": "ゲストブック管理者"
+  },
+  "Đã đăng nhập Google": {
+    "en": "Signed in with Google",
+    "ja": "Googleでログイン中"
+  },
+  "Giữ lời thương, theo cách của bạn": {
+    "en": "Your words, in your care",
+    "ja": "大切な言葉を、あなたらしく"
+  },
+  "Người gửi quản lý lời chúc của mình. Quản trị viên cần đăng nhập Google.": {
+    "en": "Senders can manage their own wishes. Administrators sign in with Google.",
+    "ja": "投稿者は自分のメッセージを管理できます。管理者はGoogleでログインしてください。"
+  },
+  "Đăng xuất": {
+    "en": "Sign out",
+    "ja": "ログアウト"
+  },
+  "Đăng nhập Google": {
+    "en": "Sign in with Google",
+    "ja": "Googleでログイン"
+  },
+  "Đăng nhập bằng Google": {
+    "en": "Sign in with Google",
+    "ja": "Googleでログイン"
+  },
+  "Đóng": {
+    "en": "Close",
+    "ja": "閉じる"
+  },
+  "Chỉnh lại đôi lời thương": {
+    "en": "A little edit, with love",
+    "ja": "想いの言葉を編集"
+  },
+  "Xóa lời chúc này?": {
+    "en": "Delete this wish?",
+    "ja": "このメッセージを削除しますか？"
+  },
+  "Chỉ quản trị viên mới có thể sửa hoặc xóa lời chúc của người khác.": {
+    "en": "Only the administrator can edit or delete other people’s wishes.",
+    "ja": "ほかの方のメッセージを編集・削除できるのは管理者だけです。"
+  },
+  "Đang xác minh tài khoản…": {
+    "en": "Verifying your account…",
+    "ja": "アカウントを確認中…"
+  },
+  "Đang tải nút đăng nhập…": {
+    "en": "Loading Google sign-in…",
+    "ja": "Googleログインを読み込み中…"
+  },
+  "Đăng nhập Google đang chờ cấu hình. Bạn vẫn có thể sửa hoặc xóa lời chúc của mình trên trình duyệt đã gửi.": {
+    "en": "Google sign-in is awaiting setup. You can still edit or delete your own wishes in the browser you used to send them.",
+    "ja": "Googleログインは設定準備中です。投稿時と同じブラウザでは、ご自身のメッセージを編集・削除できます。"
+  },
+  "Lời chúc của": {
+    "en": "The wish from",
+    "ja": "投稿者："
+  },
+  "sẽ được gỡ khỏi sổ lưu bút. Thao tác này không thể hoàn tác.": {
+    "en": "will be removed from the guestbook. This cannot be undone.",
+    "ja": "のメッセージをゲストブックから削除します。この操作は取り消せません。"
+  },
+  "Hủy": {
+    "en": "Cancel",
+    "ja": "キャンセル"
+  },
+  "Đang lưu…": {
+    "en": "Saving…",
+    "ja": "保存中…"
+  },
+  "Lưu lời chúc": {
+    "en": "Save wish",
+    "ja": "保存する"
+  },
+  "Xóa lời chúc": {
+    "en": "Delete wish",
+    "ja": "削除する"
+  },
+  "Đóng thông báo": {
+    "en": "Dismiss notification",
+    "ja": "通知を閉じる"
+  },
+  "Bạn có thể sửa hoặc xóa lời chúc trên trình duyệt đã gửi. Nếu đăng nhập Google trước khi gửi, lời chúc sẽ gắn với tài khoản của bạn.": {
+    "en": "You can edit or delete wishes in the browser you used to send them. Sign in with Google before sending to link a wish to your account.",
+    "ja": "投稿時と同じブラウザで編集・削除できます。投稿前にGoogleでログインすると、メッセージがアカウントに紐づきます。"
+  },
+  "Yêu cầu đăng nhập không hợp lệ.": {
+    "en": "Invalid sign-in request.",
+    "ja": "ログインリクエストが無効です。"
+  },
+  "Đăng nhập Google chưa được cấu hình.": {
+    "en": "Google sign-in has not been set up yet.",
+    "ja": "Googleログインはまだ設定されていません。"
+  },
+  "Phiên đăng nhập đã hết hạn. Vui lòng thử lại.": {
+    "en": "The sign-in request has expired. Please try again.",
+    "ja": "ログインの有効期限が切れました。もう一度お試しください。"
+  },
+  "Không xác minh được tài khoản Google. Vui lòng đăng nhập lại.": {
+    "en": "Unable to verify your Google account. Please sign in again.",
+    "ja": "Googleアカウントを確認できませんでした。再度ログインしてください。"
+  },
+  "Yêu cầu đăng xuất không hợp lệ.": {
+    "en": "Invalid sign-out request.",
+    "ja": "ログアウトリクエストが無効です。"
+  },
+  "Bạn không có quyền sửa hoặc xóa lời chúc này.": {
+    "en": "You do not have permission to edit or delete this wish.",
+    "ja": "このメッセージを編集・削除する権限がありません。"
+  },
+  "Lời chúc không hợp lệ.": {
+    "en": "Invalid wish.",
+    "ja": "メッセージが無効です。"
+  },
+  "Lời chúc này không còn trong sổ lưu bút.": {
+    "en": "This wish is no longer in the guestbook.",
+    "ja": "このメッセージはすでにゲストブックから削除されています。"
+  },
+  "Chưa xóa được lời chúc. Bạn thử lại nhé.": {
+    "en": "Unable to delete the wish. Please try again.",
+    "ja": "削除できませんでした。もう一度お試しください。"
+  },
+  "Chưa sửa được lời chúc. Bạn thử lại nhé.": {
+    "en": "Unable to edit the wish. Please try again.",
+    "ja": "編集できませんでした。もう一度お試しください。"
+  },
+  "Thử lại đăng nhập": {
+    "en": "Retry sign-in",
+    "ja": "ログインを再試行"
+  }
+}

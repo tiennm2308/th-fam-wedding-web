@@ -1,0 +1,18 @@
+/* The shared journey is the visual thread; keep the existing paper palette. */
+.hero-theme{display:flex;flex-direction:column;gap:2px;margin:8px 0 14px;font:italic clamp(30px,3vw,42px)/1.12 var(--serif);color:var(--wine);letter-spacing:-.3px}
+.hero-theme-meaning{font-size:16px;line-height:1.7;color:#657259;max-width:380px}
+.hero-copy>.hero-theme{animation-delay:.2s}.hero-copy>.hero-theme-meaning{animation-delay:.25s}
+.hero .photo-caption{font-size:21px;line-height:1.35;padding:15px 6px 18px}
+.hero .side-note{font-size:10px;letter-spacing:1.5px}
+.hero-copy h1{margin-bottom:18px}
+.hero-slideshow img{object-position:50% 65%}
+.ribbon{font-size:14px}
+.lightbox:not([open]){display:none}
+.lightbox::backdrop{background:#201a17d9}
+.lightbox>button{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:50%}
+.lightbox p{font-size:16px;text-align:center}
+@media(min-width:1401px){header nav{flex-wrap:nowrap;gap:16px;font-size:13px}header{gap:20px;padding-inline:4%}.header-rsvp{white-space:nowrap}}
+@media(max-width:700px){.hero-theme{font-size:34px;line-height:1.15}.hero-theme-meaning{font-size:16px;max-width:290px}.hero .eyebrow{font-size:12px;letter-spacing:1.1px}.hero .photo-caption{font-size:20px}.hero .side-note{font-size:9px}.hero-copy h1{margin-top:18px}.hero-slideshow{height:410px}}
+@media(prefers-reduced-motion:reduce){.hero-theme,.hero-theme-meaning{animation:none!important}}
+
+@media(max-width:700px){.ribbon{flex-wrap:wrap;gap:8px 12px;font-size:12px;line-height:1.7;padding-inline:20px}}

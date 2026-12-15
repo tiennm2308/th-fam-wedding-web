@@ -1,0 +1,33 @@
+/* One shared path becomes a growing branch. All motion is decorative. */
+.together-emblem{width:172px;height:71px;margin:0 0 17px;color:var(--wine)}
+.together-emblem svg{display:block;width:100%;height:100%;overflow:visible}
+.together-trail{stroke:#a67c60;stroke-width:1.6}
+.together-stem{stroke:#78876a;stroke-width:1.6}
+.together-leaf{fill:#b8c2a0;fill-opacity:.72;stroke:#81906e;stroke-width:1.2;transform-box:fill-box;transform-origin:bottom left}
+.together-leaf-two{fill:#ced2ac}.together-leaf-three{fill:#a4b18c}
+.together-companion{fill:#9a6067;stroke:#fbf5e8;stroke-width:1.5}
+.together-companion.companion-two{fill:#9aaa86}
+.together-tiny-spark{stroke:#b49464;stroke-width:1.2;opacity:.6}
+.together-promise{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:76px;max-width:1120px;margin:54px auto 0;padding:36px 42px;border-block:1px solid #d7c8b3;background:linear-gradient(100deg,#f7e8df45,#faf5e9a6 48%,#e8eddd66);isolation:isolate}
+.together-promise:before{content:'';position:absolute;top:25px;bottom:25px;left:50%;width:1px;background:linear-gradient(transparent,#c8b698 30%,#c8b698 70%,transparent);z-index:-1}
+.together-promise-part{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:18px;min-width:0}
+.together-promise-art{display:block;width:66px;height:84px;overflow:visible}
+.together-promise-copy h2{font:italic clamp(28px,2.8vw,36px)/1.2 var(--serif);color:#86545c;margin:0 0 12px}
+.together-grow .together-promise-copy h2{color:#667755}
+.together-promise-copy p{font-size:16px;line-height:1.8;color:#6d6052;max-width:350px;margin:0}
+.together-promise-knot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:35px;height:48px;font:italic 28px var(--serif);color:#9e8667;background:var(--paper)}
+.together-motion-ready:not(.together-seen) .together-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.together-motion-ready.together-seen .together-draw{stroke-dasharray:1;animation:together-ink 1.8s ease-out both}
+.together-motion-ready.together-seen .together-stem{animation-delay:.25s}
+.together-motion-ready.together-seen .together-leaf{animation:together-unfurl 1.15s .65s ease-out both}
+.together-motion-ready.together-seen .together-leaf-two{animation-delay:.85s}
+.together-motion-ready.together-seen .together-leaf-three{animation-delay:1s}
+.together-motion-ready:not(.together-in-view) .together-draw,.together-motion-ready:not(.together-in-view) .together-leaf{animation-play-state:paused}
+@keyframes together-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes together-unfurl{from{opacity:.35;scale:.8}to{opacity:1;scale:1}}
+@media(max-width:1150px){.together-promise{margin-inline:5%;padding:32px 28px;gap:60px}.together-promise-part{grid-template-columns:54px minmax(0,1fr);gap:14px}.together-promise-art{width:54px;height:74px}.together-promise-copy h2{font-size:31px}}
+@media(max-width:700px){.together-emblem{width:145px;height:60px;margin-bottom:14px}.together-promise{grid-template-columns:1fr;gap:38px;margin-top:35px;padding:27px 22px}.together-promise:before{display:none}.together-promise-part{grid-template-columns:50px minmax(0,1fr);gap:14px}.together-promise-art{width:50px;height:74px}.together-promise-copy h2{font-size:31px;margin-bottom:9px}.together-promise-copy p{font-size:16px;line-height:1.75;max-width:none}.together-promise-knot{display:none}.together-grow{border-top:1px solid #d8ccb8;padding-top:27px}.together-promise{row-gap:27px}}
+@media(max-width:360px){.together-promise{padding-inline:17px}.together-promise-part{grid-template-columns:40px minmax(0,1fr);gap:11px}.together-promise-art{width:40px}.together-promise-copy h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.together-emblem *,.together-promise *{animation:none!important;transition:none!important;stroke-dashoffset:0!important;opacity:1;scale:1}}
+.motion-paused .together-emblem *,.motion-paused .together-promise *{animation:none!important;transition:none!important;stroke-dashoffset:0!important;opacity:1;scale:1}
+@media print{.together-emblem{display:none}.together-promise{break-inside:avoid}.together-promise *{animation:none!important;stroke-dashoffset:0!important;opacity:1;scale:1}}

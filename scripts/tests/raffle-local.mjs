@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const origin='http://127.0.0.1:5173';
+const token=fs.readFileSync('.dev.vars','utf8').match(/^ADMIN_TOKEN=(.+)$/m)?.[1];
+const suffix=crypto.randomUUID().slice(0,8);
+const body={id:crypto.randomUUID(),prize:'QA local only',names:[`QA ${suffix} A`,`qa ${suffix} a`]};
+const post=(value,authorized=true,source=origin)=>fetch(origin+'/api/raffle',{method:'POST',headers:{'Content-Type':'application/json',Origin:source,...(authorized?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(value)});
+assert.equal((await post(body,false)).status,401);
+assert.equal((await post(body,true,'https://example.com')).status,403);
+assert.equal((await post({...body,names:[]})).status,400);
+const first=await post(body);assert.equal(first.status,201);const winner=await first.json();assert.equal(winner.participantCount,1);
+const retry=await post(body);assert.equal(retry.status,200);assert.equal((await retry.json()).id,winner.id);
+assert.equal((await post({...body,id:crypto.randomUUID()})).status,400);
+const raceBody={prize:'QA concurrency local only',names:[`QA ${suffix} B`]};
+const races=await Promise.all([post({...raceBody,id:crypto.randomUUID()}),post({...raceBody,id:crypto.randomUUID()})]);
+assert.equal(races.filter(r=>r.status===201).length,1);
+const results=await (await fetch(origin+'/api/raffle')).json();assert.equal(results.filter(r=>r.name.includes(suffix)).length,2);assert.ok(results.every(r=>!('contact'in r)&&!('winnerKey'in r)));
+console.log('PASS: auth, origin, validation, deduplication, idempotency, prior-winner exclusion, concurrent draw protection, public fields. Local data only.');
