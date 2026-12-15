@@ -1,4 +1,4 @@
-/* Omikuji fortune game on the gifts page: shrine red, lavender and paper. */
+/* Omikuji fortune game on the #funnygame page: shrine red, lavender and paper. */
 .fortune-teller{--shrine:#b8453c;--shrine-deep:#8e3030;--gold:#c9a063;max-width:900px;margin:15px auto 80px;padding:45px 25px 35px;text-align:center;border:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate;
  background:radial-gradient(ellipse at 15% 5%,#e4d7f0aa,transparent 55%),radial-gradient(ellipse at 90% 70%,#f4d6bd99,transparent 55%),#f7efe9}
 .fortune-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}

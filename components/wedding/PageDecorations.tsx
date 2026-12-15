@@ -1,7 +1,7 @@
 'use client';
 import {useId} from 'react';
 
-const pages=['story','gallery','films','invitation','wishes','gifts','rsvp'];
+const pages=['story','gallery','films','invitation','wishes','funnygame','rsvp'];
 
 /** Decorative chapter illustrations. No labels or controls are hidden inside them. */
 export default function PageDecorations({page}:{page:string}){
@@ -44,8 +44,10 @@ export default function PageDecorations({page}:{page:string}){
     <path className="page-decoration-heart-small" d="M122 55c-18-9-9-20 0-11 9-9 18 2 0 11Z" fill="#c5a1b4"/>
     <path d="m43 88-6 18 15-11 28-41-9-6Z" fill="#869e80" stroke="#6d8868"/><path d="m38 104 4-11 6 4Z" fill="#b78d60"/>
    </g>}
-   {page==='gifts'&&<g className="page-decoration-present">
-    <rect x="44" y="47" width="74" height="51" rx="4" fill={paint} stroke="var(--chapter-deep)" strokeWidth="1.5"/><rect x="40" y="37" width="82" height="18" rx="3" fill="var(--chapter-bright)" stroke="var(--chapter-deep)" strokeWidth="1.5"/><path d="M74 37h14v61H74Z" fill="#f3d79e"/><g className="page-decoration-bow"><path d="M80 36C39 35 45 8 67 17q11 8 13 19Zm1 0c41-1 35-28 13-19Q83 25 81 36Z" fill="#f3d79e" stroke="#bd955c" strokeWidth="2"/><circle cx="81" cy="35" r="7" fill="#ead09a" stroke="#bd955c"/></g><path d="M99 66v14l12-5-4-14Z" fill="#fff5df" stroke="#bda786"/><path d="m102 67 2-11" stroke="#bda786"/>
+   {page==='funnygame'&&<g className="page-decoration-omikuji">
+    <path d="M28 30q52 9 104 0l-3 9q-49 7-98 0Z" fill={paint} stroke="var(--chapter-deep)" strokeWidth="1.5"/><path d="M38 46h84v6H38Z" fill="var(--chapter-bright)" stroke="var(--chapter-deep)"/><path d="M45 38h8v62h-8Zm62 0h8v62h-8Z" fill={paint} stroke="var(--chapter-deep)" strokeWidth="1.2"/>
+    <g className="page-decoration-bow"><path d="M70 60h20v38H70Z" fill="#c4544a" stroke="#8e3030" strokeWidth="1.5"/><path d="M76 66h8v18h-8Z" fill="#fff8ea"/><path d="M78 40h4v20h-4Z" fill="#f3d79e" stroke="#bd955c"/></g>
+    <path className="page-decoration-flash" d="m92 30 2-7m4 9 6-4m-4 10 7 1" stroke="#c39345" strokeWidth="2"/>
    </g>}
    {page==='rsvp'&&<g className="page-decoration-toast">
     <g className="page-decoration-glass-left"><path d="m39 25 28-6 7 29q3 18-12 21-14 3-18-14Z" fill={light} stroke="#ba9c73" strokeWidth="1.6"/><path d="m45 40 25-5 4 15q1 15-12 18-12 2-16-13Z" fill="#e7b978" opacity=".8"/><path d="m62 69 5 25m-10 3 22-5" stroke="#ba9c73" strokeWidth="2.3"/><circle cx="57" cy="49" r="2" fill="#fff6df"/><circle cx="65" cy="56" r="2" fill="#fff6df"/></g>
