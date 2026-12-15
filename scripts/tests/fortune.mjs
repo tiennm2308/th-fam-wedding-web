@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import {validateBirthday, getBirthdayReading, FORTUNES} from '../../lib/fortune.ts';
+
+const today = new Date(2026, 11, 15, 0, 5);
+const invalid = (d, m, y, error = 'invalid') => assert.deepEqual(validateBirthday(d, m, y, today), {ok: false, error});
+invalid('', '1', '2000', 'required');
+invalid('1', ' ', '2000', 'required');
+for (const [d, m, y] of [['29','2','1900'],['29','2','2023'],['31','4','2000'],['0','1','2000'],['32','1','2000'],['1','0','2000'],['1','13','2000'],['1','1','1899'],['1.5','1','2000'],['1e1','1','2000'],['1','1','20'],['1','1','20000'],['１','1','2000'],['1','001','2000']]) invalid(d,m,y);
+assert.deepEqual(validateBirthday('29', '02', '2000', today), {ok: true, date: {day: 29, month: 2, year: 2000}});
+assert.deepEqual(validateBirthday(' 01 ', '1', '1900', today), {ok: true, date: {day: 1, month: 1, year: 1900}});
+assert.equal(validateBirthday('29','2','2024',today).ok, true);
+assert.equal(validateBirthday('15','12','2026',today).ok, true);
+invalid('16','12','2026','future');
+invalid('1','1','2027','future');
+assert.deepEqual(validateBirthday('1','1','2000',new Date(NaN)), {ok:false,error:'invalid'});
+
+// Every sign transition, including December/January wraparound and leap day.
+const boundaries = [
+  [1,19,'capricorn'],[1,20,'aquarius'],[2,18,'aquarius'],[2,19,'pisces'],
+  [3,20,'pisces'],[3,21,'aries'],[4,19,'aries'],[4,20,'taurus'],
+  [5,20,'taurus'],[5,21,'gemini'],[6,20,'gemini'],[6,21,'cancer'],
+  [7,22,'cancer'],[7,23,'leo'],[8,22,'leo'],[8,23,'virgo'],
+  [9,22,'virgo'],[9,23,'libra'],[10,22,'libra'],[10,23,'scorpio'],
+  [11,21,'scorpio'],[11,22,'sagittarius'],[12,21,'sagittarius'],[12,22,'capricorn'],
+  [1,1,'capricorn'],[12,31,'capricorn'],[2,29,'pisces'],
+];
+for(const [month,day,id] of boundaries) assert.equal(getBirthdayReading({day,month,year:2000}).zodiac.id,id);
+
+const reading = (day, month, year) => getBirthdayReading({day,month,year});
+assert.equal(reading(23,8,1990).number.value,5);
+assert.equal(reading(23,8,1990).calculation,'1 + 9 + 9 + 0 + 0 + 8 + 2 + 3 = 32 → 3 + 2 = 5');
+assert.equal(reading(8,1,2000).number.value,11);
+assert.equal(reading(29,9,2000).number.value,22);
+assert.equal(reading(4,1,1999).number.value,33);
+assert.equal(reading(9,1,1999).number.value,11);
+assert.equal(reading(12,8,1979).number.value,1);
+assert.throws(()=>reading(30,2,2000),RangeError);
+assert.throws(()=>reading(1,13,2000),RangeError);
+assert.throws(()=>reading(1,1,NaN),RangeError);
+
+const localized = value => {
+  for(const locale of ['vi','en','ja']) assert.ok(typeof value[locale]==='string'&&value[locale].trim().length>0, `Missing ${locale} copy`);
+};
+const allNumbers = new Set();
+const allSigns = new Set();
+for(let year=1900;year<=2026;year++) for(let month=1;month<=12;month++) {
+  const result=reading(1,month,year);
+  assert.ok([1,2,3,4,5,6,7,8,9,11,22,33].includes(result.number.value));
+  allNumbers.add(result.number.value);allSigns.add(result.zodiac.id);
+  localized(result.zodiac.name);localized(result.zodiac.trait);localized(result.number.title);localized(result.number.description);
+}
+assert.equal(allNumbers.size,12);assert.equal(allSigns.size,12);
+assert.ok(FORTUNES.length>=12);assert.equal(new Set(FORTUNES.map(item=>item.id)).size,FORTUNES.length);
+for(const item of FORTUNES){assert.ok(item.icon);localized(item.title);localized(item.message);localized(item.mission);}
+console.log('Birthday fortune: calendar/leap-day validation, local-date future checks, all zodiac boundaries, master-number reduction and three-language content passed.');
+
+// Omikuji draws: deterministic with a seeded generator, every level reachable, all copy localized.
+const {drawOmikuji,OMIKUJI_LEVELS,OMIKUJI_TWIST_WEIGHT,OMIKUJI_CATEGORIES,OMIKUJI_TWIST_MESSAGE,LUCKY_COLORS,LUCKY_ITEMS,LUCKY_DIRECTIONS,getCoupleMatch}=await import('../../lib/fortune.ts');
+assert.equal(OMIKUJI_TWIST_WEIGHT+OMIKUJI_LEVELS.reduce((s,l)=>s+l.weight,0),100);
+const seeded=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+assert.deepEqual(drawOmikuji(seeded(7)),drawOmikuji(seeded(7)));
+assert.equal(drawOmikuji(()=>0).twist,true);
+assert.equal(drawOmikuji(()=>0).level.id,'daikichi');
+assert.equal(drawOmikuji(()=>0.999999).level.id,'suekichi');
+assert.equal(drawOmikuji(()=>0.999999).number,100);
+assert.equal(drawOmikuji(()=>0).number,1);
+const seenLevels=new Set();let twists=0;const rand=seeded(42);
+for(let i=0;i<5000;i++){const d=drawOmikuji(rand);seenLevels.add(d.level.id);if(d.twist)twists++;
+ assert.ok(d.number>=1&&d.number<=100);assert.equal(d.lines.length,OMIKUJI_CATEGORIES.length);
+ for(const line of d.lines)assert.ok(line.category.lines.includes(line.text));}
+assert.equal(seenLevels.size,OMIKUJI_LEVELS.length);
+assert.ok(twists>150&&twists<500,`twist rate looks wrong: ${twists}`);
+localized(OMIKUJI_TWIST_MESSAGE);
+for(const l of OMIKUJI_LEVELS){assert.ok(l.kanji);localized(l.name);localized(l.message);}
+for(const c of OMIKUJI_CATEGORIES){assert.ok(c.kanji);localized(c.name);assert.ok(c.lines.length>=3);c.lines.forEach(localized);}
+for(const c of LUCKY_COLORS){assert.match(c.hex,/^#[0-9a-f]{6}$/);localized(c.name);}
+LUCKY_ITEMS.forEach(localized);LUCKY_DIRECTIONS.forEach(localized);
+for(let year=1900;year<=2026;year+=7)for(let month=1;month<=12;month++){const m=getCoupleMatch({day:month*2,month,year});assert.ok(m.percent>=88&&m.percent<=99);localized(m.title);}
+console.log('Omikuji: weighted levels, twist rate, seeded determinism and three-language copy passed.');

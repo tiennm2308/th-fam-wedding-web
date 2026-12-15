@@ -14,7 +14,7 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "build:pages": "vite build --config vite.pages.config.ts && node scripts/check-pages-artifact.mjs",
-    "test:pages": "node --experimental-strip-types scripts/tests/client-api.mjs && node scripts/tests/media-url.mjs"
+    "test:pages": "node --experimental-strip-types scripts/tests/client-api.mjs && node scripts/tests/media-url.mjs && node --experimental-strip-types --no-warnings scripts/tests/fortune.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

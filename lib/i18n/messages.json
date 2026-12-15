@@ -1450,5 +1450,145 @@
   "Thử lại đăng nhập": {
     "en": "Retry sign-in",
     "ja": "ログインを再試行"
+  },
+  "Gieo quẻ": {
+    "en": "Fortune",
+    "ja": "おみくじ"
+  },
+  "Gieo quẻ cầu may": {
+    "en": "Draw a lucky fortune",
+    "ja": "運だめしのおみくじ"
+  },
+  "Lắc ống quẻ thần đạo, xem cung hoàng đạo và nhận một nhiệm vụ vui ở tiệc cưới.": {
+    "en": "Shake a Shinto fortune box, meet your star sign and pick up a fun mission for the party.",
+    "ja": "おみくじ箱を振って、星座を占い、パーティーで楽しむミッションを受け取りましょう。"
+  },
+  "QUẺ THẦN ĐẠO · CUNG HOÀNG ĐẠO": {
+    "en": "SHRINE FORTUNE · STAR SIGNS",
+    "ja": "おみくじ · 星座占い"
+  },
+  "Gieo một quẻ cho ngày vui": {
+    "en": "Draw a fortune for the happy day",
+    "ja": "幸せな日に、おみくじをひとつ"
+  },
+  "Nhập ngày sinh, lắc ống quẻ và xem các vì sao (cùng Tiến & Hân) nhắn gì cho bạn hôm nay.": {
+    "en": "Enter your birthday, shake the box and see what the stars (and Tiến & Hân) have to tell you today.",
+    "ja": "誕生日を入れておみくじ箱を振ると、星たち（とTiến & Hân）から今日のメッセージが届きます。"
+  },
+  "Tên của bạn (không bắt buộc)": {
+    "en": "Your name (optional)",
+    "ja": "お名前（任意）"
+  },
+  "Để quẻ gọi tên bạn": {
+    "en": "So the fortune can call you by name",
+    "ja": "おみくじがお名前で呼びかけます"
+  },
+  "Ngày sinh": {
+    "en": "Birthday",
+    "ja": "生年月日"
+  },
+  "Ngày": {
+    "en": "Day",
+    "ja": "日"
+  },
+  "Tháng": {
+    "en": "Month",
+    "ja": "月"
+  },
+  "Năm": {
+    "en": "Year",
+    "ja": "年"
+  },
+  "Bạn nhập đủ ngày, tháng, năm sinh nhé.": {
+    "en": "Please fill in your day, month and year of birth.",
+    "ja": "生まれた年・月・日をすべて入力してください。"
+  },
+  "Ngày sinh này có vẻ chưa đúng. Bạn kiểm tra lại giúp mình nhé.": {
+    "en": "That birthday doesn’t look quite right. Could you check it?",
+    "ja": "この日付は正しくないようです。もう一度ご確認ください。"
+  },
+  "Bạn đến từ tương lai à? Chọn một ngày đã qua nhé.": {
+    "en": "Visiting from the future? Please pick a date that has already passed.",
+    "ja": "未来から来たのですか？過去の日付を選んでください。"
+  },
+  "Lắc ống quẻ": {
+    "en": "Shake the fortune box",
+    "ja": "おみくじを振る"
+  },
+  "Ngày sinh chỉ dùng để bói ngay trên máy của bạn: không lưu lại, không gửi đi đâu cả.": {
+    "en": "Your birthday is only used on your own device for this reading. It is never saved or sent anywhere.",
+    "ja": "生年月日はこの端末の中で占うためだけに使い、保存も送信もしません。"
+  },
+  "Đang lắc ống quẻ… thành tâm nghĩ về một điều thật vui nhé!": {
+    "en": "Shaking the box… think of something happy!",
+    "ja": "おみくじを振っています…楽しいことを思い浮かべてね！"
+  },
+  "đã rơi ra!": {
+    "en": "has dropped out!",
+    "ja": "が出ました！"
+  },
+  "Hung…?": {
+    "en": "Bad luck…?",
+    "ja": "凶…？"
+  },
+  "Khoan đã, hình như có gì đó sai sai…": {
+    "en": "Hang on, something seems a little off…",
+    "ja": "ちょっと待って、何かおかしいような…"
+  },
+  "CUNG HOÀNG ĐẠO": {
+    "en": "STAR SIGN",
+    "ja": "星座"
+  },
+  "SỐ CHỦ ĐẠO": {
+    "en": "LIFE PATH NUMBER",
+    "ja": "運命数"
+  },
+  "Số chủ đạo": {
+    "en": "Life path number",
+    "ja": "運命数"
+  },
+  "BÙA MAY MẮN HÔM NAY": {
+    "en": "TODAY’S LUCKY CHARMS",
+    "ja": "今日のラッキーアイテム"
+  },
+  "Màu": {
+    "en": "Colour",
+    "ja": "色"
+  },
+  "Vật": {
+    "en": "Item",
+    "ja": "もの"
+  },
+  "Hướng": {
+    "en": "Direction",
+    "ja": "方角"
+  },
+  "NHIỆM VỤ TẠI TIỆC": {
+    "en": "PARTY MISSION",
+    "ja": "パーティーのミッション"
+  },
+  "Độ hợp vía với Tiến & Hân": {
+    "en": "Vibe match with Tiến & Hân",
+    "ja": "Tiến & Hânとの相性"
+  },
+  "Lắc thêm quẻ nữa": {
+    "en": "Shake again",
+    "ja": "もう一度引く"
+  },
+  "Đã chép quẻ ✓": {
+    "en": "Fortune copied ✓",
+    "ja": "コピーしました ✓"
+  },
+  "Chép quẻ để khoe": {
+    "en": "Copy to show off",
+    "ja": "おみくじをコピーして自慢する"
+  },
+  "Đổi ngày sinh": {
+    "en": "Change birthday",
+    "ja": "生年月日を変える"
+  },
+  "Trò chơi cho vui, không phải lời tiên tri thật. Ở đám cưới thì quẻ nào cũng là quẻ tốt!": {
+    "en": "Just for fun, not a real prophecy. At a wedding, every fortune is a good one!",
+    "ja": "お遊びのおみくじで、本当の予言ではありません。結婚式では、どのおみくじも大吉です！"
   }
 }
