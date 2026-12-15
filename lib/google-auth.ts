@@ -5,8 +5,10 @@ export {GOOGLE_ADMIN_EMAIL, type GoogleUser} from './google-token';
 
 export const googlePrivateHeaders = {'Cache-Control': 'private, no-store, max-age=0', Vary: 'Cookie, Authorization, Origin, X-Wedding-Owner'};
 
+export const DEFAULT_GOOGLE_CLIENT_ID = '387356015497-n11t8ho14oojjft7obvd36dlieuj151r.apps.googleusercontent.com';
+
 export function getGoogleClientId(): string | null {
-  const value = (env as unknown as Record<string, string | undefined>).GOOGLE_CLIENT_ID?.trim();
+  const value = ((env as unknown as Record<string, string | undefined>).GOOGLE_CLIENT_ID || DEFAULT_GOOGLE_CLIENT_ID).trim();
   return value && /^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(value) ? value : null;
 }
 export function googleCookieName(req: Request, kind: 'session' | 'nonce'): string {
