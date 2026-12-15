@@ -3,9 +3,123 @@ export type Localized = {vi: string; en: string; ja: string};
 export type Birthday = {day: number; month: number; year: number};
 export type BirthdayValidation = {ok: true; date: Birthday} | {ok: false; error: 'required' | 'invalid' | 'future'};
 type Zodiac = {id: string; symbol: string; name: Localized; trait: Localized};
-type NumberReading = {value: number; label: string; title: Localized; description: Localized};
+type NumberReading = NumerologyProfile & {value: LifePathNumber; label: string};
 export type Fortune = {id: string; icon: string; title: Localized; message: Localized; mission: Localized};
 const text = (vi: string, en: string, ja: string): Localized => ({vi, en, ja});
+
+export type LifePathNumber = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 22;
+export type NumerologyProfile = {
+  title: Localized;
+  keywords: Localized;
+  description: Localized;
+  advice: Localized;
+  luckyNumbers: number[];
+  color: {hex: string; name: Localized};
+  item: Localized;
+};
+
+export const NUMEROLOGY: Record<LifePathNumber, NumerologyProfile> = {
+  2: {
+    title: text('Người hòa giải giàu trực giác', 'The intuitive peacemaker', '直感豊かな調停役'),
+    keywords: text('Trực giác · Tinh tế · Hợp tác', 'Intuition · Sensitivity · Cooperation', '直感 · 繊細さ · 協調'),
+    description: text('Số 2 sống bằng cảm nhận: bạn đọc được không khí trong phòng trước khi ai lên tiếng, giỏi kết nối và giữ hòa khí. Điều cần học là đừng chỉ lo cảm xúc của người khác mà quên mất mình.', 'Number 2 lives by feel: you sense the mood of a room before anyone speaks, and you are great at connecting people and keeping the peace. The lesson is to care for your own feelings too, not only everyone else’s.', '2の人は感覚で生きるタイプ。誰かが話す前に場の空気を読み取り、人をつなぎ、和を保つのが得意です。他人の気持ちだけでなく、自分の気持ちも大切にするのが課題。'),
+    advice: text('Hôm nay hãy là người kéo hai bàn tiệc lại gần nhau một chút.', 'Today, be the one who brings two tables a little closer together.', '今日は、ふたつのテーブルを少し近づける役になって。'),
+    luckyNumbers: [2, 11, 20],
+    color: {hex: '#f4a261', name: text('Cam đào', 'Peach orange', 'ピーチオレンジ')},
+    item: text('Một đôi ly cụng nhau', 'A pair of clinking glasses', '乾杯するペアグラス'),
+  },
+  3: {
+    title: text('Người sáng tạo có óc hài hước', 'The witty creator', 'ユーモアあふれるクリエイター'),
+    keywords: text('Trí tuệ · Sáng tạo · Lạc quan', 'Intellect · Creativity · Optimism', '知性 · 創造性 · 楽観'),
+    description: text('Số 3 thiên về tư duy: nhanh nhạy, nhiều ý tưởng và có duyên kể chuyện. Bạn dễ chán khi mọi thứ lặp lại và đôi khi suy nghĩ hơi nhiều, nên cần biết lúc nào thì dừng lại để tận hưởng.', 'Number 3 leads with the mind: quick, full of ideas and a natural storyteller. Repetition bores you and you can overthink, so learn when to stop and simply enjoy.', '3の人は頭で動くタイプ。頭の回転が速く、アイデア豊富で話し上手。繰り返しに飽きやすく考えすぎることもあるので、立ち止まって楽しむ時間も大切に。'),
+    advice: text('Kể một chuyện vui về cô dâu chú rể, loại kể trước đám đông được nha.', 'Tell a funny story about the couple, the kind that is safe for a crowd.', '新郎新婦の楽しいエピソードをひとつ。みんなの前で話せるものをね。'),
+    luckyNumbers: [3, 12, 21],
+    color: {hex: '#f2c94c', name: text('Vàng nắng', 'Sunshine yellow', 'サンシャインイエロー')},
+    item: text('Chiếc micro chúc mừng', 'The toast microphone', 'スピーチのマイク'),
+  },
+  4: {
+    title: text('Người xây nền vững chãi', 'The steady builder', '堅実な土台づくりの人'),
+    keywords: text('Thực tế · Kỷ luật · Đáng tin', 'Practical · Disciplined · Reliable', '現実的 · 規律 · 信頼'),
+    description: text('Số 4 thích mọi thứ rõ ràng và có kế hoạch; làm gì cũng chắc tay nên rất được tin cậy. Đôi lúc bạn hơi cứng nhắc và ngại thay đổi, thử để chỗ cho một chút bất ngờ nhé.', 'Number 4 likes clarity and a plan; you do things properly, so people trust you. You can be a little rigid and wary of change, so leave some room for surprises.', '4の人は明確さと計画を好み、何事も丁寧なので信頼されます。少し頑固で変化が苦手なところも。ちょっとした驚きを受け入れる余白を。'),
+    advice: text('Giúp một vị khách tìm đúng bàn của họ.', 'Help a guest find the right table.', 'ゲストが自分の席を見つけるお手伝いを。'),
+    luckyNumbers: [4, 13, 22],
+    color: {hex: '#7fb069', name: text('Xanh lá non', 'Fresh green', 'フレッシュグリーン')},
+    item: text('Sơ đồ bàn tiệc', 'The seating chart', '席次表'),
+  },
+  5: {
+    title: text('Người yêu tự do và trải nghiệm', 'The free-spirited explorer', '自由を愛する冒険家'),
+    keywords: text('Tự do · Cảm xúc · Trải nghiệm', 'Freedom · Feeling · Experience', '自由 · 感情 · 経験'),
+    description: text('Số 5 học bằng trải nghiệm: thích cái mới, ghét bị gò bó và có nguồn cảm xúc dồi dào, dễ lan năng lượng cho người khác. Bài học của bạn là kiên nhẫn và đi đến cùng với điều mình chọn.', 'Number 5 learns by doing: you love the new, dislike being boxed in and carry lots of feeling that rubs off on others. Your lesson is patience and seeing your choices through.', '5の人は体験から学ぶタイプ。新しいことが好きで縛られるのが苦手、豊かな感情で周りを元気にします。忍耐強く、選んだことを最後までやり抜くのが課題。'),
+    advice: text('Thử món lạ nhất trên bàn tiệc hôm nay.', 'Try the most unusual dish on the table today.', '今日はテーブルで一番珍しい料理に挑戦して。'),
+    luckyNumbers: [5, 14, 23],
+    color: {hex: '#5b9bd5', name: text('Xanh da trời', 'Sky blue', '空色')},
+    item: text('Tấm vé cho chuyến đi tiếp theo', 'A ticket for the next trip', '次の旅のチケット'),
+  },
+  6: {
+    title: text('Người của yêu thương và trách nhiệm', 'The caring heart', '愛と責任の人'),
+    keywords: text('Yêu thương · Trách nhiệm · Thẩm mỹ', 'Love · Responsibility · Taste', '愛情 · 責任感 · 美的センス'),
+    description: text('Số 6 có trái tim ấm, hay chăm lo cho người xung quanh và có gu thẩm mỹ riêng. Bạn dễ ôm việc vào mình và lo thay cho người khác, nên nhớ rằng nhận lại sự quan tâm cũng là điều tốt.', 'Number 6 has a warm heart, looks after everyone and has a good eye for beauty. You tend to take on too much and worry for others, so remember that receiving care is good too.', '6の人は温かい心の持ち主で、周りの世話を焼き、美しいものを見る目があります。抱え込みすぎて人の分まで心配しがちなので、優しさを受け取ることも忘れずに。'),
+    advice: text('Hỏi han một vị khách lớn tuổi trong bàn của bạn.', 'Check in on an older guest at your table.', '同じテーブルの年配のゲストに声をかけて。'),
+    luckyNumbers: [6, 15, 24],
+    color: {hex: '#4b5d9b', name: text('Xanh chàm', 'Indigo', '藍色')},
+    item: text('Bó hoa cưới', 'The bridal bouquet', 'ブーケ'),
+  },
+  7: {
+    title: text('Người học từ trải nghiệm', 'The thoughtful seeker', '経験から学ぶ探求者'),
+    keywords: text('Chiêm nghiệm · Độc lập · Sâu sắc', 'Reflection · Independence · Depth', '内省 · 自立 · 深さ'),
+    description: text('Số 7 trưởng thành qua chính những gì mình đi qua: thích tìm hiểu tận gốc và có góc nhìn rất riêng. Bạn hay giữ chuyện trong lòng, nên thỉnh thoảng hãy cho người thân cùng chia sẻ.', 'Number 7 grows through what life puts you through: you dig to the root of things and see the world your own way. You keep a lot inside, so let the people close to you share the load now and then.', '7の人は自分の経験を通して成長します。物事を根本まで探り、独自の視点を持っています。心にしまい込みがちなので、ときには身近な人に打ち明けて。'),
+    advice: text('Chia sẻ một bài học về tình yêu mà bạn thấy đáng nhớ, nếu bạn muốn.', 'Share one lesson about love you have found worth keeping, if you like.', 'よかったら、心に残っている恋愛の教訓をひとつ。'),
+    luckyNumbers: [7, 16, 25],
+    color: {hex: '#9b7fc8', name: text('Tím oải hương', 'Lavender violet', 'ラベンダーバイオレット')},
+    item: text('Cuốn sổ lưu bút', 'The guestbook', 'ゲストブック'),
+  },
+  8: {
+    title: text('Người độc lập, bản lĩnh', 'The independent achiever', '自立した実力者'),
+    keywords: text('Tự chủ · Bản lĩnh · Tổ chức', 'Self-reliance · Strength · Organisation', '自立 · 強さ · 統率力'),
+    description: text('Số 8 mạnh mẽ, có óc tổ chức và kinh doanh, thích tự quyết định cuộc đời mình. Đôi khi bạn ngại mở lòng hoặc ngại nhờ giúp đỡ; để người khác đồng hành cũng là một kiểu bản lĩnh.', 'Number 8 is strong, organised and business-minded, and likes to steer their own life. You can find it hard to open up or ask for help; letting others walk with you is strength too.', '8の人は力強く、組織力とビジネス感覚があり、自分の人生を自分で決めたいタイプ。心を開いたり頼ったりするのが苦手なことも。誰かと一緒に歩むのも強さです。'),
+    advice: text('Nâng ly chúc cho “dự án” chung đầu tiên của cô dâu chú rể.', 'Raise a glass to the couple’s first joint “project”.', '新郎新婦の初めての共同「プロジェクト」に乾杯を。'),
+    luckyNumbers: [8, 17, 26],
+    color: {hex: '#e8879a', name: text('Hồng phấn', 'Rose pink', 'ローズピンク')},
+    item: text('Phong bì đỏ', 'A red envelope', '赤いご祝儀袋'),
+  },
+  9: {
+    title: text('Người lý tưởng, sống vì mọi người', 'The big-hearted idealist', 'みんなのために生きる理想家'),
+    keywords: text('Nhân ái · Lý tưởng · Trách nhiệm', 'Compassion · Ideals · Responsibility', '博愛 · 理想 · 責任'),
+    description: text('Số 9 có tầm nhìn rộng, muốn mọi người cùng tốt lên và hay đứng ra gánh vác. Bạn dễ ôm đồm và đặt kỳ vọng cao, nên hãy dành cho mình những phút nghỉ ngơi thật sự.', 'Number 9 sees the bigger picture, wants everyone to do well and often steps up to carry the load. You can take on too much and expect a lot, so give yourself real time to rest.', '9の人は視野が広く、みんなが良くなることを願い、率先して役目を引き受けます。抱え込みやすく期待も高いので、本当の休息を自分に。'),
+    advice: text('Rủ cả bàn chụp chung một tấm ảnh.', 'Gather your whole table for one group photo.', 'テーブルのみんなで集合写真を一枚。'),
+    luckyNumbers: [9, 18, 27],
+    color: {hex: '#d4af37', name: text('Vàng champagne', 'Champagne gold', 'シャンパンゴールド')},
+    item: text('Ly champagne', 'A champagne flute', 'シャンパングラス'),
+  },
+  10: {
+    title: text('Người linh hoạt, dễ thích nghi', 'The adaptable all-rounder', '柔軟で適応力のある人'),
+    keywords: text('Thích nghi · Tự tin · Cân bằng', 'Adaptability · Confidence · Balance', '適応力 · 自信 · バランス'),
+    description: text('Số 10 xoay xở nhanh trước mọi thay đổi, hòa nhập tốt ở nơi mới và biết giữ cân bằng. Vì làm được nhiều thứ nên bạn dễ bị phân tán; chọn một hướng rõ ràng sẽ giúp bạn tỏa sáng hơn.', 'Number 10 adapts fast, fits in anywhere and keeps things balanced. Because you can do so much, you may scatter your energy; picking a clear direction helps you shine.', '10の人は変化への対応が早く、新しい場所にもすぐなじみ、バランス感覚に優れています。何でもできる分、気が散りやすいので、方向を一つに決めるともっと輝けます。'),
+    advice: text('Bắt chuyện với một người bạn chưa quen trong bàn.', 'Start a conversation with someone at your table you haven’t met.', 'テーブルの初対面の人に話しかけてみて。'),
+    luckyNumbers: [1, 10, 19],
+    color: {hex: '#b23a48', name: text('Đỏ rượu vang', 'Wine red', 'ワインレッド')},
+    item: text('Tấm thiệp mời', 'The invitation card', '招待状'),
+  },
+  11: {
+    title: text('Người truyền cảm hứng bằng trực giác', 'The inspiring intuitive', '直感で人を励ます人'),
+    keywords: text('Trực giác · Tâm linh · Truyền cảm hứng', 'Intuition · Spirit · Inspiration', '直感 · 精神性 · インスピレーション'),
+    description: text('Số 11 là số Master, nhạy cảm và có trực giác rất mạnh; ở cạnh bạn, người khác thường thấy được an ủi và có thêm động lực. Năng lượng lớn đi kèm áp lực lớn, nên hãy học cách thả lỏng.', 'Number 11 is a Master Number: sensitive, with strong intuition; people often feel comforted and motivated around you. Big energy brings big pressure, so learn to let go a little.', '11はマスターナンバー。繊細で直感が鋭く、そばにいる人は励まされ、やる気をもらえます。大きなエネルギーには大きなプレッシャーも。力を抜くことを覚えて。'),
+    advice: text('Viết một lời chúc thật lòng vào sổ lưu bút.', 'Write a heartfelt wish in the guestbook.', 'ゲストブックに心からのメッセージを。'),
+    luckyNumbers: [2, 11, 29],
+    color: {hex: '#b8c4d6', name: text('Bạc ánh trăng', 'Moonlight silver', 'ムーンシルバー')},
+    item: text('Ngọn nến lung linh', 'A glowing candle', 'ゆらめくキャンドル'),
+  },
+  22: {
+    title: text('Bậc thầy kiến tạo', 'The master builder', 'マスタービルダー'),
+    keywords: text('Kiến tạo · Tầm nhìn · Kỷ luật', 'Building · Vision · Discipline', '創造 · ビジョン · 規律'),
+    description: text('22/4 là số Master, kết hợp ước mơ lớn với sự thực tế của số 4: bạn biến ý tưởng thành điều làm được và có khả năng dẫn dắt người khác. Đừng tự đặt lên vai mình quá nhiều áp lực nhé.', '22/4 is a Master Number that pairs big dreams with the practicality of 4: you turn ideas into things that work and can lead others. Don’t put too much pressure on your own shoulders.', '22/4はマスターナンバー。大きな夢と4の現実性を兼ね備え、アイデアを形にし、人を導く力があります。自分に重圧をかけすぎないで。'),
+    advice: text('Góp một ý tưởng cho chuyến trăng mật của cô dâu chú rể.', 'Pitch one idea for the couple’s honeymoon.', '新郎新婦のハネムーンにアイデアをひとつ。'),
+    luckyNumbers: [4, 13, 22],
+    color: {hex: '#e9967a', name: text('Hồng san hô', 'Coral', 'コーラル')},
+    item: text('Chiếc bánh cưới nhiều tầng', 'The tiered wedding cake', '何段ものウエディングケーキ'),
+  },
+};
+
 
 function daysInMonth(month: number, year: number): number {
   const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
@@ -38,19 +152,6 @@ const ZODIAC: Zodiac[] = [
   {id: 'sagittarius', symbol: '♐', name: text('Nhân Mã', 'Sagittarius', 'いて座'), trait: text('Vai vui hôm nay: sưu tầm một ý tưởng cho chuyến đi chung tiếp theo.', 'Your playful role today: collect one idea for your next shared adventure.', '今日の楽しい役割は、次の一緒の旅に向けてアイデアを集める人。')},
 ];
 
-const NUMBER_COPY: Record<number, {title: Localized; description: Localized}> = {
-  2: {title: text('Bạn đồng hành', 'The companion', 'すてきな相棒'), description: text('Rủ một người cùng làm điều gì đó nho nhỏ. Niềm vui chia đôi thường lại thành gấp đôi.', 'Invite someone to share a small moment. Joy has a way of growing when shared.', '小さな楽しみに誰かを誘ってみて。分け合う喜びは、いつの間にか大きくなる。')},
-  3: {title: text('Người thắp tiếng cười', 'The smile maker', '笑顔を咲かせる人'), description: text('Cho phép mình hơi ngố một chút. Một kiểu tạo dáng vui cũng đủ để lưu một kỷ niệm.', 'Let yourself be a little silly. A playful pose is already a memory worth keeping.', '少しおちゃめになってみよう。楽しいポーズひとつで、残したい思い出になる。')},
-  4: {title: text('Người xây tổ ấm', 'The cozy builder', 'ぬくもりをつくる人'), description: text('Gom những điều nhỏ mà bạn trân trọng. Sự quan tâm được xây nên từ những việc rất đời thường.', 'Collect the little things you cherish. Care is built from ordinary, thoughtful gestures.', '大切にしたい小さなことを集めて。思いやりは、日々のささやかな行動から。')},
-  5: {title: text('Người rủ rê khám phá', 'The adventure buddy', '冒険のおとも'), description: text('Thử một món mới, một góc chụp mới, một câu chuyện mới. Cùng đi là có thêm điều để nhớ.', 'Try a new bite, a new photo angle, or a new conversation. Exploring together makes memories.', '新しい味、写真の角度、おしゃべりに挑戦。一緒に試すと、思い出も増えていく。')},
-  6: {title: text('Người chăm chút', 'The thoughtful friend', '気づかいの名人'), description: text('Gửi một lời cảm ơn thật cụ thể. Đôi khi được nhìn thấy sự cố gắng của mình là điều ấm áp nhất.', 'Offer a specific thank-you. Having a small effort noticed can feel wonderfully warm.', '「何がうれしかったか」を添えてありがとう。気づいてもらえるだけで、心が温まる。')},
-  7: {title: text('Người lắng nghe', 'The gentle listener', 'やさしい聞き手'), description: text('Để một câu chuyện được kể hết trước khi đáp lời. Lắng nghe cũng là một cách cùng lớn lên.', 'Let someone finish their story before you reply. Listening is one way to grow together.', '返事をする前に、話を最後まで聞いてみて。耳を傾けることも、一緒に育つ一歩。')},
-  8: {title: text('Người biến ý tưởng thành việc', 'The idea starter', 'アイデアを形に'), description: text('Chọn một việc nhỏ có thể làm ngay cho người bạn quý. Không cần hoành tráng để trở nên đáng nhớ.', 'Choose one small thing you can do for someone you appreciate. Memorable need not mean grand.', '大切な人のために、今できる小さなことをひとつ。特別な思い出に、大げさな準備はいらない。')},
-  9: {title: text('Người trao điều tốt', 'The kindness sharer', 'やさしさのおすそ分け'), description: text('Chia sẻ một lời khen không cần dịp đặc biệt. Những điều tốt lành cũng thích được chuyền tay.', 'Share a compliment without waiting for an occasion. Good things enjoy being passed along.', '特別な日でなくても、素敵だと思ったことを伝えて。やさしさは、おすそ分けできる。')},
-  10: {title: text('Người thích nghi linh hoạt', 'The flexible adapter', '柔軟なチャレンジャー'), description: text('Đổi kế hoạch phút chót cũng không sao, bạn xoay được hết. Hôm nay thử nhận lời một lời rủ rê bất ngờ xem.', 'Last-minute changes? You roll with them. Today, say yes to one unexpected invitation.', '急な予定変更もへっちゃら。今日は思いがけないお誘いにひとつ乗ってみて。')},
-  11: {title: text('Đốm sáng truyền cảm hứng', 'A little spark', 'ひらめきの光'), description: text('Viết lại một ý tưởng khiến bạn mỉm cười. Biết đâu đó là khởi đầu cho một hoạt động chung thật vui.', 'Write down an idea that makes you smile. It could become a lovely shared activity.', '思わず笑顔になるアイデアをメモしてみて。一緒に楽しむきっかけになるかも。')},
-  22: {title: text('Người dệt giấc mơ', 'The dream weaver', '夢を編む人'), description: text('Một mong muốn chung, một bước nhỏ đầu tiên. Rủ người thương cùng thử và cùng điều chỉnh nhé.', 'Take one small step toward a shared wish. Invite someone you love to try and learn with you.', '一緒の願いへ、小さな一歩。大切な人を誘って、試しながら育てていこう。')},
-};
 
 export function getBirthdayReading(date: Birthday): {zodiac: Zodiac; number: NumberReading; calculation: string} {
   if (!Number.isInteger(date.year) || date.year < 1900 || date.year > 9999 || !Number.isInteger(date.month) || date.month < 1 || date.month > 12 || !Number.isInteger(date.day) || date.day < 1 || date.day > daysInMonth(date.month, date.year)) throw new RangeError('Invalid birthday');
@@ -64,7 +165,8 @@ export function getBirthdayReading(date: Birthday): {zodiac: Zodiac; number: Num
     value = nextDigits.reduce((sum, digit) => sum + digit, 0);
     calculation += ` → ${nextDigits.join(' + ')} = ${value}`;
   }
-  return {zodiac: ZODIAC[index], number: {value, label: value === 22 ? '22/4' : String(value), ...NUMBER_COPY[value]}, calculation};
+  const lifePath = value as LifePathNumber;
+  return {zodiac: ZODIAC[index], number: {value: lifePath, label: lifePath === 22 ? '22/4' : String(lifePath), ...NUMEROLOGY[lifePath]}, calculation};
 }
 
 export const FORTUNES: Fortune[] = [
@@ -85,13 +187,12 @@ export const FORTUNES: Fortune[] = [
 export type OmikujiLevelId = 'super' | 'daikichi' | 'chukichi' | 'shokichi' | 'kichi' | 'suekichi';
 export type OmikujiLevel = {id: OmikujiLevelId; kanji: string; name: Localized; message: Localized; weight: number};
 export type OmikujiCategory = {id: string; kanji: string; name: Localized; lines: Localized[]};
-export type LuckyColor = {hex: string; name: Localized};
 export type OmikujiDraw = {
   number: number;
   level: OmikujiLevel;
   twist: boolean;
   lines: {category: OmikujiCategory; text: Localized}[];
-  lucky: {color: LuckyColor; item: Localized; direction: Localized};
+  lucky: {direction: Localized};
   quest: Fortune;
 };
 
@@ -139,24 +240,6 @@ export const OMIKUJI_CATEGORIES: OmikujiCategory[] = [
   ]},
 ];
 
-export const LUCKY_COLORS: LuckyColor[] = [
-  {hex: '#efb8c2', name: text('Hồng phấn', 'Blush pink', '桜色')},
-  {hex: '#a8c4a2', name: text('Xanh xô thơm', 'Sage green', '若草色')},
-  {hex: '#e2c68f', name: text('Vàng champagne', 'Champagne gold', 'シャンパンゴールド')},
-  {hex: '#9c4f50', name: text('Đỏ rượu vang', 'Wine red', 'ワインレッド')},
-  {hex: '#b4a4d6', name: text('Tím oải hương', 'Lavender', 'ラベンダー')},
-  {hex: '#f6efdf', name: text('Trắng ngà', 'Ivory', 'アイボリー')},
-  {hex: '#f4b48f', name: text('Cam đào', 'Peach', 'ピーチ')},
-  {hex: '#9fc7e3', name: text('Xanh da trời', 'Sky blue', '空色')},
-];
-export const LUCKY_ITEMS: Localized[] = [
-  text('Một ly nước có đá leng keng', 'A drink with clinking ice', '氷がカランと鳴る飲み物'),
-  text('Tấm thiệp mời của Tiến & Hân', 'Tiến & Hân’s invitation card', 'TiếnとHânの招待状'),
-  text('Chiếc khăn ăn gấp hình thiên nga', 'A swan-folded napkin', '白鳥の形に折ったナプキン'),
-  text('Điện thoại còn đầy pin', 'A fully charged phone', '充電満タンのスマホ'),
-  text('Một viên kẹo cưới', 'A wedding sweet', 'ウェディングキャンディ'),
-  text('Nụ cười lộ răng khểnh', 'A big, toothy smile', '歯を見せた満面の笑み'),
-];
 export const LUCKY_DIRECTIONS: Localized[] = [
   text('Hướng sân khấu', 'Towards the stage', 'ステージの方角'),
   text('Hướng bàn tráng miệng', 'Towards the dessert table', 'デザートテーブルの方角'),
@@ -187,7 +270,7 @@ export function drawOmikuji(random: () => number = Math.random): OmikujiDraw {
     level,
     twist,
     lines: OMIKUJI_CATEGORIES.map(category => ({category, text: pick(category.lines, random)})),
-    lucky: {color: pick(LUCKY_COLORS, random), item: pick(LUCKY_ITEMS, random), direction: pick(LUCKY_DIRECTIONS, random)},
+    lucky: {direction: pick(LUCKY_DIRECTIONS, random)},
     quest: pick(FORTUNES, random),
   };
 }
@@ -235,6 +318,7 @@ export type ShareSummary = {
   locale: Locale; stick: number; kanji: string; levelName: string; levelId: OmikujiLevelId;
   twist?: boolean; couple?: boolean; loveLine?: string;
   zodiacSymbol: string; zodiacName: string; lifeNumber: number | string;
+  luckyNumbers?: number[]; luckyColor?: string;
   mission: string; match: number; url: string; name?: string;
 };
 
@@ -285,18 +369,25 @@ export function shareCaption(s: ShareSummary): string {
   const who = s.name?.trim();
   const love = s.loveLine?.split(/(?<=[.!?。！？])\s*/)[0]?.replace(/[.。]$/, '');
   const pickFrom = <T,>(list: T[]) => list[s.stick % list.length];
+  const lucky = s.luckyNumbers?.length ? s.luckyNumbers.join(' · ') : '';
+  const color = s.luckyColor ?? '';
+  const luckyLine = !lucky ? '' : s.locale === 'ja'
+    ? `\nラッキーナンバー：${lucky}${color ? `、ラッキーカラー：${color}` : ''} 🍀`
+    : s.locale === 'en'
+      ? `\nLucky numbers: ${lucky}${color ? `, lucky colour: ${color.toLowerCase()}` : ''} 🍀`
+      : `\nSố may mắn: ${lucky}${color ? `, màu hợp vía: ${color.toLocaleLowerCase('vi')}` : ''} 🍀`;
   if (s.locale === 'ja') return pickFrom([
-    `TiếnとHânの結婚式でおみくじを引いたら「${s.kanji}」でした。${reaction}\n${s.zodiacName}・運命数${s.lifeNumber}の今日のミッションは『${s.mission.replace(/。$/, '')}』だそうです。\n新郎新婦との相性は${s.match}%！あなたも引いてみて👇\n${s.url}\n${tags}`,
-    `${who ? who + 'の' : ''}おみくじ結果：第${s.stick}番「${s.kanji}」${s.zodiacSymbol}\n${love ? `恋愛運には「${love}」って。` : ''}${reaction}\n誕生日を入れるだけで引けます👇\n${s.url}\n${tags}`,
+    `TiếnとHânの結婚式でおみくじを引いたら「${s.kanji}」でした。${reaction}\n${s.zodiacName}・運命数${s.lifeNumber}の今日のミッションは『${s.mission.replace(/。$/, '')}』だそうです。${luckyLine}\n新郎新婦との相性は${s.match}%！あなたも引いてみて👇\n${s.url}\n${tags}`,
+    `${who ? who + 'の' : ''}おみくじ結果：第${s.stick}番「${s.kanji}」${s.zodiacSymbol}\n${love ? `恋愛運には「${love}」って。` : ''}${reaction}${luckyLine}\n誕生日を入れるだけで引けます👇\n${s.url}\n${tags}`,
   ]);
   if (s.locale === 'en') return pickFrom([
-    `Drew a fortune at Tiến & Hân’s wedding and got ${s.kanji} (${s.levelName}), and honestly, ${reaction}\nAs a ${s.zodiacName} with life path number ${s.lifeNumber}, my mission today is to ${lowerFirst(s.mission)}.\nApparently I’m a ${s.match}% vibe match with the couple. Try yours 👇\n${s.url}\n${tags}`,
-    `${who ? who + '’s' : 'My'} wedding fortune: stick No. ${s.stick}, ${s.kanji} ${s.zodiacSymbol}\n${love ? `The love section says: “${love}.” ` : ''}Verdict: ${reaction}\nIt takes ten seconds, just pop in your birthday 👇\n${s.url}\n${tags}`,
+    `Drew a fortune at Tiến & Hân’s wedding and got ${s.kanji} (${s.levelName}), and honestly, ${reaction}\nAs a ${s.zodiacName} with life path number ${s.lifeNumber}, my mission today is to ${lowerFirst(s.mission)}.${luckyLine}\nApparently I’m a ${s.match}% vibe match with the couple. Try yours 👇\n${s.url}\n${tags}`,
+    `${who ? who + '’s' : 'My'} wedding fortune: stick No. ${s.stick}, ${s.kanji} ${s.zodiacSymbol}\n${love ? `The love section says: “${love}.” ` : ''}Verdict: ${reaction}${luckyLine}\nIt takes ten seconds, just pop in your birthday 👇\n${s.url}\n${tags}`,
   ]);
-  if (s.couple) return `Tự gieo quẻ ở đám cưới của chính mình và… ra ${s.kanji} ${s.levelName}, ${reaction}\nCả nhà vào gieo thử một quẻ lấy hên với tụi mình nha 👇\n${s.url}\n${tags}`;
+  if (s.couple) return `Tự gieo quẻ ở đám cưới của chính mình và… ra ${s.kanji} ${s.levelName}, ${reaction}${luckyLine}\nCả nhà vào gieo thử một quẻ lấy hên với tụi mình nha 👇\n${s.url}\n${tags}`;
   return pickFrom([
-    `Đi ăn cưới Tiến & Hân mà được ống quẻ phán ${s.kanji} ${s.levelName}, ${reaction}\nCung ${s.zodiacName}, số chủ đạo ${s.lifeNumber} theo thần số học như mình thì nhiệm vụ hôm nay là ${lowerFirst(s.mission)}.\nAi chưa gieo thì vào thử đi, vui lắm 👇\n${s.url}\n${tags}`,
-    `Ủa ai cho mình quẻ ${s.levelName} vậy trời 🤭 Ống quẻ nhà Tiến & Hân bảo mình hợp vía với cô dâu chú rể tới ${s.match}%${love ? `, còn dặn thêm: “${love}.”` : '.'}\nNhập ngày sinh là gieo được liền nè 👇\n${s.url}\n${tags}`,
-    `${who ? who + ' vừa' : 'Vừa'} lắc ra quẻ số ${s.stick}: ${s.kanji} ${s.levelName} ${s.zodiacSymbol} Nói chung là ${reaction}\nNhiệm vụ được giao: ${lowerFirst(s.mission)}. Chắc phải làm thật quá 😂\nGieo một quẻ lấy hên cùng tụi mình nhé 👇\n${s.url}\n${tags}`,
+    `Đi ăn cưới Tiến & Hân mà được ống quẻ phán ${s.kanji} ${s.levelName}, ${reaction}\nCung ${s.zodiacName}, số chủ đạo ${s.lifeNumber} theo thần số học như mình thì nhiệm vụ hôm nay là ${lowerFirst(s.mission)}.${luckyLine}\nAi chưa gieo thì vào thử đi, vui lắm 👇\n${s.url}\n${tags}`,
+    `Ủa ai cho mình quẻ ${s.levelName} vậy trời 🤭 Ống quẻ nhà Tiến & Hân bảo mình hợp vía với cô dâu chú rể tới ${s.match}%${love ? `, còn dặn thêm: “${love}.”` : '.'}${luckyLine}\nNhập ngày sinh là gieo được liền nè 👇\n${s.url}\n${tags}`,
+    `${who ? who + ' vừa' : 'Vừa'} lắc ra quẻ số ${s.stick}: ${s.kanji} ${s.levelName} ${s.zodiacSymbol} Nói chung là ${reaction}\nNhiệm vụ được giao: ${lowerFirst(s.mission)}. Chắc phải làm thật quá 😂${luckyLine}\nGieo một quẻ lấy hên cùng tụi mình nhé 👇\n${s.url}\n${tags}`,
   ]);
 }

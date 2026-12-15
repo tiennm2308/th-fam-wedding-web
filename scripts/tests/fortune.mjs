@@ -53,14 +53,15 @@ for(let year=1900;year<=2026;year++) for(let month=1;month<=12;month++) {
   const result=reading(1,month,year);
   assert.ok([2,3,4,5,6,7,8,9,10,11,22].includes(result.number.value));
   allNumbers.add(result.number.value);allSigns.add(result.zodiac.id);
-  localized(result.zodiac.name);localized(result.zodiac.trait);localized(result.number.title);localized(result.number.description);
+  localized(result.zodiac.name);localized(result.zodiac.trait);for(const k of ['title','keywords','description','advice','item'])localized(result.number[k]);localized(result.number.color.name);assert.match(result.number.color.hex,/^#[0-9a-f]{6}$/);
+  assert.equal(result.number.luckyNumbers.length,3);for(const n of result.number.luckyNumbers){let r=n;while(r>11&&r!==22)r=String(r).split('').reduce((a,b)=>a+ +b,0);const root=v=>{while(v>9)v=String(v).split('').reduce((a,b)=>a+ +b,0);return v};assert.equal(root(n),root(result.number.value),`${n} vs ${result.number.value}`)}
 }
 assert.equal(allNumbers.size,11);assert.equal(allSigns.size,12);
 assert.ok(FORTUNES.length>=12);assert.equal(new Set(FORTUNES.map(item=>item.id)).size,FORTUNES.length);
 for(const item of FORTUNES){assert.ok(item.icon);localized(item.title);localized(item.message);localized(item.mission);}
 console.log('Birthday fortune: calendar/leap-day validation, local-date future checks, all zodiac boundaries, master-number reduction and three-language content passed.');
 
-const {drawOmikuji,OMIKUJI_LEVELS,OMIKUJI_TWIST_WEIGHT,OMIKUJI_CATEGORIES,OMIKUJI_TWIST_MESSAGE,LUCKY_COLORS,LUCKY_ITEMS,LUCKY_DIRECTIONS,getCoupleMatch}=await import('../../lib/fortune.ts');
+const {drawOmikuji,OMIKUJI_LEVELS,OMIKUJI_TWIST_WEIGHT,OMIKUJI_CATEGORIES,OMIKUJI_TWIST_MESSAGE,LUCKY_DIRECTIONS,getCoupleMatch}=await import('../../lib/fortune.ts');
 assert.equal(OMIKUJI_TWIST_WEIGHT+OMIKUJI_LEVELS.reduce((s,l)=>s+l.weight,0),100);
 const seeded=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
 assert.deepEqual(drawOmikuji(seeded(7)),drawOmikuji(seeded(7)));
@@ -78,8 +79,7 @@ assert.ok(twists>150&&twists<500,`twist rate looks wrong: ${twists}`);
 localized(OMIKUJI_TWIST_MESSAGE);
 for(const l of OMIKUJI_LEVELS){assert.ok(l.kanji);localized(l.name);localized(l.message);}
 for(const c of OMIKUJI_CATEGORIES){assert.ok(c.kanji);localized(c.name);assert.ok(c.lines.length>=3);c.lines.forEach(localized);}
-for(const c of LUCKY_COLORS){assert.match(c.hex,/^#[0-9a-f]{6}$/);localized(c.name);}
-LUCKY_ITEMS.forEach(localized);LUCKY_DIRECTIONS.forEach(localized);
+LUCKY_DIRECTIONS.forEach(localized);
 for(let year=1900;year<=2026;year+=7)for(let month=1;month<=12;month++){const m=getCoupleMatch({day:month*2,month,year});assert.ok(m.percent>=88&&m.percent<=99);localized(m.title);}
 console.log('Omikuji: weighted levels, twist rate, seeded determinism and three-language copy passed.');
 
@@ -89,8 +89,9 @@ for(const n of ['','Tiên Tri','Hằng','Thân','Khánh']) assert.equal(isCouple
 localized(COUPLE_LEVEL.name);localized(COUPLE_LEVEL.message);SHAKE_LINES.forEach(localized);
 assert.equal(streakMessage(2),null);for(const n of [3,5,7,20])localized(streakMessage(n));
 for(const locale of ['vi','en','ja'])for(let stick=1;stick<=6;stick++)for(const extra of [{},{twist:true},{couple:true}]){
- const c=shareCaption({locale,stick,kanji:'大吉',levelName:'Đại Cát',levelId:'daikichi',zodiacSymbol:'♌',zodiacName:'Sư Tử',lifeNumber:5,mission:'Chào một người bạn chưa trò chuyện hôm nay.',match:97,url:'https://e.x/#funnygame',name:'An',loveLine:'Tim bạn đang mở cửa.',...extra});
+ const c=shareCaption({locale,stick,kanji:'大吉',levelName:'Đại Cát',levelId:'daikichi',zodiacSymbol:'♌',zodiacName:'Sư Tử',lifeNumber:5,mission:'Chào một người bạn chưa trò chuyện hôm nay.',match:97,url:'https://e.x/#funnygame',name:'An',loveLine:'Tim bạn đang mở cửa.',luckyNumbers:[5,14,23],luckyColor:'Xanh da trời',...extra});
+ assert.ok(c.includes('5 · 14 · 23'),c);
  assert.ok(c.includes('https://e.x/#funnygame'),c);assert.ok(c.includes('#TienHanWedding')&&c.includes('#LoiHen'),c);
- assert.ok(!/undefined|null|\.\./.test(c),c);assert.ok(c.split('\n').length>=3&&c.length<420,c);}
+ assert.ok(!/undefined|null|\.\./.test(c),c);assert.ok(c.split('\n').length>=3&&c.length<520,c);}
 assert.notEqual(shareCaption({locale:'vi',stick:1,kanji:'吉',levelName:'Cát',levelId:'kichi',zodiacSymbol:'♈',zodiacName:'Bạch Dương',lifeNumber:1,mission:'M.',match:90,url:'u'}),shareCaption({locale:'vi',stick:2,kanji:'吉',levelName:'Cát',levelId:'kichi',zodiacSymbol:'♈',zodiacName:'Bạch Dương',lifeNumber:1,mission:'M.',match:90,url:'u'}));
 console.log('Fortune extras: couple easter egg, shake lines, streaks and share captions passed.');

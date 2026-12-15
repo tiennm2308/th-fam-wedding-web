@@ -1543,18 +1543,6 @@
     "en": "Life path number",
     "ja": "運命数"
   },
-  "BÙA MAY MẮN HÔM NAY": {
-    "en": "TODAY’S LUCKY CHARMS",
-    "ja": "今日のラッキーアイテム"
-  },
-  "Màu": {
-    "en": "Colour",
-    "ja": "色"
-  },
-  "Vật": {
-    "en": "Item",
-    "ja": "もの"
-  },
   "Hướng": {
     "en": "Direction",
     "ja": "方角"
@@ -1682,5 +1670,25 @@
   "SỐ CHỦ ĐẠO · THẦN SỐ HỌC": {
     "en": "LIFE PATH · NUMEROLOGY",
     "ja": "運命数 · 数秘術"
+  },
+  "Gợi ý tại tiệc": {
+    "en": "At the party",
+    "ja": "パーティーでのヒント"
+  },
+  "BÙA MAY MẮN THEO THẦN SỐ HỌC": {
+    "en": "LUCKY CHARMS BY NUMEROLOGY",
+    "ja": "数秘術のラッキーアイテム"
+  },
+  "Số may mắn": {
+    "en": "Lucky numbers",
+    "ja": "ラッキーナンバー"
+  },
+  "Màu may mắn": {
+    "en": "Lucky colour",
+    "ja": "ラッキーカラー"
+  },
+  "Vật may mắn": {
+    "en": "Lucky item",
+    "ja": "ラッキーアイテム"
   }
 }
