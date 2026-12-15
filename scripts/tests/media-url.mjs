@@ -35,8 +35,6 @@ for (const invalidBase of [
   "https://cdn.example.test?token=private", "https://cdn.example.test#fragment", "/relative",
 ]) assert.equal(resolveMediaUrl(photo, invalidBase), "", invalidBase);
 
-// Exercise the actual content contract: nested film posters/chapter images,
-// album photos and hero images can remain logical paths in the code repository.
 const content = JSON.parse(readFileSync(new URL("../../public/content/wedding.json", import.meta.url)));
 let mediaPaths = 0;
 function check(value) {
@@ -52,7 +50,6 @@ function check(value) {
 check(content);
 assert.ok(mediaPaths > 0);
 
-// NEXT_PUBLIC_* is a build-time setting; read it before importing the module.
 for (const configured of ["https://cdn.example.test", ""]) {
   const probe = spawnSync(process.execPath, ["--input-type=module", "-e",
     'import {resolveMediaUrl} from "./lib/media-url.mjs"; process.stdout.write(resolveMediaUrl("/media/photo.jpg"));'],

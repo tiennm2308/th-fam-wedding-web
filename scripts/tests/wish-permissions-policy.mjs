@@ -1,6 +1,3 @@
-// Route-level authorization tests with an isolated in-memory D1 double.
-// getGoogleUser is stubbed only in this test loader. No test identity path exists in the app.
-// The separate google test verifies the cryptographic trust boundary for that helper.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
@@ -95,7 +92,6 @@ assert.equal(visible.find(row => row.id === 'account-B').canManage, false);
 assert.equal(visible.find(row => row.id === 'legacy').canManage, false);
 assert.ok(visible.every(row => !('googleId' in row) && !('ownerHash' in row)), 'Private owner references cannot leak from public GET.');
 
-// Account posts must bind the verified subject, ignoring an existing anonymous cookie.
 const cookie = '__Host-wedding_wish_owner=' + 'a'.repeat(64);
 const posted = await api.POST(request('POST', {name: 'Account post', message: 'Created while signed in with Google.'}, {Cookie: cookie}));
 assert.equal(posted.status, 201);
@@ -118,7 +114,6 @@ assert.equal((await api.DELETE(request('DELETE', {id: 'account-B'}))).status, 20
 assert.equal((await adminApi.DELETE(request('DELETE', {kind: 'wishes', id: 'legacy'}))).status, 200, 'Legacy moderation route accepts verified Google admin without requiring the unrelated old token.');
 assert.ok(rows.has('account-A') && rows.has(postedId), 'Moderation changes only the selected records.');
 assert.equal((await api.DELETE(request('DELETE', {id: 'missing'}))).status, 404);
-// Pages capabilities replace third-party cookies, without changing existing owners.
 identity = null;
 const pages = requestPolicy.WEDDING_FRONTEND_ORIGIN;
 const capability = 'b'.repeat(64), otherCapability = 'c'.repeat(64);
@@ -139,7 +134,6 @@ assert.equal((await api.POST(request('POST', {name: 'Expired', message: 'Expired
 for (const bad of ['https://evil.invalid', 'https://tiennm2308.github.io.evil.invalid', 'null', '']) {
   assert.equal((await api.PATCH(request('PATCH', {id: externalId, ...changes}, {...external, Origin: bad}))).status, 403);
 }
-// The original site still reads the old HttpOnly owner cookie and can manage its posts.
 const legacyPost = await api.POST(request('POST', {name: 'Original site', message: 'Old cookie ownership remains valid.'}, {Cookie: cookie}));
 assert.equal(legacyPost.status, 201);
 const legacyId = (await legacyPost.json()).id;

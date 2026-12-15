@@ -1,4 +1,3 @@
-// A local, playful birthday reading. No storage, network or prediction service.
 export type Locale = 'vi' | 'en' | 'ja';
 export type Localized = {vi: string; en: string; ja: string};
 export type Birthday = {day: number; month: number; year: number};
@@ -19,16 +18,11 @@ export function validateBirthday(day: string, month: string, year: string, today
   if (!/^\d{1,2}$/.test(parts[0]) || !/^\d{1,2}$/.test(parts[1]) || !/^\d{4}$/.test(parts[2])) return {ok: false, error: 'invalid'};
   const date = {day: Number(parts[0]), month: Number(parts[1]), year: Number(parts[2])};
   if (!Number.isFinite(today.getTime()) || date.year < 1900 || date.month < 1 || date.month > 12 || date.day < 1 || date.day > daysInMonth(date.month, date.year)) return {ok: false, error: 'invalid'};
-  // Compare calendar fields in the visitor's local day, without parsing an ISO
-  // birthday into UTC (which can silently move the day in some time zones).
   const key = (value: Birthday) => value.year * 10000 + value.month * 100 + value.day;
   if (key(date) > key({year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate()})) return {ok: false, error: 'future'};
   return {ok: true, date};
 }
 
-// Conventional fixed tropical date ranges, deliberately not an exact birth chart.
-// Boundary reference: https://www.farmersalmanac.com/what-is-your-zodiac-sign
-// All descriptions below are original party-game copy, not personality assessments.
 const ZODIAC: Zodiac[] = [
   {id: 'capricorn', symbol: '♑', name: text('Ma Kết', 'Capricorn', 'やぎ座'), trait: text('Vai vui hôm nay: người biến “hay là…” thành một kế hoạch đi chơi thật dễ thương.', 'Your playful role today: turn “what if…” into a lovely little outing.', '今日の楽しい役割は、「今度行こう」を小さなお出かけ計画にする人。')},
   {id: 'aquarius', symbol: '♒', name: text('Bảo Bình', 'Aquarius', 'みずがめ座'), trait: text('Vai vui hôm nay: đạo diễn một kiểu tạo dáng mà cả bàn chưa từng thử.', 'Your playful role today: direct a group pose nobody has tried before.', '今日の楽しい役割は、みんなが初めて挑戦する写真ポーズの監督さん。')},
@@ -89,10 +83,6 @@ export const FORTUNES: Fortune[] = [
   {id: 'together', icon: '🎀', title: text('Quẻ thêm một người bạn', 'One more friendly face', '友だちの輪の札'), message: text('Hôm nay, “người quen của người quen” cũng có thể thành người cùng bạn cười thật to.', 'Today, a friend of a friend can simply become someone to share a good laugh with.', '今日は、友だちの友だちが、一緒に笑い合う仲間になるかも。'), mission: text('Giới thiệu hai người bạn nghĩ sẽ có chuyện hay để kể nhau.', 'Introduce two people you think would enjoy a conversation.', 'おしゃべりが合いそうなふたりを紹介してみよう。')},
 ];
 
-// ---------------------------------------------------------------------------
-// Omikuji (おみくじ): a playful Shinto-shrine style paper fortune for the party.
-// Every outcome is friendly; even the rare 凶 is immediately swapped for 大吉.
-// ---------------------------------------------------------------------------
 export type OmikujiLevelId = 'super' | 'daikichi' | 'chukichi' | 'shokichi' | 'kichi' | 'suekichi';
 export type OmikujiLevel = {id: OmikujiLevelId; kanji: string; name: Localized; message: Localized; weight: number};
 export type OmikujiCategory = {id: string; kanji: string; name: Localized; lines: Localized[]};
@@ -114,7 +104,6 @@ export const OMIKUJI_LEVELS: OmikujiLevel[] = [
   {id: 'kichi', kanji: '吉', weight: 16, name: text('Cát', 'Blessing', '吉（きち）'), message: text('Một ngày ổn áp, nhiều tiếng cười, rất đáng để nâng ly.', 'A solid day full of laughter, well worth a toast.', '笑いがたくさんの、乾杯したくなる安定の一日。')},
   {id: 'suekichi', kanji: '末吉', weight: 11, name: text('Mạt Cát', 'Future Blessing', '末吉（すえきち）'), message: text('May mắn đến muộn mà ngọt, giống món chè cuối tiệc.', 'Luck that arrives late but sweet, like dessert at the end of the feast.', '幸運は少し遅れて、宴の最後のデザートのように甘くやってきます。')},
 ];
-/** Chance (out of 100) that the paper first reads 凶 and is then upgraded. */
 export const OMIKUJI_TWIST_WEIGHT = 6;
 export const OMIKUJI_TWIST_MESSAGE = text(
   'Ơ… quẻ Hung? Không được! Hôm nay là ngày cưới, mọi quẻ xấu đều được cô dâu chú rể đổi ngay thành Đại Cát.',
@@ -179,7 +168,6 @@ export const LUCKY_DIRECTIONS: Localized[] = [
 
 const pick = <T,>(items: readonly T[], random: () => number): T => items[Math.min(items.length - 1, Math.floor(random() * items.length))];
 
-/** Draw a paper fortune. `random` must return numbers in [0, 1). */
 export function drawOmikuji(random: () => number = Math.random): OmikujiDraw {
   const total = OMIKUJI_TWIST_WEIGHT + OMIKUJI_LEVELS.reduce((sum, level) => sum + level.weight, 0);
   let roll = random() * total;
@@ -205,7 +193,6 @@ export function drawOmikuji(random: () => number = Math.random): OmikujiDraw {
   };
 }
 
-/** A tongue-in-cheek "vibe match" with the couple: always between 88% and 99%. */
 export function getCoupleMatch(date: Birthday): {percent: number; title: Localized} {
   const percent = 88 + ((date.day * 7 + date.month * 13 + date.year) % 12);
   const title = percent >= 98

@@ -15,7 +15,6 @@ assert.equal(resolveLocale(null,['en-US'],'Asia/Ho_Chi_Minh'),'vi');
 assert.equal(resolveLocale(null,['vi-VN'],'Europe/Paris'),'en');
 assert.equal(resolveLocale('VN',['en-US'],'Asia/Tokyo'),'vi');
 
-// Exercise persistence with isolated browser storage adapters, without touching real preferences.
 const unavailable=()=>{throw new Error('Storage unavailable')};
 function memoryStorage(initial={}){
  const values=new Map(Object.entries(initial));

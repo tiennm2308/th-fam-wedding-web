@@ -1,9 +1,7 @@
-/* Omikuji fortune game on the #funnygame page: shrine red, lavender and paper. */
 .fortune-teller{--shrine:#b8453c;--shrine-deep:#8e3030;--gold:#c9a063;max-width:900px;margin:15px auto 80px;padding:45px 25px 35px;text-align:center;border:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate;
  background:radial-gradient(ellipse at 15% 5%,#e4d7f0aa,transparent 55%),radial-gradient(ellipse at 90% 70%,#f4d6bd99,transparent 55%),#f7efe9}
 .fortune-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
-/* Form */
 .fortune-form{max-width:520px;margin:auto;animation:soft-rise .6s both}
 .fortune-torii{width:96px;height:64px;fill:var(--shrine);margin:0 auto 14px;display:block;animation:fortune-bob 4s ease-in-out infinite}
 .fortune-form h2{font-size:44px;margin:12px 0}.fortune-intro{font-size:16px;color:#786655;margin:0 auto 28px}
@@ -20,7 +18,6 @@
 .fortune-go span{display:inline-block;transition:transform .3s}.fortune-go:hover span{transform:rotate(-12deg) scale(1.2)}
 .fortune-privacy{display:block;margin-top:16px;font-size:12px;color:var(--muted)}
 
-/* Shaking the omikuji box */
 .omikuji-stage{position:relative;min-height:380px;padding-top:40px}
 .omikuji-box{position:relative;display:block;width:120px;height:250px;margin:0 auto;transform-origin:50% 90%}
 .omikuji-body{position:absolute;left:0;right:0;bottom:0;height:185px;border-radius:14px 14px 10px 10px;z-index:2;display:grid;place-items:center;
@@ -37,7 +34,6 @@
 .phase-shaking .omikuji-sound{animation:omikuji-pop .64s ease-out infinite}.phase-shaking .s2{animation-delay:.32s}.phase-shaking .s3{animation-delay:.16s}
 .omikuji-stage p{font-size:17px;margin-top:30px;color:#786655}.omikuji-stage p b{color:var(--shrine-deep);font-size:22px;font-family:var(--serif)}
 
-/* Paper fortune */
 .fortune-result{position:relative;z-index:2}
 .omikuji-paper{position:relative;max-width:560px;margin:0 auto;padding:22px 30px 30px;background:#fffdf6;border:1px solid #d8c4a7;box-shadow:0 20px 45px #6e48331f;;background-image:radial-gradient(ellipse at 50% 0,#fbeee0,transparent 60%);animation:omikuji-unroll .9s cubic-bezier(.3,.9,.3,1) both}
 .omikuji-paper:before,.omikuji-paper:after{content:'';position:absolute;left:-8px;right:-8px;height:12px;background:linear-gradient(#c4544a,#8e3030);border-radius:6px}
@@ -58,7 +54,6 @@
 .omikuji-lines dt{display:flex;flex-direction:column;color:var(--shrine-deep)}.omikuji-lines dt b{font:600 20px var(--serif)}.omikuji-lines dt small{font-size:10px;letter-spacing:1px;color:var(--muted)}
 .omikuji-lines dd{margin:0;font-size:15px;align-self:center}
 
-/* Reading cards */
 .fortune-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:34px 0 0;text-align:left}
 .fortune-card{position:relative;padding:22px 22px 20px;background:#fffbf4;border:1px solid #e0d0bb;border-radius:6px;box-shadow:0 8px 20px #6e483310;animation:fortune-card-in .6s calc(1.4s + var(--i)*.15s) cubic-bezier(.2,1.2,.4,1) both;transition:transform .25s,box-shadow .25s}
 .fortune-card:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 14px 28px #6e48331d}
@@ -71,7 +66,6 @@
 .fortune-lucky small{min-width:46px;font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
 .fortune-swatch{order:3;width:20px;height:20px;border-radius:50%;border:1px solid #0002;box-shadow:0 0 0 3px #fff}
 
-/* Vibe meter */
 .fortune-meter{max-width:520px;margin:34px auto 0;animation:soft-rise .6s 2s both}
 .fortune-meter-value{font:600 64px/1 var(--serif);color:var(--shrine);margin:6px 0 10px}.fortune-meter-value b{font-weight:600}
 .fortune-meter-track{height:12px;border-radius:12px;background:#eadfcf;overflow:hidden}
@@ -81,7 +75,6 @@
 .fortune-actions .button{font-size:14px}.fortune-actions .text-link{background:none;border:0;cursor:pointer;font:inherit;font-size:14px;color:var(--wine);padding:6px 0;border-bottom:1px solid currentColor}
 .fortune-teller .gift-demo-note{position:relative;z-index:2}
 
-/* Falling sakura during the reveal */
 .fortune-sakura{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .fortune-sakura i{position:absolute;top:-20px;width:12px;height:16px;background:radial-gradient(ellipse at 30% 30%,#fde3ea,#efb0c0);border-radius:12px 1px 12px 1px;opacity:.8;animation:fortune-sakura-fall linear infinite}
 .fortune-sakura i:nth-child(3n){width:9px;height:12px;background:radial-gradient(ellipse,#f3ecfb,#c8b6e3)}

@@ -22,7 +22,6 @@ export async function GET(req: Request) {
   const oldNonce = readGoogleCookie(req, 'nonce');
   const nonce = oldNonce && /^[a-f0-9]{64}$/.test(oldNonce) ? oldNonce : newNonce();
   const user = await getGoogleUser(req);
-  // Reuse an unexpired cookie so a session refresh never breaks an open popup.
   return json({configured: true, clientId, nonce, user}, 200, nonce === oldNonce ? [] : [googleCookie(req, 'nonce', nonce, 600)]);
 }
 

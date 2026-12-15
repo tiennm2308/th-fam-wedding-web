@@ -10,7 +10,6 @@ const LanguageContext=createContext<{locale:Locale;t:Translate;setLocale:(locale
 export const useLanguage=()=>useContext(LanguageContext);
 
 export function LanguageProvider({children}:{children:ReactNode}){
- // Keep the first render language-neutral; restore the saved choice before showing children.
  const [locale,update]=useState<Locale|null>(null);
  const manual=useRef(false);
  useLayoutEffect(()=>{

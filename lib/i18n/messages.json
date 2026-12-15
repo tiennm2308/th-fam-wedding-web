@@ -1590,5 +1590,21 @@
   "Trò chơi cho vui, không phải lời tiên tri thật. Ở đám cưới thì quẻ nào cũng là quẻ tốt!": {
     "en": "Just for fun, not a real prophecy. At a wedding, every fortune is a good one!",
     "ja": "お遊びのおみくじで、本当の予言ではありません。結婚式では、どのおみくじも大吉です！"
+  },
+  "Bạn đã hủy đăng nhập Google.": {
+    "en": "You cancelled the Google sign-in.",
+    "ja": "Googleログインがキャンセルされました。"
+  },
+  "Đang chuẩn bị liên kết đăng nhập…": {
+    "en": "Preparing the sign-in link…",
+    "ja": "ログイン用リンクを準備しています…"
+  },
+  "Đang xác minh tài khoản Google…": {
+    "en": "Verifying your Google account…",
+    "ja": "Googleアカウントを確認しています…"
+  },
+  "Bạn sẽ được chuyển sang trang đăng nhập của Google. Đăng nhập xong, trang sẽ tự quay lại đây để bạn sửa hoặc xóa lời chúc.": {
+    "en": "You will be taken to Google’s sign-in page. After signing in, you’ll come straight back here to edit or delete the message.",
+    "ja": "Googleのログインページへ移動します。ログイン後は自動でこのページに戻り、メッセージを編集・削除できます。"
   }
 }

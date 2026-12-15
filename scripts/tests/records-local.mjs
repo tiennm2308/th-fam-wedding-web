@@ -1,5 +1,3 @@
-// Integration checks for the local preview only. Never point this script at production.
-// All mutations target two uniquely named synthetic records and clean them up afterward.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -87,8 +85,6 @@ async function csvRows(kind, filename) {
 }
 
 async function remove(kind, id, options = {}) {
-  // Wishes now use the submitting browser's ownership cookie. The legacy admin
-  // token continues to manage participation, but cannot bypass Google moderation.
   return request(kind === 'wishes' ? '/api/wishes' : '/api/admin', {method: 'DELETE', body: {kind, id}, ...options});
 }
 
@@ -159,8 +155,6 @@ try {
 } catch (error) {
   failure = error;
 } finally {
-  // Discover by the exact random names even if a POST succeeded before a failed assertion.
-  // Never remove pre-existing local records or call the production site.
   for (const kind of attemptedKinds) {
     try {
       const expectedName = kind === 'responses' ? responseName : wishName;

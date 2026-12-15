@@ -1,5 +1,3 @@
-// Kept separate from the Worker environment so verification can be tested with
-// locally signed fixtures. Production callers never accept caller-supplied keys.
 export const GOOGLE_ADMIN_EMAIL = 'tiennm2308@gmail.com';
 export type GoogleUser = {id: string; email: string; isAdmin: boolean};
 export type GoogleJwk = JsonWebKey & {kid?: string; alg?: string; use?: string};

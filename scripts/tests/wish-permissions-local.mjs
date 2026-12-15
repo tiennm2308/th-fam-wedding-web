@@ -1,5 +1,3 @@
-// Integration checks against the hardcoded LOCAL preview only.
-// Every mutation targets records created by this run; their owners clean up afterward.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -65,7 +63,6 @@ async function create(visitor, label) {
     method: 'POST',
     body: {
       name, message: `Dữ liệu thử ${run}; chúc hai bạn luôn lắng nghe và cùng trưởng thành.`,
-      // These untrusted fields must not grant admin or choose an existing row ID.
       email: 'tiennm2308@gmail.com', isAdmin: true, ownerId: 'admin', id: 'client-selected-id',
     },
   });
@@ -151,7 +148,6 @@ try {
 } catch (error) {
   failure = error;
 } finally {
-  // Only the IDs returned by this run are ever cleanup targets; no admin deletion is used.
   for (const {visitor, id} of created) {
     try {
       const response = await visitor.request('/api/wishes', {method: 'DELETE', body: {id}});

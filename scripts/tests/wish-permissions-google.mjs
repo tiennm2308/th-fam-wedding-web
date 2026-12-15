@@ -1,4 +1,3 @@
-// Cryptographic verification fixtures only. These synthetic keys are never configured on a server.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';

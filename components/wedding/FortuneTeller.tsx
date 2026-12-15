@@ -3,8 +3,6 @@ import {useEffect,useRef,useState,type CSSProperties,type FormEvent,type ReactNo
 import {useLanguage} from './Language';
 import {validateBirthday,getBirthdayReading,drawOmikuji,getCoupleMatch,OMIKUJI_TWIST_MESSAGE,type Birthday,type OmikujiDraw} from '../../lib/fortune';
 
-// A playful omikuji (Shinto paper fortune) + zodiac reading. Nothing typed here
-// leaves the browser: no storage, no network.
 type Phase='form'|'shaking'|'stick'|'reveal';
 const ERRORS={
  required:'Bạn nhập đủ ngày, tháng, năm sinh nhé.',
@@ -41,15 +39,15 @@ export default function FortuneTeller({motion}:{motion:boolean}){
  const reading=birthday?getBirthdayReading(birthday):null;
  const match=birthday?getCoupleMatch(birthday):null;
 
- // Count the "vibe match" meter up once the final fortune is on screen.
+ const target=match?.percent??0;
  useEffect(()=>{
-  if(phase!=='reveal'||!twistDone||!match)return;
-  let start=0;const target=match.percent,duration=animated()?1500:0;
+  if(phase!=='reveal'||!twistDone||!target)return;
+  const duration=motion&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?1500:0;
+  let start=0;
   const step=(now:number)=>{if(!start)start=now;const p=duration?Math.min(1,(now-start)/duration):1;setMeter(Math.round(target*(1-Math.pow(1-p,3))));if(p<1)frame.current=requestAnimationFrame(step)};
   frame.current=requestAnimationFrame(step);
   return()=>cancelAnimationFrame(frame.current);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
- },[phase,twistDone,match?.percent]);
+ },[phase,twistDone,target,motion]);
 
  useEffect(()=>{if(phase==='reveal')heading.current?.focus({preventScroll:true})},[phase]);
 
@@ -122,7 +120,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
   try{
    if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:lines});return}
    await navigator.clipboard.writeText(lines);setCopied(true);later(()=>setCopied(false),2500);
-  }catch{/* The visitor closed the share sheet, or the clipboard is unavailable. */}
+  }catch{ }
  }
 
  const dateFields:Record<'day'|'month'|'year',ReactNode>={

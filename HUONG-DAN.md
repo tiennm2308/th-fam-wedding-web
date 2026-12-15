@@ -44,7 +44,7 @@ Dùng trang Thiệp mời, nhập tên khách rồi bấm sao chép liên kết.
 
 Yêu cầu Node >=22.13 và npm. Chạy `npm ci` rồi `npm run build:pages` để tạo giao diện tĩnh trong `dist-pages/`. Giao diện dùng base `/th-fam-wedding-web/`; trang quản trị ở `/th-fam-wedding-web/admin/`. Biến `NEXT_PUBLIC_API_BASE_URL` chọn origin HTTPS của backend; `NEXT_PUBLIC_MEDIA_BASE_URL` chọn nguồn media. Không đặt token/mật khẩu vào các biến `NEXT_PUBLIC_*`.
 
-Để phát triển backend, áp dụng các migration SQL chưa chạy trong `drizzle/` theo README-STARTER.md rồi chạy `npm run dev`. Chỉ dùng `npm run db:generate` khi thay schema. Local và production có hai cơ sở dữ liệu riêng. Build/triển khai backend qua Sites bằng `npm run build`.
+Để phát triển backend, áp dụng các migration SQL chưa chạy trong `drizzle/` theo hướng dẫn trong README.md rồi chạy `npm run dev`. Chỉ dùng `npm run db:generate` khi thay schema. Local và production có hai cơ sở dữ liệu riêng. Build/triển khai backend qua Sites bằng `npm run build`.
 
 Bản hoàn thiện được chuyển sang public theo yêu cầu: khách không cần đăng nhập ChatGPT. Trang quản trị vẫn yêu cầu mã riêng. Ngày cưới, địa điểm, câu chuyện, ảnh và video thật vẫn cần được bổ sung.
 

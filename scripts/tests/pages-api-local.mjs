@@ -1,5 +1,3 @@
-// Integration check for the built Worker on LOOPBACK ONLY. Never production.
-// Creates one synthetic wish and one RSVP; both are removed in finally.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const port = process.env.WEDDING_TEST_PORT || '5174';

@@ -11,7 +11,6 @@ export function isRecordKind(value: unknown): value is RecordKind {
 
 export function csvCell(value: unknown): string {
   let text = String(value ?? '');
-  // Spreadsheet apps may ignore initial whitespace/control characters before a formula.
   if (/^[\s\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]*[=+\-@]/u.test(text)) text = "'" + text;
   return '"' + text.replace(/"/g, '""') + '"';
 }

@@ -10,7 +10,6 @@ export function getGoogleClientId(): string | null {
   return value && /^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(value) ? value : null;
 }
 export function googleCookieName(req: Request, kind: 'session' | 'nonce'): string {
-  // __Host- prevents another subdomain from injecting the production cookie.
   const prefix = new URL(req.url).protocol === 'https:' ? '__Host-' : '';
   return prefix + 'wedding_google_' + kind;
 }
@@ -39,7 +38,6 @@ export async function getGoogleUser(req: Request): Promise<GoogleUser | null> {
       return {id, email, isAdmin};
     } catch {return null;}
   }
-  // A forged/foreign origin can never borrow the original site's cookie session.
   const origin = req.headers.get('origin');
   if ((origin && origin !== new URL(req.url).origin) || req.headers.get('sec-fetch-site') === 'cross-site') return null;
   const token = readGoogleCookie(req, 'session');

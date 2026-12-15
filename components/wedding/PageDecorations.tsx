@@ -3,7 +3,6 @@ import {useId} from 'react';
 
 const pages=['story','gallery','films','invitation','wishes','funnygame','rsvp'];
 
-/** Decorative chapter illustrations. No labels or controls are hidden inside them. */
 export default function PageDecorations({page}:{page:string}){
  const id=useId().replace(/:/g,'');
  if(!pages.includes(page))return null;

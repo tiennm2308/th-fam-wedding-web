@@ -7,14 +7,11 @@ const worker = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const blocked = apiRequestGate(request);
     if (blocked) return blocked;
-    // Country-level edge metadata only; no GPS prompt or external geolocation service.
     if(new URL(request.url).pathname === '/api/locale') {
       const country = (request as Request & {cf?:{country?:string}}).cf?.country || request.headers.get('CF-IPCountry');
       return withApiCors(request, Response.json({country:typeof country==='string'?country:null},{headers:{'Cache-Control':'private, no-store','Vary':'Accept-Language'}}));
     }
     let binding = ctx.props?.CONNECTORS;
-    // Local preview emulates the same request-scoped capability. This branch and
-    // the auxiliary service binding are absent from production builds.
     if (import.meta.env.DEV && !binding && env.CONNECTORS) {
       const preview = env.CONNECTORS;
       const expiresAt = Date.now() + 60_000;

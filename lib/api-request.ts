@@ -1,4 +1,3 @@
-// GitHub Pages uses explicit bearer capabilities, never third-party cookies.
 export const WEDDING_FRONTEND_ORIGIN = 'https://tiennm2308.github.io';
 export const OWNER_HEADER = 'X-Wedding-Owner';
 const methods: Record<string, string[]> = {
@@ -41,7 +40,6 @@ export function withApiCors(req: Request, response: Response): Response {
     headers.set('Access-Control-Allow-Origin', req.headers.get('origin')!);
     headers.set('Access-Control-Expose-Headers', 'Content-Disposition');
   }
-  // No Access-Control-Allow-Credentials: cross-site clients use credentials: omit.
   return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
 }
 export function apiRequestGate(req: Request): Response | null {

@@ -4,8 +4,6 @@ import { readFileSync, lstatSync } from 'node:fs';
 import { dirname, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Validate the actual proposed Git tree, including files added with git add -f.
-// A private manifest stays outside the repository; only its path is passed here.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 if (args.length && !(args.length === 2 && args[0] === '--manifest')) {

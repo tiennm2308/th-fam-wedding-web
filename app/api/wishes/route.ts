@@ -35,7 +35,6 @@ async function viewer(req: Request): Promise<Viewer> {
   return {ownerHash, googleId: user?.id ?? null, isAdmin: user?.isAdmin === true};
 }
 function isOwner(current: Viewer, ownership: {ownerHash: string | null; googleId: string | null}) {
-  // Account-bound posts never fall back to a shared browser's anonymous capability.
   if (ownership.googleId) return current.googleId === ownership.googleId;
   return Boolean(ownership.ownerHash && current.ownerHash === ownership.ownerHash);
 }
@@ -77,7 +76,6 @@ export async function POST(req: Request) {
     const token = user ? null : (ownerToken(req) ?? randomToken());
     const id = crypto.randomUUID();
     const db = getDb();
-    // D1 batch is transactional: the post and its ownership must be stored together.
     await db.batch([
       db.insert(wishes).values({id, ...content, createdAt: new Date().toISOString()}),
       db.insert(wishOwnership).values({wishId: id, ownerHash: token ? await hashToken(token) : null, googleId: user?.id ?? null}),
@@ -99,8 +97,6 @@ async function change(req: Request, deleting: boolean) {
       .from(wishes).leftJoin(wishOwnership, eq(wishes.id, wishOwnership.wishId)).where(eq(wishes.id, input.id)).limit(1);
     if (!row) return json({error: 'Lời chúc này không còn trong sổ lưu bút.'}, 404);
     if (!current.isAdmin && !isOwner(current, row)) return json({error: forbidden, code: 'FORBIDDEN'}, 403);
-    // Ownership is immutable and IDs are server-generated. Ignore all body claims
-    // about owner, email or admin and mutate only the authorized record.
     if (deleting) {
       const result = await db.delete(wishes).where(eq(wishes.id, input.id)).returning({id: wishes.id});
       if (!result.length) return json({error: 'Lời chúc này không còn trong sổ lưu bút.'}, 404);

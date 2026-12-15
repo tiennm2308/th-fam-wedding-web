@@ -2,7 +2,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-// Private snapshots only. Never write guest information into public/ or Git.
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const production='https://tien-han-wedding-new-start.tamerowan2.chatgpt.site';
 const origin=process.argv[2]||production;

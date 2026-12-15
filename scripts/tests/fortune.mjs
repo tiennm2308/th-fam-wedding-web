@@ -14,7 +14,6 @@ invalid('16','12','2026','future');
 invalid('1','1','2027','future');
 assert.deepEqual(validateBirthday('1','1','2000',new Date(NaN)), {ok:false,error:'invalid'});
 
-// Every sign transition, including December/January wraparound and leap day.
 const boundaries = [
   [1,19,'capricorn'],[1,20,'aquarius'],[2,18,'aquarius'],[2,19,'pisces'],
   [3,20,'pisces'],[3,21,'aries'],[4,19,'aries'],[4,20,'taurus'],
@@ -54,7 +53,6 @@ assert.ok(FORTUNES.length>=12);assert.equal(new Set(FORTUNES.map(item=>item.id))
 for(const item of FORTUNES){assert.ok(item.icon);localized(item.title);localized(item.message);localized(item.mission);}
 console.log('Birthday fortune: calendar/leap-day validation, local-date future checks, all zodiac boundaries, master-number reduction and three-language content passed.');
 
-// Omikuji draws: deterministic with a seeded generator, every level reachable, all copy localized.
 const {drawOmikuji,OMIKUJI_LEVELS,OMIKUJI_TWIST_WEIGHT,OMIKUJI_CATEGORIES,OMIKUJI_TWIST_MESSAGE,LUCKY_COLORS,LUCKY_ITEMS,LUCKY_DIRECTIONS,getCoupleMatch}=await import('../../lib/fortune.ts');
 assert.equal(OMIKUJI_TWIST_WEIGHT+OMIKUJI_LEVELS.reduce((s,l)=>s+l.weight,0),100);
 const seeded=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};

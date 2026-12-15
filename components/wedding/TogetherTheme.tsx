@@ -4,7 +4,6 @@ import {useEffect,useRef} from 'react';
 import {useLanguage} from './Language';
 import '../../app/together-theme.css';
 
-// Decorative motion is opt-in. Text and artwork remain readable without an observer.
 function useTogetherMotion<T extends HTMLElement>(){
  const root=useRef<T>(null);
  useEffect(()=>{

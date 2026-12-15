@@ -1,4 +1,3 @@
-/* A keepsake album: printed photographs, paper tape and a shared thread. */
 .journey{max-width:1180px;margin:0 auto 80px;padding:5px 40px 0}
 .journey-preface{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 60px;text-align:center}
 .journey-preface p{font:italic 24px/1.5 var(--serif);color:#8c6559}
@@ -70,7 +69,6 @@
 .motion-paused .journey *{animation:none!important;transition:none!important}
 @media print{.journey-lightbox,.journey-stardust,.journey-copy-star,.journey-photo-hint,.journey-zoom{display:none!important}.journey-chapter{break-inside:avoid}.journey-photo{box-shadow:none}}
 
-/* The longer journal: a letter, six chapters and room to linger. */
 .journey-opening{position:relative;max-width:780px;margin:0 auto 32px;padding:40px 64px 38px;text-align:center;background:linear-gradient(115deg,#fffaf0,#f6eee1);border:1px solid #dbc9af;box-shadow:0 14px 36px #75583c0b,6px 6px 0 -1px var(--paper),6px 6px 0 #dfceb8;isolation:isolate}
 .journey-opening:before,.journey-opening:after{content:'';position:absolute;width:53px;height:20px;top:-9px;background:repeating-linear-gradient(110deg,#b4c0a679 0 3px,#bec8b062 3px 6px);transform:rotate(-17deg)}
 .journey-opening:before{left:28px}.journey-opening:after{right:28px;transform:rotate(17deg)}
@@ -111,7 +109,6 @@
 .journey-lightbox-footer span,.journey-lightbox-footer small{font-size:13px}
 .journey-lightbox-close,.journey-lightbox-footer button{display:grid;place-items:center}
 
-/* Opt-in reveals: without JS, content remains visible. */
 .journey-motion-ready [data-journey-reveal]{--journey-reveal-x:0px;--journey-reveal-y:24px}
 .journey-motion-ready .journey-chapter .journey-copy,.journey-motion-ready .journey-chapter .journey-collage,.journey-motion-ready .journey-opening,.journey-motion-ready .journey-interlude,.journey-motion-ready .journey-finale{transition:opacity .85s ease,transform .95s cubic-bezier(.2,.65,.25,1)}
 .journey-motion-ready .journey-chapter .journey-collage{transition-delay:.16s}

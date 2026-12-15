@@ -2,8 +2,12 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? '';
 const SITE_BASE_PATH = process.env.NEXT_PUBLIC_SITE_BASE_PATH ?? '/';
 const OWNER_KEY = 'tien-han-wedding-owner-v1';
 const GOOGLE_KEY = 'tien-han-wedding-google-v1';
+const GOOGLE_STATE_KEY = 'tien-han-wedding-google-state-v1';
+const GOOGLE_RETURN_KEY = 'tien-han-wedding-google-return-v1';
+export type GoogleLoginIntent = {kind: 'edit' | 'delete'; wishId: string} | null;
+export type GoogleReturn = {credential?: string; error?: string; intent: GoogleLoginIntent};
 type GoogleSession = {credential: string; expiresAt: number};
-type Browser = Pick<Window, 'location' | 'localStorage' | 'sessionStorage' | 'crypto'>;
+type Browser = Pick<Window, 'location' | 'localStorage' | 'sessionStorage' | 'crypto'> & {history?: Pick<History, 'replaceState'>};
 type Options = {
   apiBaseUrl?: string;
   siteBasePath?: string;
@@ -12,7 +16,6 @@ type Options = {
   now?: () => number;
 };
 
-// The Pages client uses explicit credentials; the Sites client keeps its cookies.
 export function createApiClient(options: Options = {}) {
   const base = (options.apiBaseUrl ?? API_BASE_URL).replace(/\/+$/, '');
   const siteBase = options.siteBasePath ?? SITE_BASE_PATH;
@@ -55,7 +58,6 @@ export function createApiClient(options: Options = {}) {
     }
     return memorySession;
   }
-  // Call only after the API has verified the Google credential and its nonce.
   function rememberGoogleSession(credential: string, expiresAt: number) {
     if (!isCrossOriginApi()) return;
     if (!credential || !Number.isFinite(expiresAt) || expiresAt * 1000 <= now()) throw new Error('Phiên đăng nhập đã hết hạn. Vui lòng thử lại.');
@@ -88,7 +90,65 @@ export function createApiClient(options: Options = {}) {
     }
     return apiFetch('/api/auth/google', {method: 'DELETE'});
   }
-  return {apiFetch, sitePath, isCrossOriginApi, rememberGoogleSession, clearGoogleSession, logoutGoogle};
+  function randomHex() {
+    const current = browser();
+    if (!current) throw new Error('Browser required.');
+    return Array.from(current.crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+  }
+  function googleRedirectUri() {
+    const current = browser();
+    if (!current) throw new Error('Browser required.');
+    return current.location.origin + siteBase;
+  }
+  function googleLoginLink(clientId: string, nonce: string, locale: string, intent: GoogleLoginIntent = null) {
+    const state = randomHex();
+    const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+    url.search = new URLSearchParams({
+      client_id: clientId,
+      redirect_uri: googleRedirectUri(),
+      response_type: 'id_token',
+      scope: 'openid email',
+      nonce,
+      state,
+      prompt: 'select_account',
+      hl: locale,
+    }).toString();
+    const remember = () => {
+      try {browser()?.sessionStorage.setItem(GOOGLE_STATE_KEY, JSON.stringify({state, intent}));} catch {}
+    };
+    return {href: url.toString(), remember};
+  }
+  function captureGoogleRedirect() {
+    const current = browser();
+    if (!current) return false;
+    const hash = current.location.hash.replace(/^#/, '');
+    if (!/(?:^|&)(?:id_token|error)=/.test(hash) || !/(?:^|&)state=/.test(hash)) return false;
+    const params = new URLSearchParams(hash);
+    let saved: {state?: unknown; intent?: GoogleLoginIntent} | null = null;
+    try {saved = JSON.parse(current.sessionStorage.getItem(GOOGLE_STATE_KEY) || 'null');} catch {}
+    try {current.sessionStorage.removeItem(GOOGLE_STATE_KEY);} catch {}
+    const valid = !!saved && typeof saved.state === 'string' && saved.state === params.get('state');
+    const credential = params.get('id_token');
+    const intent = valid && saved?.intent && (saved.intent.kind === 'edit' || saved.intent.kind === 'delete') && typeof saved.intent.wishId === 'string' ? saved.intent : null;
+    const result: GoogleReturn = !valid
+      ? {error: 'Phiên đăng nhập đã hết hạn. Vui lòng thử lại.', intent: null}
+      : credential && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(credential)
+        ? {credential, intent}
+        : {error: params.get('error') === 'access_denied' ? 'Bạn đã hủy đăng nhập Google.' : 'Đăng nhập chưa thành công. Vui lòng thử lại.', intent};
+    try {current.sessionStorage.setItem(GOOGLE_RETURN_KEY, JSON.stringify(result));} catch {}
+    current.history?.replaceState(null, '', current.location.pathname + current.location.search + '#wishes');
+    return true;
+  }
+  function takeGoogleReturn(): GoogleReturn | null {
+    const current = browser();
+    if (!current) return null;
+    try {
+      const value = current.sessionStorage.getItem(GOOGLE_RETURN_KEY);
+      current.sessionStorage.removeItem(GOOGLE_RETURN_KEY);
+      return value ? JSON.parse(value) as GoogleReturn : null;
+    } catch {return null;}
+  }
+  return {apiFetch, sitePath, isCrossOriginApi, rememberGoogleSession, clearGoogleSession, logoutGoogle, googleLoginLink, captureGoogleRedirect, takeGoogleReturn};
 }
 
-export const {apiFetch, sitePath, isCrossOriginApi, rememberGoogleSession, clearGoogleSession, logoutGoogle} = createApiClient();
+export const {apiFetch, sitePath, isCrossOriginApi, rememberGoogleSession, clearGoogleSession, logoutGoogle, googleLoginLink, captureGoogleRedirect, takeGoogleReturn} = createApiClient();

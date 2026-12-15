@@ -1,15 +1,12 @@
-# Dependencies
 /node_modules/
 /.pnp
 .pnp.*
-# Keep authored Yarn tooling if the project adopts Yarn.
 /.yarn/*
 !/.yarn/patches/
 !/.yarn/plugins/
 !/.yarn/releases/
 !/.yarn/versions/
 
-# Generated builds and framework state
 /dist/
 /dist-pages/
 /.next/
@@ -18,36 +15,28 @@
 next-env.d.ts
 *.tsbuildinfo
 
-# Test output
 /coverage/
 
-# Package-manager logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Local environment and keys
 .env*
 .dev.vars*
 *.pem
 
-# Checkout-local tool state
 /.wrangler/
 /.sites-runtime/
 
-# Workspace scaffolding and publication archives
 /.agents/
 /.codex/
 /outputs/
 /work/
 
-# OS metadata
 .DS_Store
 /ADMIN-ACCESS.txt
 
-# This GitHub repository contains code only. Originals live in private Drive.
-# public/media may exist as a local publishing cache, but must never be committed.
 /public/media/
 /private/
 /private-data/
@@ -60,7 +49,6 @@ yarn-error.log*
 **/*upload-state*.json
 **/*upload-checkpoint*.json
 
-# Photo, video, audio, document and archive bytes belong outside Git.
 *.[jJ][pP][gG]
 *.[jJ][pP][eE][gG]
 *.[pP][nN][gG]
@@ -102,7 +90,6 @@ yarn-error.log*
 *.7z
 *.rar
 
-# Guest exports and local databases are never source files.
 *.csv
 *.tsv
 *.sqlite
@@ -111,4 +98,3 @@ yarn-error.log*
 *.db-wal
 *.db-shm
 
-# Text SVG UI icons outside public/media remain allowed.

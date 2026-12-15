@@ -48,7 +48,13 @@ Thư mục media cục bộ vẫn luôn nằm ngoài Git. Với CDN riêng, đ�
 
 Build giao diện GitHub Pages tạo `dist-pages/` (không đưa thư mục build vào Git). Trang quản trị tại `/th-fam-wedding-web/admin/`; mở thẳng URL này hoặc tải lại đều được hỗ trợ.
 
-Muốn chạy đầy đủ backend trên máy, dùng `npm run build` và `npm run dev`. Trên cơ sở dữ liệu local mới, áp dụng lần lượt các migration SQL trong `drizzle/` theo [hướng dẫn D1](README-STARTER.md#local-d1-migrations), rồi chạy:
+Muốn chạy đầy đủ backend trên máy, dùng `npm run build` và `npm run dev`. Trên cơ sở dữ liệu local mới, áp dụng lần lượt các migration SQL trong `drizzle/` bằng lệnh dưới đây (thay tên file cho từng migration chưa chạy), rồi chạy:
+
+```sh
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_cute_medusa.sql
+```
+
+Sau đó chạy:
 
 ```sh
 npm run dev

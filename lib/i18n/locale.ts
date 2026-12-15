@@ -2,7 +2,6 @@ export type Locale = 'vi'|'en'|'ja';
 export const isLocale=(value:unknown):value is Locale=>value==='vi'||value==='en'||value==='ja';
 export const LANGUAGE_KEY='wedding-language';
 
-// Keep the existing key so choices made on previous site versions still apply.
 export function readSavedLocale():Locale|null {
  try{const saved=window.localStorage.getItem(LANGUAGE_KEY);if(isLocale(saved))return saved}catch{}
  try{
@@ -16,8 +15,6 @@ export function readSavedLocale():Locale|null {
 export function saveLocalePreference(locale:Locale):void {
  if(!isLocale(locale))return;
  try{window.localStorage.setItem(LANGUAGE_KEY,locale)}catch{
-  // A full store can still allow reads. Drop the stale value so the cookie or
-  // session fallback can restore the newer choice on the next visit.
   try{window.localStorage.removeItem(LANGUAGE_KEY)}catch{}
  }
  try{window.sessionStorage.setItem(LANGUAGE_KEY,locale)}catch{}

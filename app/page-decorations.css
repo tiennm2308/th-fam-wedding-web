@@ -1,4 +1,3 @@
-/* Seven illustrated chapter badges, with restrained motion and individual color stories. */
 .page-story{--chapter-bright:#e6a88f;--chapter-deep:#ac6472;--chapter-soft:#f8e4ce}
 .page-gallery{--chapter-bright:#a8c4bd;--chapter-deep:#6f9298;--chapter-soft:#e4eee0}
 .page-films{--chapter-bright:#d2ad7d;--chapter-deep:#8a6854;--chapter-soft:#efe0bf}
@@ -26,7 +25,6 @@
 .page-decoration-heart-small{animation:page-themed-small-heart 5s ease-in-out infinite}
 .page-decoration-bow{transform-origin:81px 36px;animation:page-themed-bow 5s ease-in-out infinite}
 .page-decoration-glass-left{transform-origin:67px 95px;animation:page-themed-clink-left 6s ease-in-out infinite}.page-decoration-glass-right{transform-origin:93px 95px;animation:page-themed-clink-right 6s ease-in-out infinite}
-/* Colored accents continue below the title, without reducing text contrast. */
 .page-story .timeline article:before{color:#ad7986}.page-story .timeline article{border-left-color:#d7b1a4}.page-story .story-image{position:relative}.page-story .story-image:after{content:'✿';position:absolute;right:-12px;top:28px;font-size:44px;color:#be8a94;opacity:.75;pointer-events:none;animation:page-themed-drift 8s ease-in-out infinite}
 .page-gallery .filters button.selected{background:#637f7b;border-color:#637f7b}.page-gallery .polaroid:nth-child(3n+1){background:#fff6ee}.page-gallery .polaroid:nth-child(3n+2){background:#f2f4e9}.page-gallery .polaroid:nth-child(3n){background:#faf0f3}
 .page-invitation .print-name-editor{background:linear-gradient(115deg,#efe2e8,#f6ecde)}.page-invitation .invitation-card{background:radial-gradient(ellipse at 0 0,#f5dee34d,transparent 45%),#fffaf1}

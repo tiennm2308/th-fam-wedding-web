@@ -17,7 +17,6 @@ export default defineConfig(({mode}) => {
   return {
     root: resolve(project, 'static-app'),
     base,
-    // Never copy public/media, even when private local originals exist there.
     publicDir: false,
     plugins: [react(), {
       name: 'wedding-public-code-only',

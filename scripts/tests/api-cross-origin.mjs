@@ -1,4 +1,3 @@
-// Isolated request/JWT fixtures; no network, database writes or real credentials.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
@@ -46,8 +45,6 @@ const nonce = await policy.externalGoogleNonce(req('/api/auth/google', 'GET', ex
 assert.match(nonce, /^[a-f0-9]{64}$/);
 assert.notEqual(nonce, await policy.externalGoogleNonce(req('/api/auth/google', 'GET', {'X-Wedding-Owner': ownerB})));
 
-// Exercise real verifier with a locally generated RSA fixture. Only Google's
-// public-key fetch is replaced; caller-supplied signing keys never reach production.
 const verifier = load('../../lib/google-token.ts');
 const clientId = 'fixture-client.apps.googleusercontent.com';
 const env = {GOOGLE_CLIENT_ID: clientId};

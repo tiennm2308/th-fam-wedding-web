@@ -55,14 +55,12 @@ export async function DELETE(req: Request) {
     return json({error: 'Dữ liệu xóa không hợp lệ.'}, 400);
   }
   const input = body as {kind?: unknown; id?: unknown};
-  // Earlier admin versions only sent an id when deleting a wish.
   const kind: unknown = input.kind === undefined ? 'wishes' : input.kind;
   if (!isRecordKind(kind) || typeof input.id !== 'string' || !input.id.trim() || input.id.length > 128) {
     return json({error: 'Loại danh sách hoặc mã mục cần xóa không hợp lệ.'}, 400);
   }
   try {
     if (kind === 'wishes') {
-      // The legacy admin token must not bypass the Google-only moderation rule.
       if (!(await getGoogleUser(req))?.isAdmin) return json({error: 'Bạn không có quyền sửa hoặc xóa lời chúc này.', code: 'FORBIDDEN'}, 403);
     } else if (!authorized(req)) return json({error: 'Mã quản trị không đúng.'}, 401);
     const db = getDb();
