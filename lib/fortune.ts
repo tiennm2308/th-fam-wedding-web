@@ -285,19 +285,6 @@ export function getCoupleMatch(date: Birthday): {percent: number; title: Localiz
   return {percent, title};
 }
 
-export const COUPLE_LEVEL: OmikujiLevel = {
-  id: 'super',
-  kanji: '囍',
-  weight: 0,
-  name: text('Song Hỷ', 'Double Happiness', '双喜（そうき）'),
-  message: text('Ống quẻ nhận ra chủ nhà! Quẻ Song Hỷ chỉ dành cho cô dâu chú rể: hạnh phúc nhân đôi, tiếng cười nhân ba.', 'The fortune box recognises the hosts! Double Happiness is reserved for the couple: twice the joy, three times the laughter.', 'おみくじ箱が主役に気づきました！双喜は新郎新婦だけの特別なおみくじ。幸せは二倍、笑いは三倍。'),
-};
-
-export function isCoupleName(name: string): boolean {
-  const plain = name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
-  return /\b(tien|han)\b/.test(plain);
-}
-
 export const SHAKE_LINES: Localized[] = [
   text('Đang hỏi ý kiến ông Tơ bà Nguyệt…', 'Consulting the matchmaker of the moon…', '縁結びの神さまに相談中…'),
   text('Đang đợi vũ trụ trả lời tin nhắn…', 'Waiting for the universe to text back…', '宇宙からの返信を待っています…'),
@@ -316,7 +303,7 @@ export function streakMessage(draws: number): Localized | null {
 
 export type ShareSummary = {
   locale: Locale; stick: number; kanji: string; levelName: string; levelId: OmikujiLevelId;
-  twist?: boolean; couple?: boolean; loveLine?: string;
+  twist?: boolean; loveLine?: string;
   zodiacSymbol: string; zodiacName: string; lifeNumber: number | string;
   luckyNumbers?: number[]; luckyColor?: string;
   mission: string; match: number; url: string; name?: string;
@@ -328,7 +315,7 @@ export const SHARE_HASHTAGS: Record<Locale, string> = {
   ja: '#TienHanWedding #LoiHen #おみくじ #結婚式',
 };
 
-const REACTIONS: Record<Locale, Record<OmikujiLevelId | 'twist' | 'couple', string>> = {
+const REACTIONS: Record<Locale, Record<OmikujiLevelId | 'twist', string>> = {
   vi: {
     super: 'hiếm cỡ này chắc phải đi mua vé số liền 🤩',
     daikichi: 'nay tới số thật rồi 😆',
@@ -337,7 +324,6 @@ const REACTIONS: Record<Locale, Record<OmikujiLevelId | 'twist' | 'couple', stri
     kichi: 'ổn áp, cứ thế mà quẩy thôi 🥂',
     suekichi: 'chậm mà chắc, đúng chất mình luôn 🐢',
     twist: 'suýt nữa dính quẻ Hung, may mà cô dâu chú rể đổi lại kịp 😅',
-    couple: 'ống quẻ nhận ra chủ nhà nên phát luôn quẻ Song Hỷ, biết điều ghê 🥰',
   },
   en: {
     super: 'this rare, I should probably buy a lottery ticket 🤩',
@@ -347,7 +333,6 @@ const REACTIONS: Record<Locale, Record<OmikujiLevelId | 'twist' | 'couple', stri
     kichi: 'solid luck, let’s party 🥂',
     suekichi: 'slow and steady, very on brand for me 🐢',
     twist: 'I almost got Bad Luck, but the couple swapped it just in time 😅',
-    couple: 'the box recognised the hosts and handed out Double Happiness 🥰',
   },
   ja: {
     super: 'こんなレア、宝くじ買いに行くべき？🤩',
@@ -357,14 +342,13 @@ const REACTIONS: Record<Locale, Record<OmikujiLevelId | 'twist' | 'couple', stri
     kichi: '安定の運、このまま楽しむ 🥂',
     suekichi: 'ゆっくり来る幸運、私らしい 🐢',
     twist: '凶が出かけたけど、新郎新婦が大吉に替えてくれた 😅',
-    couple: '主役だとバレて双喜が出た、空気読めるおみくじ 🥰',
   },
 };
 
 const lowerFirst = (value: string) => value ? value[0].toLocaleLowerCase('vi') + value.slice(1).replace(/[.!。]$/, '') : value;
 
 export function shareCaption(s: ShareSummary): string {
-  const reaction = REACTIONS[s.locale][s.couple ? 'couple' : s.twist ? 'twist' : s.levelId];
+  const reaction = REACTIONS[s.locale][s.twist ? 'twist' : s.levelId];
   const tags = SHARE_HASHTAGS[s.locale];
   const who = s.name?.trim();
   const love = s.loveLine?.split(/(?<=[.!?。！？])\s*/)[0]?.replace(/[.。]$/, '');
@@ -384,7 +368,6 @@ export function shareCaption(s: ShareSummary): string {
     `Drew a fortune at Tiến & Hân’s wedding and got ${s.kanji} (${s.levelName}), and honestly, ${reaction}\nAs a ${s.zodiacName} with life path number ${s.lifeNumber}, my mission today is to ${lowerFirst(s.mission)}.${luckyLine}\nApparently I’m a ${s.match}% vibe match with the couple. Try yours 👇\n${s.url}\n${tags}`,
     `${who ? who + '’s' : 'My'} wedding fortune: stick No. ${s.stick}, ${s.kanji} ${s.zodiacSymbol}\n${love ? `The love section says: “${love}.” ` : ''}Verdict: ${reaction}${luckyLine}\nIt takes ten seconds, just pop in your birthday 👇\n${s.url}\n${tags}`,
   ]);
-  if (s.couple) return `Tự gieo quẻ ở đám cưới của chính mình và… ra ${s.kanji} ${s.levelName}, ${reaction}${luckyLine}\nCả nhà vào gieo thử một quẻ lấy hên với tụi mình nha 👇\n${s.url}\n${tags}`;
   return pickFrom([
     `Đi ăn cưới Tiến & Hân mà được ống quẻ phán ${s.kanji} ${s.levelName}, ${reaction}\nCung ${s.zodiacName}, số chủ đạo ${s.lifeNumber} theo thần số học như mình thì nhiệm vụ hôm nay là ${lowerFirst(s.mission)}.${luckyLine}\nAi chưa gieo thì vào thử đi, vui lắm 👇\n${s.url}\n${tags}`,
     `Ủa ai cho mình quẻ ${s.levelName} vậy trời 🤭 Ống quẻ nhà Tiến & Hân bảo mình hợp vía với cô dâu chú rể tới ${s.match}%${love ? `, còn dặn thêm: “${love}.”` : '.'}${luckyLine}\nNhập ngày sinh là gieo được liền nè 👇\n${s.url}\n${tags}`,

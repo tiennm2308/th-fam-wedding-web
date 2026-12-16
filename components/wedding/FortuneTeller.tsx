@@ -4,7 +4,7 @@ import {useLanguage} from './Language';
 import {Volume2,VolumeX} from 'lucide-react';
 import FortuneShare from './FortuneShare';
 import {playFortuneSound} from '../../lib/fortune-sound';
-import {validateBirthday,getBirthdayReading,drawOmikuji,getCoupleMatch,isCoupleName,shareCaption,streakMessage,COUPLE_LEVEL,OMIKUJI_TWIST_MESSAGE,SHAKE_LINES,type Birthday,type OmikujiDraw} from '../../lib/fortune';
+import {validateBirthday,getBirthdayReading,drawOmikuji,getCoupleMatch,shareCaption,streakMessage,OMIKUJI_TWIST_MESSAGE,SHAKE_LINES,type Birthday,type OmikujiDraw} from '../../lib/fortune';
 
 type Phase='form'|'shaking'|'stick'|'reveal';
 const ERRORS={
@@ -125,9 +125,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
 
  function shake(date:Birthday){
   clearTimers();setMeter(0);setShakeLine(Math.floor(Math.random()*SHAKE_LINES.length));
-  let next=drawOmikuji(cryptoRandom);
-  const couple=isCoupleName(name);
-  if(couple)next={...next,level:COUPLE_LEVEL,twist:false};
+  const next=drawOmikuji(cryptoRandom);
   const special=next.level.id==='super';
   setBirthday(date);setDraw(next);setDraws(value=>value+1);
   if(!animated()){setTwistDone(true);setPhase('reveal');sfx(special?'fanfare':'chime');return}
@@ -163,7 +161,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
  const order:('day'|'month'|'year')[]=locale==='ja'?['year','month','day']:['day','month','year'];
  const showBad=!!draw?.twist&&!twistDone;
 
- return <section className={`fortune-teller phase-${phase}${draw?' level-'+draw.level.id:''}${draw?.level===COUPLE_LEVEL?' is-couple':''}${showBad?' is-twisting':''}${draws>=5?' is-dizzy':''}`}>
+ return <section className={`fortune-teller phase-${phase}${draw?' level-'+draw.level.id:''}${showBad?' is-twisting':''}${draws>=5?' is-dizzy':''}`}>
   <canvas ref={canvas} className="fortune-confetti" aria-hidden="true"/>
   <button type="button" className="fortune-sound-toggle" onClick={toggleSound} aria-pressed={sound} aria-label={t(sound?'Tắt âm thanh':'Bật âm thanh')} title={t(sound?'Tắt âm thanh':'Bật âm thanh')}>{sound?<Volume2 size={18}/>:<VolumeX size={18}/>}</button>
   {phase==='reveal'&&<div className="fortune-sakura" aria-hidden="true">{Array.from({length:16},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${-(i*0.9)%7}s`,animationDuration:`${6+(i%5)}s`}}/>)}</div>}
@@ -227,7 +225,7 @@ export default function FortuneTeller({motion}:{motion:boolean}){
     {streak&&<p className="fortune-streak" key={draws}>{streak[locale]}</p>}
     {canShakePhone&&<p className="fortune-phone-hint">{t('📱 Lắc điện thoại để gieo quẻ khác!')}</p>}
     <FortuneShare
-     caption={shareCaption({locale,stick:draw.number,kanji:draw.level.kanji,levelName:draw.level.name[locale],levelId:draw.level.id,twist:draw.twist,couple:draw.level===COUPLE_LEVEL,loveLine:draw.lines.find(line=>line.category.id==='love')?.text[locale],zodiacSymbol:reading.zodiac.symbol,zodiacName:reading.zodiac.name[locale],lifeNumber:reading.number.label,luckyNumbers:reading.number.luckyNumbers,luckyColor:reading.number.color.name[locale],mission:draw.quest.mission[locale],match:match.percent,url:pageUrl,name:who})}
+     caption={shareCaption({locale,stick:draw.number,kanji:draw.level.kanji,levelName:draw.level.name[locale],levelId:draw.level.id,twist:draw.twist,loveLine:draw.lines.find(line=>line.category.id==='love')?.text[locale],zodiacSymbol:reading.zodiac.symbol,zodiacName:reading.zodiac.name[locale],lifeNumber:reading.number.label,luckyNumbers:reading.number.luckyNumbers,luckyColor:reading.number.color.name[locale],mission:draw.quest.mission[locale],match:match.percent,url:pageUrl,name:who})}
      url={pageUrl}
      fileName={`que-${draw.number}-${draw.level.id}.png`}
      card={{stickLabel:stickLabel(draw.number),kanji:draw.level.kanji,levelName:draw.level.name[locale],greeting,message:draw.twist?OMIKUJI_TWIST_MESSAGE[locale]:draw.level.message[locale],
