@@ -4,6 +4,7 @@ import * as googleAuth from '../app/api/auth/google/route';
 import * as raffle from '../app/api/raffle/route';
 import * as rsvp from '../app/api/rsvp/route';
 import * as wishes from '../app/api/wishes/route';
+import {isFilmPath, serveFilm} from './drive-film';
 
 type Handler = (req: Request) => Response | Promise<Response>;
 const routes: Record<string, Partial<Record<string, Handler>>> = {
@@ -23,6 +24,7 @@ const worker = {
   async fetch(req: Request): Promise<Response> {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
     if (path === '/') return Response.json({ok: true, service: 'th-fam-wedding-api'});
+    if (isFilmPath(path)) return serveFilm(req, path);
     const blocked = apiRequestGate(req);
     if (blocked) return blocked;
     if (path === '/api/locale') return withApiCors(req, locale(req));
