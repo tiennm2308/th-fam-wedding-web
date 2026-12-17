@@ -3,7 +3,7 @@ import {webcrypto} from 'node:crypto';
 import {createApiClient} from '../../lib/client-api.ts';
 
 const origin = 'https://tiennm2308.github.io';
-const apiBaseUrl = 'https://tien-han-wedding-new-start.tamerowan2.chatgpt.site';
+const apiBaseUrl = 'https://th-fam-wedding-api.tiennm2308.workers.dev';
 const storage = () => {
   const values = new Map();
   return {getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key)};

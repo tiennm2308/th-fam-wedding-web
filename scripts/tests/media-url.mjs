@@ -1,13 +1,17 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {spawnSync} from "node:child_process";
-import {
-  DEFAULT_MEDIA_BASE_URL,
-  resolveMediaUrl,
-} from "../../lib/media-url.mjs";
+import {DEFAULT_MEDIA_BASE_URL, resolveMediaUrl} from "../../lib/media-url.mjs";
+import {DRIVE_MEDIA} from "../../lib/drive-media.mjs";
+
+assert.equal(DEFAULT_MEDIA_BASE_URL, "drive");
 
 const photo = "/media/gallery/sample-01.jpg";
-assert.equal(resolveMediaUrl(photo), DEFAULT_MEDIA_BASE_URL + photo);
+assert.equal(resolveMediaUrl(photo), `https://lh3.googleusercontent.com/d/${DRIVE_MEDIA[photo]}=w2000`);
+const film = "/media/prewedding/cinematic-sample-40s.mp4";
+assert.equal(resolveMediaUrl(film), `https://drive.usercontent.google.com/download?id=${DRIVE_MEDIA[film]}&export=download`);
+assert.equal(resolveMediaUrl("/media/not-on-drive.jpg"), "", "Unknown media is not guessed.");
+assert.equal(resolveMediaUrl("/media/constructor"), "", "Prototype keys are not media.");
 assert.equal(resolveMediaUrl(photo, "https://cdn.example.test/wedding/"),
   "https://cdn.example.test/wedding" + photo);
 assert.equal(resolveMediaUrl("/media/prewedding/film.mp4?version=2#t=3",
@@ -39,7 +43,7 @@ const content = JSON.parse(readFileSync(new URL("../../public/content/wedding.js
 let mediaPaths = 0;
 function check(value) {
   if (typeof value === "string" && value.startsWith("/media/")) {
-    assert.equal(resolveMediaUrl(value), DEFAULT_MEDIA_BASE_URL + value);
+    assert.match(resolveMediaUrl(value), /^https:\/\/(?:lh3\.googleusercontent\.com\/d\/|drive\.usercontent\.google\.com\/download\?id=)[A-Za-z0-9_-]{20,}/, `Missing Drive file for ${value}`);
     mediaPaths++;
   } else if (Array.isArray(value)) {
     value.forEach(check);
@@ -58,4 +62,11 @@ for (const configured of ["https://cdn.example.test", ""]) {
   assert.equal(probe.status, 0, probe.stderr);
   assert.equal(probe.stdout, configured + "/media/photo.jpg");
 }
-console.log("Media URL resolution passed: external/local modes, nested content, and unsafe URL rejection.");
+// Every /media path used by components must also be on Drive.
+for (const file of ["components/wedding/Journey.tsx"]) {
+  for (const path of readFileSync(new URL("../../" + file, import.meta.url), "utf8").match(/\/media\/[A-Za-z0-9_./-]+\.(?:jpg|png|webp|mp4|mp3)/g) ?? []) {
+    assert.ok(DRIVE_MEDIA[path], `Missing Drive file for ${path} in ${file}`);
+    mediaPaths++;
+  }
+}
+console.log(`Media URL resolution passed: Google Drive default (${mediaPaths} paths), local/CDN modes, and unsafe URL rejection.`);

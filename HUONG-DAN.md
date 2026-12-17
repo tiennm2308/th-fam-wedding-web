@@ -10,7 +10,11 @@ Những đường dẫn `public/media/...` được nhắc bên dưới là vị
 
 Link Google Drive riêng tư không tự trở thành URL media có thể phát trên website công khai. Bản web đang chạy tiếp tục dùng những bản media đã xuất bản trên máy chủ hiện tại. Muốn thay bằng ảnh/video thật, lấy các bản được chủ dự án chọn từ Drive vào bộ đệm xuất bản hoặc một nguồn phục vụ HTTPS đã được cấu hình; chỉ những bản được phép hiển thị mới được đưa lên website. Không công khai toàn bộ thư mục Wedding để giải quyết lỗi ảnh hoặc video.
 
-Nguồn hiển thị được chọn bằng biến build `NEXT_PUBLIC_MEDIA_BASE_URL`. Khi không đặt biến, website mặc định lấy `/media/...` từ `https://tien-han-wedding-new-start.tamerowan2.chatgpt.site`; tải file lên Drive hoặc chép file vào máy chưa tự đổi ảnh hiển thị. Sau khi lấy đủ file được chọn vào `public/media/`, dùng `NEXT_PUBLIC_MEDIA_BASE_URL=local npm run build` (hoặc đặt biến thành chuỗi rỗng) và xuất bản lại để dùng media cục bộ. Nếu dùng CDN, đặt base HTTPS của CDN rồi build/xuất bản lại; base sẽ được ghép với đường dẫn `/media/...`. Không đặt biến và đặt biến rỗng là hai lựa chọn khác nhau.
+Ảnh và video hiển thị trên website được lấy **trực tiếp từ Google Drive**: thư mục `Wedding/web` (ảnh) và hai video trong `Wedding/media/prewedding`. Bảng ghép đường dẫn `/media/...` → file ID nằm trong `lib/drive-media.mjs`. Các thư mục `originals`, `private` và `previews` vẫn riêng tư.
+
+**Thay một ảnh/video:** tải file lên `Wedding/web` → chuột phải **Chia sẻ** → *Quyền truy cập chung*: **Bất kỳ ai có đường liên kết** (Người xem) → sao chép đường liên kết, lấy phần ID giữa `/d/` và `/view` → dán vào dòng tương ứng trong `lib/drive-media.mjs` → push lên `main`. Chỉ bật chia sẻ cho đúng file sẽ hiển thị, không chia sẻ cả thư mục.
+
+Biến build `NEXT_PUBLIC_MEDIA_BASE_URL` chọn nguồn: `drive` (mặc định), `local` (dùng `public/media/` khi chạy trên máy) hoặc một URL HTTPS của CDN riêng. Video trên Drive phát tốt cho khách mời, nhưng Google có thể tạm giới hạn nếu một file bị tải quá nhiều trong thời gian ngắn.
 
 Chạy `node scripts/check-code-only.mjs` trước khi commit/push. Script kiểm tra file thật được Git theo dõi, chặn media nhị phân, bản nén, dữ liệu khách và đường dẫn riêng tư; SVG giao diện dạng văn bản bên ngoài `public/media/` vẫn được phép. `.gitignore` không loại file đã commit trong quá khứ: cần kiểm tra và làm sạch lịch sử riêng trước khi mở repository cho công chúng.
 
