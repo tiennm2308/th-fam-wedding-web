@@ -17,7 +17,7 @@ Link Google Drive riêng tư không tự trở thành URL media có thể phát 
 | `web/home` | Ảnh trang chủ (together-walk, together-close, together-portrait) |
 | `web/story` | Ảnh bìa câu chuyện; `story/journey/01-…06-…` là 6 chương, mỗi chương 2 ảnh |
 | `web/gallery` | Album ảnh `sample-01` … `sample-10` |
-| `web/prewedding` | Phim Cinematic, ảnh bìa và 3 ảnh chương của phim Romantic |
+| `web/prewedding` | 2 phim (Romantic, Cinematic), ảnh bìa và 3 ảnh chương |
 
 Phim Romantic (`romantic-sample-40s.mp4`) hiện vẫn nằm ở `Wedding/media/prewedding`. Bảng ghép đường dẫn `/media/...` → file ID nằm trong `lib/drive-media.mjs`. Các thư mục `originals`, `private` và `previews` vẫn riêng tư.
 
