@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {spawnSync} from "node:child_process";
-import {DEFAULT_MEDIA_BASE_URL, resolveMediaUrl, driveFilmEmbedUrl} from "../../lib/media-url.mjs";
+import {DEFAULT_MEDIA_BASE_URL, resolveMediaUrl} from "../../lib/media-url.mjs";
 import {DRIVE_MEDIA} from "../../lib/drive-media.mjs";
 
 assert.equal(DEFAULT_MEDIA_BASE_URL, "drive");
@@ -9,11 +9,8 @@ assert.equal(DEFAULT_MEDIA_BASE_URL, "drive");
 const photo = "/media/gallery/sample-01.jpg";
 assert.equal(resolveMediaUrl(photo), `https://lh3.googleusercontent.com/d/${DRIVE_MEDIA[photo]}=w2000`);
 const film = "/media/prewedding/cinematic-sample-40s.mp4";
-assert.equal(resolveMediaUrl(film), `https://drive.usercontent.google.com/download?id=${DRIVE_MEDIA[film]}&export=download`);
+assert.equal(resolveMediaUrl(film), "https://th-fam-wedding-api.tiennm2308.workers.dev/media/film/prewedding/cinematic-sample-40s.mp4");
 assert.equal(resolveMediaUrl("/media/not-on-drive.jpg"), "", "Unknown media is not guessed.");
-assert.equal(driveFilmEmbedUrl(film), `https://drive.google.com/file/d/${DRIVE_MEDIA[film]}/preview`);
-assert.equal(driveFilmEmbedUrl(photo), "", "Photos are not embedded as films.");
-assert.equal(driveFilmEmbedUrl(film, "local"), "", "Local mode keeps the <video> player.");
 assert.equal(resolveMediaUrl("/media/constructor"), "", "Prototype keys are not media.");
 assert.equal(resolveMediaUrl(photo, "https://cdn.example.test/wedding/"),
   "https://cdn.example.test/wedding" + photo);
@@ -46,7 +43,7 @@ const content = JSON.parse(readFileSync(new URL("../../public/content/wedding.js
 let mediaPaths = 0;
 function check(value) {
   if (typeof value === "string" && value.startsWith("/media/")) {
-    assert.match(resolveMediaUrl(value), /^https:\/\/(?:lh3\.googleusercontent\.com\/d\/|drive\.usercontent\.google\.com\/download\?id=)[A-Za-z0-9_-]{20,}/, `Missing Drive file for ${value}`);
+    assert.match(resolveMediaUrl(value), /^https:\/\/(?:lh3\.googleusercontent\.com\/d\/[A-Za-z0-9_-]{20,}|th-fam-wedding-api\.tiennm2308\.workers\.dev\/media\/film\/)/, `Missing Drive file for ${value}`);
     mediaPaths++;
   } else if (Array.isArray(value)) {
     value.forEach(check);

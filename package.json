@@ -13,7 +13,7 @@
     "db:generate": "drizzle-kit generate",
     "check:code-only": "node scripts/check-code-only.mjs",
     "typecheck": "tsc --noEmit",
-    "test:pages": "node --experimental-strip-types scripts/tests/client-api.mjs && node scripts/tests/media-url.mjs && node --experimental-strip-types --no-warnings scripts/tests/fortune.mjs",
+    "test:pages": "node --experimental-strip-types scripts/tests/client-api.mjs && node scripts/tests/media-url.mjs && node --experimental-strip-types --no-warnings scripts/tests/fortune.mjs && node --experimental-strip-types --no-warnings scripts/tests/drive-film.mjs",
     "export:guests": "node scripts/export-guest-records.mjs"
   },
   "dependencies": {

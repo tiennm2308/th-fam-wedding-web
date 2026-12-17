@@ -19,7 +19,7 @@ Link Google Drive riêng tư không tự trở thành URL media có thể phát 
 | `web/gallery` | Album ảnh `sample-01` … `sample-10` |
 | `web/prewedding` | 2 phim (Romantic, Cinematic), ảnh bìa và 3 ảnh chương |
 
-Hai phim trong `web/prewedding` là bản đã đổi tiêu đề sang "Minh Tiến & Ngọc Hân" và nén còn khoảng 6–7 MB; bản gốc vẫn để riêng tư trong `Wedding/media/prewedding`. Trên web, phim mở bằng trình phát nhúng của Google Drive. Bảng ghép đường dẫn `/media/...` → file ID nằm trong `lib/drive-media.mjs`. Các thư mục `originals`, `private` và `previews` vẫn riêng tư.
+Hai phim trong `web/prewedding` là bản đã đổi tiêu đề sang "Minh Tiến & Ngọc Hân" và nén còn khoảng 6–7 MB; bản gốc vẫn để riêng tư trong `Wedding/media/prewedding`. Drive không cho trang web khác phát thẳng video, nên phim được API Cloudflare (`/media/film/...`, file `api-worker/drive-film.ts`) chuyển tiếp từ Drive; API chỉ phục vụ các phim có trong `lib/drive-media.mjs`. Bảng ghép đường dẫn `/media/...` → file ID nằm trong `lib/drive-media.mjs`. Các thư mục `originals`, `private` và `previews` vẫn riêng tư.
 
 **Thay một ảnh/video:** tải file lên đúng thư mục con trong `Wedding/web` → chuột phải **Chia sẻ** → *Quyền truy cập chung*: **Bất kỳ ai có đường liên kết** (Người xem) → sao chép đường liên kết, lấy phần ID giữa `/d/` và `/view` → dán vào dòng tương ứng trong `lib/drive-media.mjs` → push lên `main`. Chỉ bật chia sẻ cho đúng file sẽ hiển thị, không chia sẻ cả thư mục.
 
