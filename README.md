@@ -1,6 +1,6 @@
 # Minh Tiến & Ngọc Hân — Together we go, together we grow
 
-Website cưới phong cách vintage của Nguyễn Minh Tiến & Trần Thị Ngọc Hân.
+Website cưới phong cách vintage của Minh Tiến & Ngọc Hân.
 
 - **Website:** https://tiennm2308.github.io/th-fam-wedding-web/
 - **Hướng dẫn sử dụng chi tiết:** [HUONG-DAN.md](HUONG-DAN.md)
@@ -14,7 +14,7 @@ Website cưới phong cách vintage của Nguyễn Minh Tiến & Trần Thị Ng
 | API lời chúc / RSVP / bốc thăm (`api-worker/`, `app/api/`, `db/`) | Cloudflare Workers + D1 (`th-fam-wedding-api`) | Chỉ lời chúc và kết quả bốc thăm |
 | Danh sách khách (RSVP: tên, liên hệ, ghi chú) | D1, chỉ đọc được bằng `ADMIN_TOKEN` | Không |
 | Ảnh, video, nhạc gốc; file CSV khách đã xuất | Google Drive → thư mục **Wedding** (riêng tư) | Không |
-| Ảnh/video đang hiển thị | Google Drive → `Wedding/web` (từng file chia sẻ “ai có link”), ID trong `lib/drive-media.mjs` | Có |
+| Ảnh/video đang hiển thị | Google Drive → `Wedding/web/{home,story,gallery,prewedding}` (từng file chia sẻ “ai có link”), ID trong `lib/drive-media.mjs` | Có |
 
 Repo **chỉ chứa code**. Không commit ảnh, video, CSV, `.env*`, `.dev.vars`, `ADMIN-ACCESS.txt` hay dữ liệu khách; `.gitignore` và `npm run check:code-only` (chạy trong CI) chặn các file này. Email quản trị chỉ lưu dưới dạng mã băm SHA-256.
 
