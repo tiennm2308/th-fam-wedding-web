@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
+const ADMIN_EMAIL = process.env.WEDDING_ADMIN_EMAIL?.trim().toLowerCase();
+if (!ADMIN_EMAIL) { console.error('Set WEDDING_ADMIN_EMAIL to the admin Google email to run this test.'); process.exit(2); }
 const requestSource = fs.readFileSync(new URL('../../lib/api-request.ts', import.meta.url), 'utf8');
 const requestJs = ts.transpileModule(requestSource, {compilerOptions: {module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022}}).outputText;
 const requestPolicy = await import('data:text/javascript;base64,' + Buffer.from(requestJs).toString('base64'));
@@ -79,7 +81,7 @@ seed('account-B', {ownerHash: null, googleId: 'google-B'});
 const originalLegacy = structuredClone(rows.get('legacy'));
 
 identity = null;
-assert.equal((await api.PATCH(request('PATCH', {id: 'legacy', ...changes, email: 'tiennm2308@gmail.com', isAdmin: true}))).status, 403);
+assert.equal((await api.PATCH(request('PATCH', {id: 'legacy', ...changes, email: ADMIN_EMAIL, isAdmin: true}))).status, 403);
 assert.equal((await api.DELETE(request('DELETE', {id: 'legacy'}))).status, 403, 'Ownerless historical wishes cannot be claimed by an anonymous visitor.');
 identity = {id: 'google-A', email: 'guest-a@gmail.com', isAdmin: false};
 assert.equal((await api.PATCH(request('PATCH', {id: 'legacy', ...changes}))).status, 403, 'A normal Google account cannot claim a historical wish.');
@@ -104,7 +106,7 @@ identity = {id: 'google-B', email: 'guest-b@gmail.com', isAdmin: false};
 assert.equal((await api.DELETE(request('DELETE', {id: postedId}, {Cookie: cookie}))).status, 403, 'Another account on the same browser cannot delete the signed-in author\'s post.');
 assert.equal((await adminApi.DELETE(request('DELETE', {kind: 'wishes', id: 'legacy'}, {Authorization: 'Bearer test-only-old-token'}))).status, 403, 'Legacy admin token is insufficient even for a signed-in non-admin.');
 
-identity = {id: 'verified-google-admin', email: 'tiennm2308@gmail.com', isAdmin: true};
+identity = {id: 'verified-google-admin', email: ADMIN_EMAIL, isAdmin: true};
 visible = await (await api.GET(request('GET'))).json();
 assert.ok(visible.every(row => row.canManage), 'Verified admin can manage all wishes.');
 assert.equal(visible.find(row => row.id === 'legacy').isOwner, false, 'Moderator permission does not fabricate ownership.');
@@ -118,7 +120,7 @@ identity = null;
 const pages = requestPolicy.WEDDING_FRONTEND_ORIGIN;
 const capability = 'b'.repeat(64), otherCapability = 'c'.repeat(64);
 const external = {Origin: pages, 'X-Wedding-Owner': capability, Cookie: cookie};
-const externalPost = await api.POST(request('POST', {name: 'Pages author', message: 'A browser-owned greeting from Pages.', email: 'tiennm2308@gmail.com', isAdmin: true}, external));
+const externalPost = await api.POST(request('POST', {name: 'Pages author', message: 'A browser-owned greeting from Pages.', email: ADMIN_EMAIL, isAdmin: true}, external));
 assert.equal(externalPost.status, 201);
 assert.equal(externalPost.headers.get('Set-Cookie'), null, 'Pages must never depend on a third-party owner cookie.');
 const externalId = (await externalPost.json()).id;
@@ -148,7 +150,7 @@ identity = null;
 assert.equal((await api.DELETE(request('DELETE', {id: accountId}, external))).status, 403, 'Signing out cannot use the owner header to bypass Google account ownership.');
 identity = {id: 'pages-google-B', email: 'another@gmail.com', isAdmin: false};
 assert.equal((await api.DELETE(request('DELETE', {id: accountId}, external))).status, 403);
-identity = {id: 'admin', email: 'tiennm2308@gmail.com', isAdmin: true};
+identity = {id: 'admin', email: ADMIN_EMAIL, isAdmin: true};
 assert.equal((await api.DELETE(request('DELETE', {id: accountId}, external))).status, 200);
 console.log('PASS: Google subject ownership, account-switch isolation, historical-wish protection, verified admin edit/delete, legacy-token bypass prevention and public ownership privacy.');
 console.log('PASS: Pages header ownership, digest storage, missing/invalid tokens, cross-site cookie isolation, exact-origin writes and original cookie compatibility.');

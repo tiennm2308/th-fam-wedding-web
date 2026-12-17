@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+const ADMIN_EMAIL = process.env.WEDDING_ADMIN_EMAIL?.trim().toLowerCase();
+if (!ADMIN_EMAIL) { console.error('Set WEDDING_ADMIN_EMAIL to the admin Google email to run this test.'); process.exit(2); }
 
 const origin = 'http://127.0.0.1:5173';
 const run = crypto.randomUUID().replaceAll('-', '').slice(0, 16);
@@ -63,7 +65,7 @@ async function create(visitor, label) {
     method: 'POST',
     body: {
       name, message: `Dữ liệu thử ${run}; chúc hai bạn luôn lắng nghe và cùng trưởng thành.`,
-      email: 'tiennm2308@gmail.com', isAdmin: true, ownerId: 'admin', id: 'client-selected-id',
+      email: ADMIN_EMAIL, isAdmin: true, ownerId: 'admin', id: 'client-selected-id',
     },
   });
   assert.equal(response.status, 201, 'Anonymous visitor must be able to post a wish.');
@@ -97,8 +99,8 @@ try {
     for (const method of ['PATCH', 'DELETE']) {
       const response = await visitor.request('/api/wishes', {
         method,
-        body: {id: idA, name: `${prefix} forged`, message: 'Unauthorized replacement', email: 'tiennm2308@gmail.com', isAdmin: true, isOwner: true, canManage: true, ownerId: idA},
-        headers: {'oai-authenticated-user-email': 'tiennm2308@gmail.com', 'oai-authenticated-user-id': 'forged'},
+        body: {id: idA, name: `${prefix} forged`, message: 'Unauthorized replacement', email: ADMIN_EMAIL, isAdmin: true, isOwner: true, canManage: true, ownerId: idA},
+        headers: {'oai-authenticated-user-email': ADMIN_EMAIL, 'oai-authenticated-user-id': 'forged'},
       });
       assert.equal(response.status, 403, 'A non-owner cannot change another wish by spoofing identity fields or headers.');
       assert.equal((await response.json()).code, 'FORBIDDEN');
@@ -142,7 +144,7 @@ try {
   assert.equal(typeof state.configured, 'boolean');
   assert.equal(state.user, null);
   assert.equal((await anonymous.request('/api/auth/google', {method: 'POST', source: 'https://example.invalid', body: {credential: 'fake.token.value'}})).status, 403, 'Google login must reject cross-origin token submissions.');
-  const fakeLogin = await anonymous.request('/api/auth/google', {method: 'POST', body: {credential: 'fake.token.value', email: 'tiennm2308@gmail.com', isAdmin: true}});
+  const fakeLogin = await anonymous.request('/api/auth/google', {method: 'POST', body: {credential: 'fake.token.value', email: ADMIN_EMAIL, isAdmin: true}});
   assert.ok([400, 401, 503].includes(fakeLogin.status), 'Invalid Google credential must never establish identity.');
   assert.equal((await (await anonymous.request('/api/auth/google')).json()).user, null, 'Forged login must leave the visitor anonymous.');
 } catch (error) {

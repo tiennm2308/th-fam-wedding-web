@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
+const ADMIN_EMAIL = process.env.WEDDING_ADMIN_EMAIL?.trim().toLowerCase();
+if (!ADMIN_EMAIL) { console.error('Set WEDDING_ADMIN_EMAIL to the admin Google email to run this test.'); process.exit(2); }
 
 const source = fs.readFileSync(new URL('../../lib/google-token.ts', import.meta.url), 'utf8');
 const js = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022}}).outputText;
-const {verifyGoogleIdToken, GOOGLE_ADMIN_EMAIL} = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+const {verifyGoogleIdToken} = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
 const now = 1_800_000_000;
 const clientId = 'local-fixture.apps.googleusercontent.com';
 const nonce = 'fixture-nonce-bound-to-the-login-browser';
 const keypair = await crypto.subtle.generateKey({name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256'}, true, ['sign', 'verify']);
 const publicKey = {...await crypto.subtle.exportKey('jwk', keypair.publicKey), kid: 'fixture-key', use: 'sig', alg: 'RS256'};
 const jwks = {keys: [publicKey]};
-const baseClaim = {iss: 'https://accounts.google.com', aud: clientId, sub: 'google-sub-123', email: GOOGLE_ADMIN_EMAIL, email_verified: true, iat: now - 60, exp: now + 3600, nonce};
+const baseClaim = {iss: 'https://accounts.google.com', aud: clientId, sub: 'google-sub-123', email: ADMIN_EMAIL, email_verified: true, iat: now - 60, exp: now + 3600, nonce};
 const baseHeader = {alg: 'RS256', kid: publicKey.kid, typ: 'JWT'};
 const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
 async function signed(claim = baseClaim, header = baseHeader, key = keypair.privateKey) {
@@ -25,10 +27,10 @@ async function rejects(claim, label, header = baseHeader, options = {}) {
 }
 
 const valid = await signed();
-assert.deepEqual(await verify(valid), {id: baseClaim.sub, email: GOOGLE_ADMIN_EMAIL, isAdmin: true, expiresAt: baseClaim.exp});
+assert.deepEqual(await verify(valid), {id: baseClaim.sub, email: ADMIN_EMAIL, isAdmin: true, expiresAt: baseClaim.exp});
 assert.equal((await verify(await signed({...baseClaim, iss: 'accounts.google.com'}))).isAdmin, true, 'Both documented Google issuer forms are supported.');
-assert.equal((await verify(await signed({...baseClaim, email: 'TIENNM2308@GMAIL.COM'}))).isAdmin, true, 'Verified email casing is normalized.');
-for (const email of ['guest@gmail.com', 'tiennm2308+guest@gmail.com', 'tien.nm2308@gmail.com', 'tiennm2308@gmail.com.evil.invalid']) {
+assert.equal((await verify(await signed({...baseClaim, email: ADMIN_EMAIL.toUpperCase()}))).isAdmin, true, 'Verified email casing is normalized.');
+for (const email of ['guest@gmail.com', ADMIN_EMAIL.replace('@', '+guest@'), 'x' + ADMIN_EMAIL, ADMIN_EMAIL + '.evil.invalid']) {
   assert.equal((await verify(await signed({...baseClaim, email}))).isAdmin, false, 'Only the exact configured verified email receives admin access.');
 }
 assert.equal((await verify(await signed({...baseClaim, azp: clientId}))).id, baseClaim.sub);
@@ -57,7 +59,7 @@ const invalidClaims = [
   [{email_verified: 'true'}, 'String is not a verified boolean'],
   [{email_verified: undefined}, 'Missing verified email'],
   [{email: 'not-an-email'}, 'Malformed email'],
-  [{email: ' tiennm2308@gmail.com'}, 'Email whitespace'],
+  [{email: ' ' + ADMIN_EMAIL}, 'Email whitespace'],
   [{email: undefined}, 'Missing email'],
   [{nonce: 'some-other-browser'}, 'Cross-browser login nonce'],
   [{nonce: undefined}, 'Missing required login nonce'],

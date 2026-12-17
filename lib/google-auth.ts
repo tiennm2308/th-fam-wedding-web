@@ -1,7 +1,7 @@
 import {env} from 'cloudflare:workers';
 import {verifyGoogleIdToken, type GoogleUser} from './google-token';
 import {externalGoogleNonce, isExternalFrontend} from './api-request';
-export {GOOGLE_ADMIN_EMAIL, type GoogleUser} from './google-token';
+export {isAdminEmail, type GoogleUser} from './google-token';
 
 export const googlePrivateHeaders = {'Cache-Control': 'private, no-store, max-age=0', Vary: 'Cookie, Authorization, Origin, X-Wedding-Owner'};
 

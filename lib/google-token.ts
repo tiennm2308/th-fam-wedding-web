@@ -1,4 +1,13 @@
-export const GOOGLE_ADMIN_EMAIL = 'tiennm2308@gmail.com';
+// SHA-256 of each lowercase admin Google email. Only hashes live in this public repo.
+// Add one: printf '%s' 'name@gmail.com' | shasum -a 256
+export const GOOGLE_ADMIN_EMAIL_SHA256: readonly string[] = [
+  '843fbca17ea3fe7d4787212a1967b183d2c9780ece75f9d9b9b6f8c94a9a0681',
+];
+export async function isAdminEmail(email: string): Promise<boolean> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.toLowerCase()));
+  const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  return GOOGLE_ADMIN_EMAIL_SHA256.includes(hex);
+}
 export type GoogleUser = {id: string; email: string; isAdmin: boolean};
 export type GoogleJwk = JsonWebKey & {kid?: string; alg?: string; use?: string};
 export type GoogleJwks = {keys: GoogleJwk[]};
@@ -67,5 +76,5 @@ export async function verifyGoogleIdToken(token: string, options: {
   if (claim.email_verified !== true || typeof claim.email !== 'string' || claim.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(claim.email)) return invalid();
   if (options.nonce !== undefined && (!options.nonce || claim.nonce !== options.nonce)) return invalid();
   const email = claim.email.toLowerCase();
-  return {id: claim.sub, email, isAdmin: email === GOOGLE_ADMIN_EMAIL, expiresAt: claim.exp};
+  return {id: claim.sub, email, isAdmin: await isAdminEmail(email), expiresAt: claim.exp};
 }

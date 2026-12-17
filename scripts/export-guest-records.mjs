@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const production='https://tien-han-wedding-new-start.tamerowan2.chatgpt.site';
+const production='https://th-fam-wedding-api.tiennm2308.workers.dev';
 const origin=process.argv[2]||production;
 if(![production,'http://127.0.0.1:5173'].includes(origin))throw Error('Chỉ xuất từ website cưới đã cấu hình hoặc bản localhost.');
 const output=path.resolve(process.argv[3]||path.join(root,'..','DuLieuKhachMoi'));

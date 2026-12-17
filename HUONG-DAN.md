@@ -44,9 +44,9 @@ Dùng trang Thiệp mời, nhập tên khách rồi bấm sao chép liên kết.
 
 Yêu cầu Node >=22.13 và npm. Chạy `npm ci` rồi `npm run build:pages` để tạo giao diện tĩnh trong `dist-pages/`. Giao diện dùng base `/th-fam-wedding-web/`; trang quản trị ở `/th-fam-wedding-web/admin/`. Biến `NEXT_PUBLIC_API_BASE_URL` chọn origin HTTPS của backend; `NEXT_PUBLIC_MEDIA_BASE_URL` chọn nguồn media. Không đặt token/mật khẩu vào các biến `NEXT_PUBLIC_*`.
 
-Để phát triển backend, áp dụng các migration SQL chưa chạy trong `drizzle/` theo hướng dẫn trong README.md rồi chạy `npm run dev`. Chỉ dùng `npm run db:generate` khi thay schema. Local và production có hai cơ sở dữ liệu riêng. Build/triển khai backend qua Sites bằng `npm run build`.
+Để chạy API trên máy: `npm run db:migrate:local` (lần đầu) rồi `npm run dev:api` (API ở `http://127.0.0.1:5173`). Chỉ dùng `npm run db:generate` khi thay schema. Local và production có hai cơ sở dữ liệu riêng. API production nằm trên Cloudflare Workers và tự triển khai qua GitHub Actions (`.github/workflows/deploy-api.yml`) khi đẩy thay đổi API lên `main`.
 
-Bản hoàn thiện được chuyển sang public theo yêu cầu: khách không cần đăng nhập ChatGPT. Trang quản trị vẫn yêu cầu mã riêng. Ngày cưới, địa điểm, câu chuyện, ảnh và video thật vẫn cần được bổ sung.
+Khách không cần đăng nhập để xem website. Trang quản trị vẫn yêu cầu mã riêng. Ngày cưới, địa điểm, câu chuyện, ảnh và video thật vẫn cần được bổ sung.
 
 ## Bản vintage trẻ trung
 
@@ -105,25 +105,25 @@ Mọi biểu mẫu gửi thành công tự lưu trong D1, tách riêng bảng ph
 - Nút **Xóa** yêu cầu xác nhận đúng người gửi trước khi xóa vĩnh viễn trên website. File đã tải trước đó vẫn là bản lưu độc lập; sửa/xóa file trên máy không thay đổi website.
 - File luôn được xuất lại từ dữ liệu mới nhất khi bấm tải; không tự đồng bộ vào máy khi website đang đóng.
 
-Có thể xuất hai file vào một thư mục riêng trên máy bằng `node scripts/export-guest-records.mjs`. Mặc định lưu ở `../DuLieuKhachMoi/`, nằm ngoài kho mã nguồn. Script đọc mã quản trị từ `ADMIN_TOKEN` hoặc `.dev.vars`, không ghi mã vào file. Nếu thư mục đã có hai file, script từ chối ghi đè; truyền URL website và một đường dẫn thư mục mới làm hai đối số để tạo lần lưu tiếp theo. Chỉ hai nguồn website cưới hiện tại và localhost được cho phép.
+Có thể xuất hai file bằng `npm run export:guests`. Mặc định lưu ở `../DuLieuKhachMoi/`, nằm ngoài kho mã nguồn. **Sau khi xuất, tải hai file lên thư mục riêng tư `Wedding/private` trên Google Drive rồi xoá bản trên máy**: dữ liệu khách chỉ nên nằm ở Drive. Script đọc mã quản trị từ `ADMIN_TOKEN` hoặc `.dev.vars`, không ghi mã vào file. Nếu thư mục đã có hai file, script từ chối ghi đè; truyền URL website và một đường dẫn thư mục mới làm hai đối số để tạo lần lưu tiếp theo. Chỉ hai nguồn website cưới hiện tại và localhost được cho phép.
 
 ## Quyền sửa và xóa lời chúc
 
 - Trên GitHub Pages, lời chúc mới của khách chưa đăng nhập gắn với mã ngẫu nhiên bí mật lưu tại trình duyệt. Máy chủ chỉ lưu mã băm; tên hiển thị không cấp quyền sửa/xóa. Giữ dữ liệu trình duyệt để quản lý các lời chúc đã gửi. Xóa dữ liệu website, đổi trình duyệt hoặc thiết bị sẽ mất quyền này.
 - Với lời chúc đã gửi ở địa chỉ Sites cũ, bằng chứng sở hữu vẫn nằm trong cookie HttpOnly của địa chỉ cũ. Mở lại website cũ bằng đúng trình duyệt để sửa/xóa; quyền đó không tự chuyển sang origin GitHub Pages. Lời chúc vẫn xuất hiện chung trong cùng sổ lưu bút.
 - Nếu khách đăng nhập Google trước khi gửi, quyền sở hữu gắn với tài khoản Google và dùng được trên thiết bị khác sau khi đăng nhập lại. Tên hiển thị có thể sửa nhưng không thay đổi người sở hữu.
-- Chỉ tài khoản Google đã xác thực **tiennm2308@gmail.com** được sửa/xóa lời chúc của người khác. Tài khoản khác nhận thông báo không có quyền. Mã quản trị cũ không cấp quyền sửa/xóa lời chúc; vẫn dùng cho danh sách tham gia, xuất file và bốc thăm hiện có.
+- Chỉ tài khoản Google quản trị đã xác thực được sửa/xóa lời chúc của người khác. Repo công khai chỉ lưu **mã băm SHA-256** của email quản trị trong `lib/google-token.ts` (`GOOGLE_ADMIN_EMAIL_SHA256`), không lưu email. Thêm quản trị viên: chạy `printf '%s' 'email@gmail.com' | shasum -a 256` rồi thêm mã băm vào danh sách. Tài khoản khác nhận thông báo không có quyền. Mã quản trị cũ không cấp quyền sửa/xóa lời chúc; vẫn dùng cho danh sách tham gia, xuất file và bốc thăm hiện có.
 - Lời chúc cũ chưa có bằng chứng người sở hữu nên chỉ tài khoản quản trị Google được quản lý. Dữ liệu cũ được giữ nguyên.
-- Trang công khai và việc gửi lời chúc không yêu cầu đăng nhập ChatGPT. Mỗi thao tác sửa/xóa đều được kiểm tra lại ở máy chủ.
+- Trang công khai và việc gửi lời chúc không yêu cầu đăng nhập. Mỗi thao tác sửa/xóa đều được kiểm tra lại ở máy chủ.
 
 ### Bật đăng nhập Google
 
 Cần một **Google OAuth Client ID** loại **Web application**, không cần Client Secret cho cách đăng nhập hiện tại.
 
 1. Mở [Google Auth Platform](https://console.cloud.google.com/auth/overview), chọn/tạo dự án, điền tên ứng dụng và thông tin hỗ trợ theo yêu cầu của Google.
-2. Chọn **Clients → Create client → Web application**. Thêm cả hai Authorized JavaScript origins chính xác: `https://tiennm2308.github.io` và `https://tien-han-wedding-new-start.tamerowan2.chatgpt.site` (không có đường dẫn hay dấu `/` cuối). Cách đăng nhập popup hiện tại không cần Authorized redirect URI.
+2. Chọn **Clients → Create client → Web application**. Thêm Authorized JavaScript origin chính xác: `https://tiennm2308.github.io` (không có đường dẫn hay dấu `/` cuối). Cách đăng nhập popup hiện tại không cần Authorized redirect URI.
 3. Nếu ứng dụng đang ở chế độ Testing, thêm tài khoản quản trị và các tài khoản thử vào Test users. Muốn mở cho mọi khách, hoàn tất bước công bố mà Google yêu cầu cho ứng dụng.
-4. Lấy Client ID dạng `….apps.googleusercontent.com`, đặt biến môi trường production **GOOGLE_CLIENT_ID** trong Sites rồi xuất bản lại website để áp dụng. Đây là mã công khai; không gửi mật khẩu Google hay Client Secret.
+4. Lấy Client ID dạng `….apps.googleusercontent.com`, đặt biến **GOOGLE_CLIENT_ID** cho Worker `th-fam-wedding-api` trên Cloudflare (nếu không đặt, dùng Client ID mặc định trong `lib/google-auth.ts`). Đây là mã công khai; không gửi mật khẩu Google hay Client Secret.
 5. Để kiểm tra trên máy, thêm origin `http://127.0.0.1:5173` vào cùng client và đặt `GOOGLE_CLIENT_ID` trong `.dev.vars` (file không đưa vào Git). Khi đổi tên miền, phải thêm origin mới vào Google trước.
 
 Khi chưa có Client ID, website ghi rõ đăng nhập Google đang chờ cấu hình và không cấp quyền quản trị cho bất kỳ ai. Website chỉ xác thực danh tính/email; không đọc hộp thư Gmail. Phiên Google hết hạn theo chứng thực Google, khi đó cần đăng nhập lại.

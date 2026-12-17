@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
+const ADMIN_EMAIL = process.env.WEDDING_ADMIN_EMAIL?.trim().toLowerCase();
+if (!ADMIN_EMAIL) { console.error('Set WEDDING_ADMIN_EMAIL to the admin Google email to run this test.'); process.exit(2); }
 function load(path, dependencies = {}) {
   const source = fs.readFileSync(new URL(path, import.meta.url), 'utf8');
   const js = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}}).outputText;
@@ -61,7 +63,7 @@ try {
   const now = Math.floor(Date.now() / 1000);
   const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
   async function signed(changes = {}) {
-    const input = encode({alg: 'RS256', typ: 'JWT', kid: 'fixture'}) + '.' + encode({iss: 'https://accounts.google.com', aud: clientId, sub: 'fixture-user', email: 'tiennm2308@gmail.com', email_verified: true, iat: now - 30, exp: now + 3600, nonce, ...changes});
+    const input = encode({alg: 'RS256', typ: 'JWT', kid: 'fixture'}) + '.' + encode({iss: 'https://accounts.google.com', aud: clientId, sub: 'fixture-user', email: ADMIN_EMAIL, email_verified: true, iat: now - 30, exp: now + 3600, nonce, ...changes});
     return input + '.' + Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', keypair.privateKey, new TextEncoder().encode(input))).toString('base64url');
   }
   const credential = await signed();
