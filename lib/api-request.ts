@@ -38,7 +38,7 @@ export function withApiCors(req: Request, response: Response): Response {
   headers.set('Cache-Control', 'private, no-store, max-age=0');
   if (trustedMutationOrigin(req)) {
     headers.set('Access-Control-Allow-Origin', req.headers.get('origin')!);
-    headers.set('Access-Control-Expose-Headers', 'Content-Disposition');
+    headers.set('Access-Control-Expose-Headers', 'Content-Disposition, Retry-After');
   }
   return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
 }

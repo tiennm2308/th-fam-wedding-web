@@ -26,6 +26,15 @@ assert.match(fetched[0].url, /^https:\/\/drive\.usercontent\.google\.com\/downlo
 assert.equal((await get("/media/film/prewedding/cinematic-sample-40s.mp4", {Range: "bytes=0-1,5-9"})).status, 206);
 assert.equal(fetched[1].range, null, "Multi-range requests are not forwarded.");
 
+fetched = [];
+const head = await serveFilm(new Request("https://api.test/media/film/prewedding/cinematic-sample-40s.mp4", {method: "HEAD"}), "/media/film/prewedding/cinematic-sample-40s.mp4");
+assert.equal(head.status, 200, "HEAD answers 200 with the full length.");
+assert.equal(head.headers.get("Content-Length"), "5");
+assert.equal(head.headers.get("Content-Range"), null);
+assert.equal(fetched[0].range, "bytes=0-0", "HEAD is served from a 1-byte GET.");
+assert.equal(head.headers.get("Access-Control-Allow-Origin"), "*");
+assert.equal((await get("/media/film/prewedding/unknown.mp4")).headers.get("Access-Control-Allow-Origin"), "*", "Errors are readable cross-origin.");
+
 globalThis.fetch = async () => new Response("<html>quota</html>", {status: 200, headers: {"Content-Type": "text/html"}});
 assert.equal((await get("/media/film/prewedding/romantic-sample-40s.mp4")).status, 502, "Drive warning pages are not passed off as video.");
 console.log("Drive film proxy: allow-list, range forwarding, video headers and Drive error pages passed.");
