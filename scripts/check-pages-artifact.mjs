@@ -13,7 +13,7 @@ async function check(directory = '') {
       assert.ok(['assets', 'admin', 'content'].includes(name), `Unexpected public directory: ${name}`);
       await check(name + '/');
     } else {
-      assert.ok(/^(?:\.nojekyll|favicon\.svg|(?:admin\/)?index\.html|content\/(?:wedding|gifts)\.json|assets\/[\w.-]+\.(?:js|css))$/.test(name), `Unexpected public file: ${name}`);
+      assert.ok(/^(?:\.nojekyll|favicon\.svg|(?:admin\/)?index\.html|content\/wedding\.json|assets\/[\w.-]+\.(?:js|css))$/.test(name), `Unexpected public file: ${name}`);
       const text = decoder.decode(await readFile(root + name));
       assert.equal(/data:(?:image\/(?:jpeg|png|webp|gif)|audio\/|video\/)/i.test(text), false, `Embedded media bytes: ${name}`);
       count++;
@@ -21,5 +21,5 @@ async function check(directory = '') {
   }
 }
 await check();
-for (const name of ['index.html', 'admin/index.html', 'content/wedding.json', 'content/gifts.json']) await readFile(root + name);
+for (const name of ['index.html', 'admin/index.html', 'content/wedding.json']) await readFile(root + name);
 console.log(`Pages artifact passed: ${count} UTF-8 code/content files, no media binaries or symlinks.`);

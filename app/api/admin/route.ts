@@ -1,22 +1,18 @@
-import {env} from 'cloudflare:workers';
 import {desc, eq} from 'drizzle-orm';
 import {getDb} from '../../../db';
 import {responses, wishes} from '../../../db/schema';
 import {isRecordKind, recordsCsv} from '../../../lib/admin-records';
 import {getGoogleUser} from '../../../lib/google-auth';
 import {trustedMutationOrigin} from '../../../lib/api-request';
+import {hasAdminToken} from '../../../lib/admin-auth';
 
 const privateHeaders = {'Cache-Control': 'private, no-store, max-age=0', 'Vary': 'Authorization, Cookie'};
 function json(body: unknown, status = 200) {
   return Response.json(body, {status, headers: privateHeaders});
 }
-function authorized(req: Request) {
-  const token = (env as unknown as Record<string, string>).ADMIN_TOKEN;
-  return Boolean(token && req.headers.get('Authorization') === `Bearer ${token}`);
-}
 
 export async function GET(req: Request) {
-  if (!authorized(req)) return json({error: 'Mã quản trị không đúng.'}, 401);
+  if (!(await hasAdminToken(req))) return json({error: 'Mã quản trị không đúng.'}, 401);
   const params = new URL(req.url).searchParams;
   const kind = params.get('kind') ?? 'responses';
   const format = params.get('format') ?? 'json';
@@ -62,7 +58,7 @@ export async function DELETE(req: Request) {
   try {
     if (kind === 'wishes') {
       if (!(await getGoogleUser(req))?.isAdmin) return json({error: 'Bạn không có quyền sửa hoặc xóa lời chúc này.', code: 'FORBIDDEN'}, 403);
-    } else if (!authorized(req)) return json({error: 'Mã quản trị không đúng.'}, 401);
+    } else if (!(await hasAdminToken(req))) return json({error: 'Mã quản trị không đúng.'}, 401);
     const db = getDb();
     const deleted = kind === 'responses'
       ? await db.delete(responses).where(eq(responses.id, input.id)).returning({id: responses.id})

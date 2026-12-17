@@ -80,6 +80,14 @@ jobs:
             echo "Imported into $DB_NAME."
           fi
           rm -f "$RUNNER_TEMP/import.sql"
+      - name: Check admin token length
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          if [ -n "$ADMIN_TOKEN" ] && [ "${#ADMIN_TOKEN}" -lt 24 ]; then
+            echo "::error::ADMIN_TOKEN secret must be at least 24 characters (the API refuses shorter tokens). Set a longer one in repository secrets."
+            exit 1
+          fi
       - name: Deploy worker
         if: steps.secrets.outputs.ready == 'true'
         run: |

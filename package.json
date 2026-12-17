@@ -13,8 +13,9 @@
     "db:generate": "drizzle-kit generate",
     "check:code-only": "node scripts/check-code-only.mjs",
     "typecheck": "tsc --noEmit",
-    "test:pages": "node --experimental-strip-types scripts/tests/client-api.mjs && node scripts/tests/media-url.mjs && node --experimental-strip-types --no-warnings scripts/tests/fortune.mjs && node --experimental-strip-types --no-warnings scripts/tests/drive-film.mjs",
-    "export:guests": "node scripts/export-guest-records.mjs"
+    "test:pages": "node --experimental-strip-types scripts/tests/client-api.mjs && node scripts/tests/media-url.mjs && node --experimental-strip-types --no-warnings scripts/tests/fortune.mjs && node --experimental-strip-types --no-warnings scripts/tests/drive-film.mjs && node scripts/tests/locale.mjs",
+    "export:guests": "node scripts/export-guest-records.mjs",
+    "test:local": "node --experimental-strip-types --no-warnings scripts/tests/wish-permissions-google.mjs && node --experimental-strip-types --no-warnings scripts/tests/wish-permissions-policy.mjs && node --experimental-strip-types --no-warnings scripts/tests/api-cross-origin.mjs && node --experimental-strip-types --no-warnings scripts/tests/pages-api-local.mjs && node --experimental-strip-types --no-warnings scripts/tests/raffle-local.mjs && node --experimental-strip-types --no-warnings scripts/tests/records-local.mjs && node --experimental-strip-types --no-warnings scripts/tests/wish-permissions-local.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
@@ -27,11 +28,11 @@
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-react": "^6.3.1",
     "drizzle-kit": "0.31.10",
     "typescript": "5.9.3",
-    "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "vite": "^8.4.4",
+    "wrangler": "^4.175.0"
   },
   "type": "module"
 }

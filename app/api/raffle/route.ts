@@ -1,13 +1,12 @@
-import { env } from 'cloudflare:workers';
 import { getDb } from '../../../db';
 import { raffleResults } from '../../../db/schema';
 import { desc, eq } from 'drizzle-orm';
 import { trustedMutationOrigin } from '../../../lib/api-request';
+import { hasAdminToken } from '../../../lib/admin-auth';
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(){try{return json(await getDb().select({id:raffleResults.id,name:raffleResults.name,prize:raffleResults.prize,createdAt:raffleResults.createdAt,participantCount:raffleResults.participantCount}).from(raffleResults).orderBy(desc(raffleResults.createdAt)))}catch{return json({error:'Chưa tải được kết quả bốc thăm.'},503)}}
 export async function POST(req:Request){
- const token=(env as unknown as Record<string,string>).ADMIN_TOKEN;
- if(!token||req.headers.get('Authorization')!==`Bearer ${token}`)return json({error:'Chỉ ban tổ chức được quay giải.'},401);
+ if(!(await hasAdminToken(req)))return json({error:'Chỉ ban tổ chức được quay giải.'},401);
  if(!trustedMutationOrigin(req))return json({error:'Nguồn yêu cầu không hợp lệ.'},403);
  try {
   const b=await req.json() as {id?:unknown;prize?:unknown;names?:unknown};

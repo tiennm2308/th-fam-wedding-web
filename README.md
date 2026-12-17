@@ -21,7 +21,9 @@ Repo **chỉ chứa code**. Không commit ảnh, video, CSV, `.env*`, `.dev.vars
 API công khai trả về:
 - `GET /api/wishes`: tên người gửi, lời chúc, thời gian (không có email, liên hệ hay mã sở hữu).
 - `GET /api/raffle`: tên người trúng, giải, số người tham gia.
-- Mọi dữ liệu khác (RSVP, xuất CSV, xoá) cần `ADMIN_TOKEN` hoặc tài khoản Google quản trị.
+- Mọi dữ liệu khác (RSVP, xuất CSV, xoá) cần `ADMIN_TOKEN` (≥ 24 ký tự) hoặc tài khoản Google quản trị.
+- `GET /media/film/*`: chỉ các phim có trong `lib/drive-media.mjs`, chuyển tiếp từ Drive.
+- Giới hạn tần suất theo IP: 40 lần ghi/phút, 10 thao tác quản trị/phút (HTTP 429 khi vượt).
 
 ## Chạy trên máy
 
@@ -35,7 +37,7 @@ npm run db:migrate:local   # lần đầu: tạo D1 local
 npm run dev:api            # API local ở http://127.0.0.1:5173
 ```
 
-Bí mật local (`ADMIN_TOKEN`, `GOOGLE_CLIENT_ID`) đặt trong `.dev.vars` ở gốc repo; file này không vào Git.
+Bí mật local (`ADMIN_TOKEN`, `GOOGLE_CLIENT_ID`, và `RATE_LIMIT=off` khi chạy test) đặt trong `.dev.vars` ở gốc repo; file này không vào Git.
 
 ## Xuất bản
 
@@ -48,5 +50,7 @@ Bí mật local (`ADMIN_TOKEN`, `GOOGLE_CLIENT_ID`) đặt trong `.dev.vars` ở
 npm run check:code-only
 npm run test:pages
 npm run typecheck
-WEDDING_ADMIN_EMAIL=<email quản trị> node --experimental-strip-types scripts/tests/wish-permissions-google.mjs
+npm run typecheck
+# cần `npm run dev:api` đang chạy và RATE_LIMIT=off trong .dev.vars:
+WEDDING_ADMIN_EMAIL=<email quản trị> npm run test:local
 ```

@@ -16,8 +16,8 @@
 .language-selector{display:flex;align-items:center;gap:5px;color:var(--wine,#865653);border:1px solid #b7a48d;border-radius:4px;padding:5px 8px;flex-shrink:0;background:#fffaf0}
 .language-selector select{font:inherit;font-size:12px;color:inherit;border:0;background:transparent;max-width:110px;cursor:pointer;padding:5px 0}
 .language-selector select:focus-visible{outline:2px solid #865653;outline-offset:4px}
-html[lang="ja"] body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
-html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;line-height:1.5}
+html[lang="ja"] body{font-family:'Be Vietnam Pro',"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{font-family:'Cormorant Garamond',"Yu Mincho","Hiragino Mincho ProN",serif;line-height:1.5}
 html[lang="ja"] .eyebrow{letter-spacing:.12em}
 @media(min-width:901px){header{gap:16px}header nav{gap:14px;flex-wrap:wrap;justify-content:center}.header-rsvp{white-space:nowrap}}
 @media(max-width:900px){.language-selector{margin-left:auto;margin-right:10px}.language-selector select{font-size:13px}.menu-button{order:3}header .header-rsvp{display:none}}

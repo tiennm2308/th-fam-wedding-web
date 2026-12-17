@@ -94,7 +94,9 @@ try {
   assert.equal((await auth.getGoogleUser(req('/api/wishes', 'GET', {Origin: backend, Cookie: `__Host-wedding_google_session=${credential}`}))).isAdmin, true);
   response = await route.DELETE(req('/api/auth/google', 'DELETE', externalHeaders));
   assert.equal(response.status, 200); assert.equal(response.headers.get('Set-Cookie'), null);
-  delete env.GOOGLE_CLIENT_ID;
+  // A malformed client ID disables Google sign-in instead of falling back to the default one.
+  env.GOOGLE_CLIENT_ID = 'not a google client id';
   assert.deepEqual(await (await route.GET(req('/api/auth/google'))).json(), {configured: false, clientId: null, nonce: null, user: null});
+  delete env.GOOGLE_CLIENT_ID;
 } finally {globalThis.fetch = originalFetch;}
 console.log('PASS: exact CORS/preflight allowlist, private error responses, owner capability validation, cross-site Google signature/claims/nonce checks, and original cookie compatibility.');

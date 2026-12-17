@@ -8,7 +8,7 @@ export default function Raffle({token,attendees=[]}:{token?:string;attendees?:st
  const [winners,setWinners]=useState<Winner[]>([]),[names,setNames]=useState(''),[prize,setPrize]=useState('Món quà yêu thương'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[winner,setWinner]=useState<Winner|null>(null);
  const request=useRef<{id:string;names:string[];prize:string}|null>(null);const lock=useRef(false);
  const load=async()=>{try{const r=await apiFetch('/api/raffle',{cache:'no-store'});if(!r.ok)throw Error();setWinners(await r.json() as Winner[])}catch{setError('Chưa tải được kết quả. Vui lòng thử lại.')}};
- useEffect(()=>{load();const timer=setInterval(load,15000);return()=>clearInterval(timer)},[]);
+ useEffect(()=>{load();const timer=setInterval(()=>{if(!document.hidden)load()},15000);return()=>clearInterval(timer)},[]);
  const list=[...new Set(names.split('\n').map(n=>n.trim()).filter(Boolean))];
  async function draw(){if(lock.current)return;lock.current=true;setBusy(true);setError('');setWinner(null);request.current??={id:crypto.randomUUID(),names:list,prize};try{
   const [r]=await Promise.all([apiFetch('/api/raffle',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(request.current)}),new Promise(resolve=>setTimeout(resolve,1800))]);

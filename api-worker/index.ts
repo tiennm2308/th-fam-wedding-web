@@ -5,6 +5,7 @@ import * as raffle from '../app/api/raffle/route';
 import * as rsvp from '../app/api/rsvp/route';
 import * as wishes from '../app/api/wishes/route';
 import {isFilmPath, serveFilm} from './drive-film';
+import {rateLimited} from './rate-limit';
 
 type Handler = (req: Request) => Response | Promise<Response>;
 const routes: Record<string, Partial<Record<string, Handler>>> = {
@@ -27,6 +28,7 @@ const worker = {
     if (isFilmPath(path)) return serveFilm(req, path);
     const blocked = apiRequestGate(req);
     if (blocked) return blocked;
+    if (await rateLimited(req, path)) return withApiCors(req, Response.json({error: 'Bạn thao tác hơi nhanh. Đợi một phút rồi thử lại nhé.'}, {status: 429, headers: {'Retry-After': '60'}}));
     if (path === '/api/locale') return withApiCors(req, locale(req));
     const route = routes[path];
     if (!route) return withApiCors(req, Response.json({error: 'Không tìm thấy.'}, {status: 404}));

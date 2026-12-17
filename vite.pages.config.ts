@@ -23,7 +23,7 @@ export default defineConfig(({mode}) => {
     plugins: [react(), {
       name: 'wedding-public-code-only',
       async generateBundle() {
-        for (const fileName of ['content/wedding.json', 'content/gifts.json', 'favicon.svg']) {
+        for (const fileName of ['content/wedding.json', 'favicon.svg']) {
           this.emitFile({type: 'asset', fileName, source: await readFile(resolve(project, 'public', fileName), 'utf8')});
         }
         this.emitFile({type: 'asset', fileName: '.nojekyll', source: ''});

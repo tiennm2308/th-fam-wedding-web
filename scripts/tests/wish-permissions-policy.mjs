@@ -57,6 +57,7 @@ function loadRoute(path) {
     '../../../lib/google-auth': {getGoogleUser: async () => identity},
     '../../../lib/api-request': requestPolicy,
     'cloudflare:workers': {env: {ADMIN_TOKEN: 'test-only-old-token'}},
+    '../../../lib/admin-auth': {hasAdminToken: async req => req.headers.get('Authorization') === 'Bearer test-only-old-token'},
     '../../../lib/admin-records': {isRecordKind: value => ['wishes', 'responses'].includes(value), recordsCsv: () => {throw new Error('Unexpected CSV path');}},
   };
   new Function('module', 'exports', 'require', js)(module, module.exports, name => {

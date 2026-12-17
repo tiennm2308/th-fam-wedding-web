@@ -6,6 +6,10 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "observability": {"enabled": true},
+  "ratelimits": [
+    {"name": "WRITE_LIMITER", "namespace_id": "2308001", "simple": {"limit": 40, "period": 60}},
+    {"name": "ADMIN_LIMITER", "namespace_id": "2308002", "simple": {"limit": 10, "period": 60}}
+  ],
   "d1_databases": [
     {
       "binding": "DB",

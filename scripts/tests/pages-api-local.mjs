@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const port = process.env.WEDDING_TEST_PORT || '5174';
+const port = process.env.WEDDING_TEST_PORT || '5173'; // npm run dev:api
 assert.match(port, /^\d{2,5}$/);
 assert.ok(Number(port) > 0 && Number(port) <= 65535);
 const backend = `http://127.0.0.1:${port}`;
