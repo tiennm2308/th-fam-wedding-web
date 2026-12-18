@@ -5,6 +5,7 @@ const methods: Record<string, string[]> = {
   '/api/wishes': ['GET', 'POST', 'PATCH', 'DELETE'],
   '/api/auth/google': ['GET', 'POST', 'DELETE'],
   '/api/admin': ['GET', 'DELETE'], '/api/raffle': ['GET', 'POST'],
+  '/api/visits': ['GET', 'POST'],
 };
 const allowedHeaders = new Set(['accept', 'content-type', 'authorization', 'x-wedding-owner']);
 

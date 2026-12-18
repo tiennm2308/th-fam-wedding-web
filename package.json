@@ -13,7 +13,7 @@
     "db:generate": "drizzle-kit generate",
     "check:code-only": "node scripts/check-code-only.mjs",
     "typecheck": "tsc --noEmit",
-    "test:pages": "node --experimental-strip-types scripts/tests/client-api.mjs && node scripts/tests/media-url.mjs && node --experimental-strip-types --no-warnings scripts/tests/fortune.mjs && node --experimental-strip-types --no-warnings scripts/tests/drive-film.mjs && node scripts/tests/locale.mjs",
+    "test:pages": "node --experimental-strip-types scripts/tests/client-api.mjs && node scripts/tests/media-url.mjs && node --experimental-strip-types --no-warnings scripts/tests/fortune.mjs && node --experimental-strip-types --no-warnings scripts/tests/drive-film.mjs && node scripts/tests/locale.mjs && node --experimental-strip-types --no-warnings scripts/tests/visits.mjs",
     "export:guests": "node scripts/export-guest-records.mjs",
     "test:local": "node --experimental-strip-types --no-warnings scripts/tests/wish-permissions-google.mjs && node --experimental-strip-types --no-warnings scripts/tests/wish-permissions-policy.mjs && node --experimental-strip-types --no-warnings scripts/tests/api-cross-origin.mjs && node --experimental-strip-types --no-warnings scripts/tests/pages-api-local.mjs && node --experimental-strip-types --no-warnings scripts/tests/raffle-local.mjs && node --experimental-strip-types --no-warnings scripts/tests/records-local.mjs && node --experimental-strip-types --no-warnings scripts/tests/wish-permissions-local.mjs"
   },

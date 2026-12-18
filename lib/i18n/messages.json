@@ -1698,5 +1698,13 @@
   "Dữ liệu gửi lên không hợp lệ.": {
     "en": "The submitted data is not valid.",
     "ja": "送信された内容が正しくありません。"
+  },
+  "lượt ghé thăm": {
+    "en": "visits",
+    "ja": "回の訪問"
+  },
+  "người đang xem": {
+    "en": "viewing now",
+    "ja": "人が閲覧中"
   }
 }

@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+const {validTabId, parseVisit, normalizeStats, formatCount, ONLINE_WINDOW_MS, HEARTBEAT_MS} = await import('../../lib/visits.ts');
+const id = 'a'.repeat(64);
+assert.equal(validTabId(id), true);
+for (const bad of ['A'.repeat(64), 'a'.repeat(63), 42, null, 'g'.repeat(64)]) assert.equal(validTabId(bad), false);
+assert.deepEqual(parseVisit({sid: id, first: true}), {sid: id, first: true});
+assert.deepEqual(parseVisit({sid: id}), {sid: id, first: false});
+assert.equal(parseVisit({sid: id, first: 'yes'}), null);
+assert.equal(parseVisit([id]), null);
+assert.deepEqual(normalizeStats(10, 0, true), {total: 10, online: 1});
+assert.deepEqual(normalizeStats(0, 3, false), {total: 3, online: 3});
+assert.deepEqual(normalizeStats(-5, -1, false), {total: 0, online: 0});
+assert.ok(HEARTBEAT_MS * 2 < ONLINE_WINDOW_MS, 'one missed ping must not drop a viewer');
+assert.equal(formatCount(12345, 'vi'), '12.345');
+assert.equal(formatCount(12345, 'en'), '12,345');
+console.log('visits ok');

@@ -3,6 +3,7 @@ import * as admin from '../app/api/admin/route';
 import * as googleAuth from '../app/api/auth/google/route';
 import * as raffle from '../app/api/raffle/route';
 import * as rsvp from '../app/api/rsvp/route';
+import * as visits from '../app/api/visits/route';
 import * as wishes from '../app/api/wishes/route';
 import {isFilmPath, serveFilm} from './drive-film';
 import {rateLimited} from './rate-limit';
@@ -13,6 +14,7 @@ const routes: Record<string, Partial<Record<string, Handler>>> = {
   '/api/auth/google': googleAuth,
   '/api/raffle': raffle,
   '/api/rsvp': rsvp,
+  '/api/visits': visits,
   '/api/wishes': wishes,
 };
 
